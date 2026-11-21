@@ -15,6 +15,12 @@ export interface Identity {
   confirmed?: boolean;
   /** True once this subscriber has saved their details. */
   hasDetails?: boolean;
+  /**
+   * What this browser last saved (bands and categories only), so "Edit details" can
+   * fill the form in even when this browser has no token to ask the server with.
+   * The server's copy wins whenever it can be loaded.
+   */
+  details?: Preferences;
 }
 
 export function loadIdentity(): Identity | null {

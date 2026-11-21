@@ -4,7 +4,7 @@ import type { Preferences } from "@shared/newsletters";
  * Client for the Lesser portal's newsletter-subscriber API, where subscriber
  * details live (the portal owns the database).
  *
- *   PUT  {PORTAL_API_URL}/newsletter/subscribers         upsert one subscriber's details
+ *   PUT  {PORTAL_API_URL}/newsletter/subscribers         record a signup ({email, source}) or upsert its details
  *   POST {PORTAL_API_URL}/newsletter/subscribers/lookup  read one subscriber's details
  *
  * Needs on the server:
@@ -43,8 +43,17 @@ async function portal<T>(method: "PUT" | "POST", path: string, body: unknown): P
 }
 
 /** Saves (creates or replaces) a subscriber's details in the portal database. */
-export async function saveDetails(email: string, prefs: Preferences): Promise<void> {
-  await portal("PUT", "/newsletter/subscribers", { email, ...prefs });
+export async function saveDetails(email: string, prefs: Preferences, source?: string): Promise<void> {
+  await portal("PUT", "/newsletter/subscribers", { email, ...(source ? { source } : {}), ...prefs });
+}
+
+/**
+ * Records a signup that has no details yet, so every subscriber appears in the
+ * admin portal's Leads list. Creates the row if missing and never touches details
+ * already saved.
+ */
+export async function recordSubscriber(email: string, source: string): Promise<void> {
+  await portal("PUT", "/newsletter/subscribers", { email, source });
 }
 
 /** A subscriber's saved details, or null when they have none yet. */

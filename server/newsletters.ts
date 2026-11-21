@@ -3,7 +3,7 @@ import { promises as dns } from "dns";
 import type { Express, Request, Response } from "express";
 import { z } from "zod";
 import { SOURCE_TAG, validateDetails, type IssuesResponse } from "@shared/newsletters";
-import { PortalError, lookupDetails, portalConfigured, saveDetails } from "./portal";
+import { PortalError, lookupDetails, portalConfigured, recordSubscriber, saveDetails } from "./portal";
 import { activeSubscriberCount, kitConfigured, listPublicIssues, resubscribe, runKitJob, subscribe, unsubscribe, updatePreferences } from "./kit";
 
 /**
@@ -146,12 +146,19 @@ export function registerNewsletterSignupRoutes(app: Express): void {
     if (prefs) {
       // Details are stored in our database first: if that fails nothing else happens and the visitor can retry.
       try {
-        await saveDetails(email, prefs);
+        await saveDetails(email, prefs, SOURCE_TAG);
       } catch (err) {
         console.error("[Portal] saving details failed:", (err as PortalError).message);
         return res.status(502).json({ error: "We could not save your details. Please try again." });
       }
     }
+    // A signup without details is still a lead: record it in the portal so the admin
+    // Leads list shows every subscriber. Best effort, in parallel with Kit; a portal
+    // outage is logged and never blocks the signup.
+    const recorded =
+      !prefs && portalConfigured()
+        ? recordSubscriber(email, SOURCE_TAG).catch((err) => console.error("[Portal] recording signup failed:", (err as PortalError).message))
+        : Promise.resolve();
     let created = false;
     let confirmed = false;
     const ok = await runKitJob(`subscribe ${masked(email)}`, async () => {
@@ -159,6 +166,7 @@ export function registerNewsletterSignupRoutes(app: Express): void {
       created = r.created;
       confirmed = r.confirmed;
     });
+    await recorded;
     res.json({ ok: true, token: ok && created ? manageToken(email) : undefined, status: ok && confirmed ? "confirmed" : "pending", detailsSaved: Boolean(prefs) });
   });
 

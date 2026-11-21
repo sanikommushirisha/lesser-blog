@@ -6,6 +6,7 @@
 // sees them loaded and gets "Edit your details".
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useLocation } from "wouter";
 import { NlLayout, WRAP, EYEBROW, H1, CARD, BTN, INPUT } from "@/components/newsletters/nl-layout";
 import { useToast } from "@/hooks/use-toast";
 import { api, loadIdentity, saveIdentity, updateIdentity, type Identity } from "@/lib/newsletter-client";
@@ -45,11 +46,19 @@ export default function NewsletterPreferencesPage() {
   const [loadError, setLoadError] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
   const { toast } = useToast();
+  const [, navigate] = useLocation();
 
-  // A subscriber this browser knows: load whatever details they saved before.
+  // A subscriber this browser knows: fill the form with whatever they saved before.
+  // The copy this browser kept shows at once; if there is a token, the server's copy
+  // (the record) replaces it. A server answer of "nothing saved" never blanks the form.
   useEffect(() => {
     const id = loadIdentity();
     setIdentity(id);
+    const fill = (d: Preferences) => {
+      setForm({ work: d.work, income: d.income, state: d.state, interests: d.interests, pausedUntil: d.pausedUntil && d.pausedUntil >= today() ? d.pausedUntil : null });
+      setEditing(true);
+    };
+    if (id?.details) fill(id.details);
     if (!id?.token) {
       setLoading(false);
       return;
@@ -60,9 +69,8 @@ export default function NewsletterPreferencesPage() {
       if (!res.ok) setLoadError("We could not load your saved details right now. You can enter them again below.");
       const d = res.ok ? res.data.details : null;
       if (d) {
-        setForm({ work: d.work, income: d.income, state: d.state, interests: d.interests, pausedUntil: d.pausedUntil && d.pausedUntil >= today() ? d.pausedUntil : null });
-        setEditing(true);
-        updateIdentity({ hasDetails: true });
+        fill(d);
+        updateIdentity({ hasDetails: true, details: d });
       }
       setLoading(false);
     });
@@ -111,9 +119,10 @@ export default function NewsletterPreferencesPage() {
         }
         return setFormError(res.data.error ?? "We could not save your details. Please try again.");
       }
-      updateIdentity({ hasDetails: true });
+      updateIdentity({ hasDetails: true, details: checked.value });
       setEditing(true);
       toast({ title: "Details saved", description: checked.value.pausedUntil ? `Emails are marked as paused for ${PAUSE_DAYS / 7} weeks.` : "Your answers are saved." });
+      navigate("/newsletters");
       return;
     }
     // No saved subscription in this browser: subscribe with these details.
@@ -126,11 +135,12 @@ export default function NewsletterPreferencesPage() {
       }
       return setFormError(res.data.error ?? "Something went wrong. Please try again.");
     }
-    const id: Identity = { email: addr, token: res.data.token, confirmed: res.data.status === "confirmed", hasDetails: Boolean(res.data.detailsSaved) };
+    const id: Identity = { email: addr, token: res.data.token, confirmed: res.data.status === "confirmed", hasDetails: Boolean(res.data.detailsSaved), details: res.data.detailsSaved ? checked.value : undefined };
     saveIdentity(id);
     setIdentity(id);
     setEditing(true);
     toast({ title: "You are subscribed", description: id.confirmed ? "Your details are saved." : "Check your email to confirm. Your details are saved." });
+    navigate("/newsletters");
   }
 
   const paused = form.pausedUntil !== null;
