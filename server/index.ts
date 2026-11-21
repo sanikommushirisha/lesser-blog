@@ -56,7 +56,8 @@ app.use((req, res, next) => {
     const duration = Date.now() - start;
     if (path.startsWith("/api")) {
       let logLine = `${req.method} ${path} ${res.statusCode} in ${duration}ms`;
-      if (capturedJsonResponse) {
+      // The newsletter routes return a subscription token, so their bodies are never logged.
+      if (capturedJsonResponse && !path.startsWith("/api/newsletters")) {
         logLine += ` :: ${JSON.stringify(capturedJsonResponse)}`;
       }
 

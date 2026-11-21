@@ -217,6 +217,28 @@ export const PAGE_META: Record<string, PageMeta> = {
       breadcrumbs(["NRI tax filing", "/nris"]),
     ],
   }),
+  // Lesser Weekly newsletter pages (Kit). noindex while the issue content is placeholder:
+  // remove `robots` from "/newsletters" and the issue page once real issues are published.
+  "/newsletters": page("/newsletters", {
+    title: "Lesser Weekly: Free Newsletter and Past Issues | Lesser Tax",
+    description: "Lesser Weekly is a free email newsletter from Lesser Tax. Subscribe with your email, read every published issue and unsubscribe in one click whenever you like.",
+    robots: "noindex,follow",
+  }),
+  "/newsletters/welcome": page("/newsletters/welcome", {
+    title: "You're Subscribed to Lesser Weekly, Confirm | Lesser Tax",
+    description: "Thanks for subscribing to Lesser Weekly. Confirm your email so the newsletter can reach you, then add a few optional details about you to your subscription.",
+    robots: "noindex,follow",
+  }),
+  "/newsletters/preferences": page("/newsletters/preferences", {
+    title: "Lesser Weekly Details: Update Your Info | Lesser Tax",
+    description: "Add your work type, income range, state and interests to your Lesser Weekly subscription, or pause the emails. We keep ranges only, never exact figures.",
+    robots: "noindex,follow",
+  }),
+  "/newsletters/unsubscribe": page("/newsletters/unsubscribe", {
+    title: "Unsubscribe from Lesser Weekly in One Click | Lesser Tax",
+    description: "Stop getting Lesser Weekly in one click with no login, or update your details instead. You can always subscribe again whenever you like, at no cost.",
+    robots: "noindex,follow",
+  }),
   // Free tax tools (LD-41 hub, LD-42 estimator, LD-43 RSU, LD-44 401(k)).
   "/tools": page("/tools", {
     title: "Free Tax Calculators for NRIs and Tech | Lesser Tax",

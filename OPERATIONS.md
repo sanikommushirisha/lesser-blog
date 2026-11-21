@@ -141,3 +141,13 @@ not add passport posts.
 
 **Previewing the gate:** build with `VITE_GATE_PREVIEW=true`, then open any post
 with `?gate=preview`.
+
+## Lesser Weekly (Kit)
+
+`/newsletters/*` pages sign people up to Kit through `server/newsletters.ts` and `server/kit.ts`.
+
+- Env on the server (never in the browser or git): `KIT_API_KEY` (required), `KIT_FORM_ID` (optional, default 10210562), `NEWSLETTER_TOKEN_SECRET` (optional; signs the "manage this subscription" token, defaults to a value derived from the Kit key).
+- One-time: `npx tsx --env-file=.env.local script/kit-setup.ts` creates the Kit tags and custom fields (idempotent). Already run against the Lesser Tax Kit account on 2026-11-21.
+- New subscribers are created `inactive`, added to the double opt-in form (Kit sends the confirmation) and tagged `source-newsletters-page`. Only bands and categories reach Kit.
+- Kit failures never block the visitor: the call is logged and retried in memory (1, 5, 15, 60 minutes).
+- All `/newsletters` routes are `noindex` while the issue content is placeholder. Remove `robots` in `shared/page-meta.ts` once real issues exist.

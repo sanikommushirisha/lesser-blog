@@ -4,6 +4,7 @@ import { storage } from "./storage";
 import { insertSignupSchema, insertBusinessSignupSchema } from "@shared/schema";
 import { appendSignupToSheet, appendBusinessSignupToSheet } from "./google-sheets";
 import { registerNewsletterRoutes } from "./newsletter";
+import { registerNewsletterSignupRoutes } from "./newsletters";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -11,6 +12,7 @@ export async function registerRoutes(
 ): Promise<Server> {
 
   registerNewsletterRoutes(app);
+  registerNewsletterSignupRoutes(app);
 
   // /get-started has never been a route on this site, so older blog and
   // campaign links to it 404'd. Send them to the app's sign-up instead.
