@@ -242,7 +242,7 @@ export const PAGE_META: Record<string, PageMeta> = {
   // Free tax tools (LD-41 hub, LD-42 estimator, LD-43 RSU, LD-44 401(k)).
   "/tools": page("/tools", {
     title: "Free Tax Calculators for NRIs and Tech | Lesser Tax",
-    description: "Free tax estimator, RSU calculator, 401(k) calculator and Indian passport forms for tech professionals and NRIs in the US. No sign-up, nothing stored.",
+    description: "Free tax estimator, RSU calculator and 401(k) calculator for tech professionals and NRIs in the US. No sign-up, nothing stored. Built by a CPA-led firm.",
     jsonLd: [breadcrumbs(["Free tax tools", "/tools"])],
   }),
   "/tools/tax-estimator": page("/tools/tax-estimator", {

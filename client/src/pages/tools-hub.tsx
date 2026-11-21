@@ -32,12 +32,6 @@ export const TOOLS: { id: string; path: string; name: string; blurb: string }[] 
     name: "401(k) Calculator",
     blurb: "Project your balance, see tax saved and room under the limit, compare Roth and traditional, and compare options if you move back to India.",
   },
-  {
-    id: "passport-forms",
-    path: "/tools/indian-passport-forms",
-    name: "Indian Passport Forms",
-    blurb: "Fill every VFS USA form for Indian passport renewal: Annexure E, the appearance affidavit and the checklist. Free, nothing stored.",
-  },
 ];
 
 const HUB_FAQ: [string, string][] = [
@@ -99,11 +93,11 @@ export default function ToolsHubPage() {
               Free Tax Tools and Calculators for Tech Professionals and NRIs
             </h1>
             <p className="mb-10 max-w-3xl text-lg leading-relaxed text-muted-foreground">
-              Estimate your {TAX_YEAR} taxes, see what your RSUs really cost, plan your 401(k) and fill your Indian passport
-              forms. Made by Lesser Tax, a CPA-led tax firm. Free, with no sign-up.
+              Estimate your {TAX_YEAR} taxes, see what your RSUs really cost, and plan your 401(k). Made by Lesser Tax, a
+              CPA-led tax firm. Free, with no sign-up.
             </p>
             <JsonLd data={list} />
-            <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4" data-testid="tools-list">
+            <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-testid="tools-list">
               {TOOLS.map((t) => (
                 <li key={t.path}>
                   <ToolCard tool={t} />
