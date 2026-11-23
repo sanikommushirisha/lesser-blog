@@ -18,12 +18,12 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import SharedNavbar from "@/components/shared-navbar";
 import GoogleReviewsSection from "@/components/google-reviews-section";
 import googleLogo from "@assets/image_1772826572976.png";
-import lesserLogo from "@assets/lesser_logo.png";
 import teamDavidImg from "@assets/team_david_clean.webp";
 import teamVishweshImg from "@assets/team_vishwesh_clean.webp";
 import teamJithendraImg from "@assets/team_jithendra_clean.webp";
 import teamRobertImg from "@assets/team_robert_clean.webp";
 import { FaqJsonLd } from "@/components/json-ld";
+import { SiteFooter } from "@/components/site-footer";
 
 
 function createRipple(e: React.MouseEvent<HTMLElement>) {
@@ -1345,26 +1345,6 @@ function CTASection() {
   );
 }
 
-function GoogleFooter() {
-  return (
-    <footer className="relative bg-foreground overflow-hidden" data-testid="section-footer">
-      <div className="absolute inset-x-0 top-0 h-px" style={{ background: 'linear-gradient(90deg, transparent, rgba(3,79,70,0.2) 50%, transparent)' }} />
-      <div className="relative max-w-6xl mx-auto px-6 py-8">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-5">
-            <img src={lesserLogo} alt="Lesser Tax" width={96} height={96} className="w-auto h-8 brightness-0 invert opacity-70" data-testid="img-footer-logo" />
-          </div>
-          <div className="flex items-center gap-4 text-xs text-white/60">
-            <a href="/privacy" className="hover:text-white transition-colors">Privacy</a>
-            <a href="/terms" className="hover:text-white transition-colors">Terms</a>
-            <span>&copy; {new Date().getFullYear()} Lesser Tax Inc.</span>
-            <a href="mailto:use@lesser.tax" className="hover:text-white transition-colors" data-testid="link-footer-email">use@lesser.tax</a>
-          </div>
-        </div>
-      </div>
-    </footer>
-  );
-}
 
 export default function GooglePage() {
   useEffect(() => {
@@ -1384,7 +1364,7 @@ export default function GooglePage() {
       <FAQSection />
       <FaqJsonLd items={faqs} />
       <CTASection />
-      <GoogleFooter />
+      <SiteFooter />
     </div>
   );
 }

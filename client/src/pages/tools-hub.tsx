@@ -8,7 +8,8 @@ import PageBackdrop from "@/components/page-backdrop";
 import { JsonLd } from "@/components/json-ld";
 import { FaqSection } from "@/components/passport-forms-layout";
 import RelatedGuides, { GUIDES } from "@/components/related-guides";
-import { BookCallCta, ToolDisclaimer, ToolsFooter } from "@/components/tools/tool-frame";
+import { BookCallCta, ToolDisclaimer } from "@/components/tools/tool-frame";
+import { SiteFooter } from "@/components/site-footer";
 import { ToolIllustration } from "@/components/tools/tool-illustration";
 import { BASE_URL } from "@shared/page-meta";
 import { TAX_YEAR } from "@shared/tools/federal";
@@ -121,7 +122,7 @@ export default function ToolsHubPage() {
         </main>
       </div>
       <RelatedGuides heading="Tax guides to read next" guides={GUIDES.tech} />
-      <ToolsFooter />
+      <SiteFooter />
     </div>
   );
 }

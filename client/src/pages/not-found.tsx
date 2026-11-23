@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import SharedNavbar from "@/components/shared-navbar";
+import { SiteFooter } from "@/components/site-footer";
 
 // Served with a real 404 status (server/static.ts) and noindex, so search
 // engines drop the URL; visitors get a way back to the pages they likely wanted.
@@ -37,6 +38,7 @@ export default function NotFound() {
           ))}
         </ul>
       </main>
+      <SiteFooter />
     </div>
   );
 }

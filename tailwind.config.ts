@@ -2,7 +2,7 @@ import type { Config } from "tailwindcss";
 
 export default {
   darkMode: ["class"],
-  content: ["./client/index.html", "./client/src/**/*.{js,jsx,ts,tsx}", "./shared/passport-forms/**/*.{ts,tsx}"],
+  content: ["./client/index.html", "./client/src/**/*.{js,jsx,ts,tsx}", "./shared/passport-forms/**/*.{ts,tsx}", "./shared/site-footer.tsx"],
   theme: {
     extend: {
       borderRadius: {

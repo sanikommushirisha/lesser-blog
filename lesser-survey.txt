@@ -1,0 +1,686 @@
+
+===== OS =====
+PRETTY_NAME="Ubuntu 26.04 LTS"
+NAME="Ubuntu"
+7.0.0-1006-aws
+2
+               total        used        free      shared  buff/cache   available
+Mem:           7.7Gi       2.8Gi       1.9Gi        41Mi       3.3Gi       4.9Gi
+/dev/root        28G   25G  3.1G  90% /
+
+===== RUNTIMES =====
+node            -
+npm             -
+pnpm            -
+yarn            -
+pm2             -
+nvm             -
+docker          -
+docker-compose  -
+psql            psql (PostgreSQL) 18.6 (Ubuntu 18.6-0ubuntu0.26.04.1)
+nginx           nginx: invalid option: "-"
+caddy           -
+certbot         certbot 4.0.0
+apache2         -
+git             git version 2.53.0
+v22.23.2
+
+===== LISTENING_PORTS =====
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                                                                               
+LISTEN 0      200        127.0.0.1:5432       0.0.0.0:*    users:(("postgres",pid=925620,fd=6))                                                 
+LISTEN 0      128        127.0.0.1:37921      0.0.0.0:*    users:(("code-07f806f999",pid=1153457,fd=9))                                         
+LISTEN 0      511        127.0.0.1:22168      0.0.0.0:*    users:(("MainThread",pid=1152535,fd=24))                                             
+LISTEN 0      128        127.0.0.1:41395      0.0.0.0:*    users:(("code-e4c7e7b1d6",pid=47715,fd=12))                                          
+LISTEN 0      511        127.0.0.1:32779      0.0.0.0:*    users:(("MainThread",pid=1151023,fd=31))                                             
+LISTEN 0      511          0.0.0.0:3001       0.0.0.0:*    users:(("node",pid=1135265,fd=21))                                                   
+LISTEN 0      4096      127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=764311,fd=20))                                         
+LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=764311,fd=18))                                         
+LISTEN 0      511          0.0.0.0:443        0.0.0.0:*    users:(("nginx",pid=802396,fd=7),("nginx",pid=802395,fd=7),("nginx",pid=764331,fd=7))
+LISTEN 0      511        127.0.0.1:6379       0.0.0.0:*    users:(("redis-server",pid=1105699,fd=8))                                            
+LISTEN 0      4096         0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=1093051,fd=3),("systemd",pid=1,fd=347))                           
+LISTEN 0      511          0.0.0.0:80         0.0.0.0:*    users:(("nginx",pid=802396,fd=5),("nginx",pid=802395,fd=5),("nginx",pid=764331,fd=5))
+LISTEN 0      128        127.0.0.1:35759      0.0.0.0:*    users:(("code-e4c7e7b1d6",pid=1874,fd=12))                                           
+LISTEN 0      128        127.0.0.1:39781      0.0.0.0:*    users:(("code-08d4889f9e",pid=287812,fd=11))                                         
+LISTEN 0      511            [::1]:6379          [::]:*    users:(("redis-server",pid=1105699,fd=9))                                            
+LISTEN 0      511                *:3002             *:*    users:(("next-server (v1",pid=1140891,fd=21))                                        
+LISTEN 0      511                *:3000             *:*    users:(("next-server (v1",pid=1143291,fd=21))                                        
+LISTEN 0      4096            [::]:22            [::]:*    users:(("sshd",pid=1093051,fd=4),("systemd",pid=1,fd=348))                           
+LISTEN 0      511             [::]:80            [::]:*    users:(("nginx",pid=802396,fd=6),("nginx",pid=802395,fd=6),("nginx",pid=764331,fd=6))
+
+===== PM2 =====
+--- /home/ubuntu/apps/PR-bot-project/ecosystem.config.cjs
+// PM2 process definition for the backend only. The dashboard frontend is a
+// static SPA (see apps/dashboard-web) — it has no server process, nginx
+// serves its built files directly, so it does not belong here.
+//
+// `.cjs` extension is required: package.json sets "type": "module", and PM2
+// config files must be CommonJS.
+//
+// Usage: pm2 start ecosystem.config.cjs
+module.exports = {
+  apps: [
+    {
+      name: "pr-bot-backend",
+      script: "dist/index.js",
+      cwd: __dirname,
+      instances: 1,
+      exec_mode: "fork",
+      autorestart: true,
+      max_restarts: 10,
+      // .env is loaded by src/config/env.ts (dotenv) from process.cwd() at
+      // startup — no secrets need to be duplicated here.
+      env: {
+        NODE_ENV: "production",
+      },
+    },
+  ],
+};
+--- /home/ubuntu/apps/lesser-agents/ecosystem.config.js
+// pm2 process definition for running this API on an EC2 box.
+//
+// The app loads .env itself (pydantic-settings, env_file=".env" in
+// app/core/config.py), so `cwd` is the only thing pm2 has to get right.
+// No `env` block here on purpose: secrets stay in .env, which is gitignored,
+// and this file is safe to commit.
+module.exports = {
+  apps: [
+    {
+      name: 'lessers-agent',
+      cwd: __dirname,
+      script: '.venv/bin/uvicorn',
+      // Not a Node script -- pm2 must exec it directly, not via `node`.
+      interpreter: 'none',
+      args: [
+        'app.main:app',
+        // Loopback only: the Next.js app on this same box reaches it at
+        // AGENT_API_URL: <masked>
+        // something off-box must reach uvicorn without a reverse proxy.
+        '--host', '127.0.0.1',
+        '--port', '8000',
+        // I/O-bound (waiting on OpenAI), so normally ~1 worker per vCPU (this
+        // box has 2). Pinned to 1 here instead: this EC2 host already runs 4
+        // other always-on processes (lesser-blog, lesser-prod, lesser-staging,
+        // pr-bot-backend) and was down to ~280MB free / already swapping when
+        // this service was added. Raise to 2 only after confirming headroom
+        // (`free -h`) — a second worker fighting the others over ~1-2 cores
+        // and thin memory does more harm than good.
+        '--workers', '1',
+        // Must exceed any proxy's idle timeout, or the proxy reuses a
+        // connection uvicorn already closed and you get sporadic 502s.
+        '--timeout-keep-alive', '185',
+        '--proxy-headers',
+        '--forwarded-allow-ips', '*',
+      ].join(' '),
+
+      // uvicorn --workers already forks its own children. Letting pm2 cluster
+      // on top would double the process count and fight over port 8000.
+      instances: 1,
+      exec_mode: 'fork',
+
+      autorestart: true,
+      max_restarts: 10,
+      // Two workers idle around ~700MB. 1G is a crash-loop guard, not a target.
+      max_memory_restart: '1G',
+      merge_logs: true,
+      time: true,
+    },
+  ],
+}
+
+===== DOCKER =====
+/home/ubuntu/apps/lesser-agents/Dockerfile
+/home/ubuntu/.nvm/Dockerfile
+
+===== SYSTEMD_CUSTOM =====
+/etc/systemd/system/chronyd.service
+/etc/systemd/system/dbus-org.freedesktop.ModemManager1.service
+/etc/systemd/system/dbus-org.freedesktop.resolve1.service
+/etc/systemd/system/iscsi.service
+/etc/systemd/system/pm2-ubuntu.service
+/etc/systemd/system/redis.service
+/etc/systemd/system/snap.amazon-ssm-agent.amazon-ssm-agent.service
+/etc/systemd/system/syslog.service
+/etc/systemd/system/vmtoolsd.service
+--- /etc/systemd/system/iscsi.service
+[Unit]
+Description=Login to default iSCSI targets
+Documentation=man:iscsiadm(8) man:iscsid(8)
+Wants=network-online.target remote-fs-pre.target
+After=network-online.target iscsid.service
+Before=remote-fs-pre.target
+DefaultDependencies=no
+Conflicts=shutdown.target
+Before=shutdown.target
+# Must have some pre-defined targets to login to
+ConditionDirectoryNotEmpty=|/var/lib/iscsi/nodes
+# or have a session to use via iscsid
+ConditionDirectoryNotEmpty=|/sys/class/iscsi_session
+
+[Service]
+Type=oneshot
+RemainAfterExit=true
+# iscsiadm --login will return 21 if no nodes are configured,
+# and 15 if a session is alread logged in (which we do not
+# consider an error)
+SuccessExitStatus=15 21
+# Note: iscsid will be socket activated by iscsiadm
+ExecStart=/usr/sbin/iscsiadm -m node --loginall=automatic
+ExecStart=/usr/lib/open-iscsi/activate-storage.sh
+ExecStop=/usr/lib/open-iscsi/umountiscsi.sh
+ExecStop=/bin/sync
+ExecStop=/usr/lib/open-iscsi/logout-all.sh
+
+[Install]
+WantedBy=sysinit.target
+Alias=iscsi.service
+--- /etc/systemd/system/pm2-ubuntu.service
+[Unit]
+Description=PM2 process manager
+Documentation=https://pm2.keymetrics.io/
+After=network.target
+
+[Service]
+Type=forking
+User=ubuntu
+LimitNOFILE=infinity
+LimitNPROC=infinity
+LimitCORE=infinity
+Environment=PATH=/home/ubuntu/.nvm/versions/node/v22.23.2/bin:/home/ubuntu/.vscode-server/cli/servers/Stable-e4c7e7b1d6d060162f4aa7f8225271b67ce1df75/server/bin/remote-cli:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/ubuntu/.nvm/versions/node/v22.23.2/bin:/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
+Environment=PM2_HOME=/home/ubuntu/.pm2
+PIDFile=/home/ubuntu/.pm2/pm2.pid
+Restart=on-failure
+
+ExecStart=/home/ubuntu/.nvm/versions/node/v22.23.2/lib/node_modules/pm2/bin/pm2 resurrect
+ExecReload=/home/ubuntu/.nvm/versions/node/v22.23.2/lib/node_modules/pm2/bin/pm2 reload all
+ExecStop=/home/ubuntu/.nvm/versions/node/v22.23.2/lib/node_modules/pm2/bin/pm2 kill
+
+[Install]
+WantedBy=multi-user.target
+--- /etc/systemd/system/snap.amazon-ssm-agent.amazon-ssm-agent.service
+[Unit]
+# Auto-generated, DO NOT EDIT
+Description=Service for snap application amazon-ssm-agent.amazon-ssm-agent
+Requires=snap-amazon\x2dssm\x2dagent-13349.mount
+Wants=network.target
+After=snap-amazon\x2dssm\x2dagent-13349.mount network.target snapd.apparmor.service
+X-Snappy=yes
+
+[Service]
+EnvironmentFile=-/etc/environment
+ExecStart=/usr/bin/snap run amazon-ssm-agent
+SyslogIdentifier=amazon-ssm-agent.amazon-ssm-agent
+Restart=always
+WorkingDirectory=/var/snap/amazon-ssm-agent/13349
+TimeoutStopSec=1m0s
+Type=simple
+KillMode=process
+KillSignal=SIGTERM
+
+[Install]
+WantedBy=multi-user.target
+--- /etc/systemd/system/syslog.service
+[Unit]
+Description=System Logging Service
+Requires=syslog.socket
+Documentation=man:rsyslogd(8)
+Documentation=man:rsyslog.conf(5)
+Documentation=https://www.rsyslog.com/doc/
+
+[Service]
+Type=notify
+ExecStartPre=/usr/lib/rsyslog/reload-apparmor-profile
+ExecStart=/usr/sbin/rsyslogd -n -iNONE
+StandardOutput=null
+StandardError=journal
+Restart=on-failure
+
+# Increase the default a bit in order to allow many simultaneous
+# files to be monitored, we might need a lot of fds.
+LimitNOFILE=16384
+
+CapabilityBoundingSet=CAP_BLOCK_SUSPEND CAP_CHOWN CAP_DAC_OVERRIDE CAP_LEASE CAP_NET_ADMIN CAP_NET_BIND_SERVICE CAP_SYS_ADMIN CAP_SYS_RESOURCE CAP_SYSLOG CAP_MAC_ADMIN CAP_SETGID CAP_SETUID
+SystemCallFilter=@system-service
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+NoNewPrivileges=yes
+ProtectHome=no
+ProtectClock=yes
+ProtectHostname=yes
+
+[Install]
+WantedBy=multi-user.target
+Alias=syslog.service
+--- /etc/systemd/system/vmtoolsd.service
+[Unit]
+Description=Service for virtual machines hosted on VMware
+Documentation=http://open-vm-tools.sourceforge.net/about.php
+ConditionVirtualization=vmware
+DefaultDependencies=no
+Before=cloud-init-local.service
+After=vgauth.service
+After=apparmor.service
+RequiresMountsFor=/tmp
+After=systemd-remount-fs.service systemd-tmpfiles-setup.service systemd-modules-load.service
+
+[Service]
+ExecStart=/usr/bin/vmtoolsd
+TimeoutStopSec=5
+
+[Install]
+WantedBy=multi-user.target
+Alias=vmtoolsd.service
+
+===== NGINX =====
+user www-data;
+worker_processes auto;
+worker_cpu_affinity auto;
+pid /run/nginx.pid;
+error_log /var/log/nginx/error.log;
+include /etc/nginx/modules-enabled/*.conf;
+events {
+	worker_connections 768;
+}
+http {
+	sendfile on;
+	tcp_nopush on;
+	types_hash_max_size 2048;
+	server_tokens build; # Recommended practice is to turn this off
+	include /etc/nginx/mime.types;
+	default_type application/octet-stream;
+	ssl_protocols TLSv1.2 TLSv1.3; # Dropping SSLv3 (POODLE), TLS 1.0, 1.1
+	ssl_prefer_server_ciphers off; # Don't force server cipher order.
+	access_log /var/log/nginx/access.log;
+	gzip on;
+	include /etc/nginx/conf.d/*.conf;
+	include /etc/nginx/sites-enabled/*;
+}
+types {
+    text/html                                        html htm shtml;
+    text/css                                         css;
+    text/xml                                         xml;
+    image/gif                                        gif;
+    image/jpeg                                       jpeg jpg;
+    application/javascript                           js;
+    application/atom+xml                             atom;
+    application/rss+xml                              rss;
+    text/mathml                                      mml;
+    text/plain                                       txt;
+    text/vnd.sun.j2me.app-descriptor                 jad;
+    text/vnd.wap.wml                                 wml;
+    text/x-component                                 htc;
+    image/avif                                       avif;
+    image/png                                        png;
+    image/svg+xml                                    svg svgz;
+    image/tiff                                       tif tiff;
+    image/vnd.wap.wbmp                               wbmp;
+    image/webp                                       webp;
+    image/x-icon                                     ico;
+    image/x-jng                                      jng;
+    image/x-ms-bmp                                   bmp;
+    font/woff                                        woff;
+    font/woff2                                       woff2;
+    application/java-archive                         jar war ear;
+    application/json                                 json;
+    application/mac-binhex40                         hqx;
+    application/msword                               doc;
+    application/pdf                                  pdf;
+    application/postscript                           ps eps ai;
+    application/rtf                                  rtf;
+    application/vnd.apple.mpegurl                    m3u8;
+    application/vnd.google-earth.kml+xml             kml;
+    application/vnd.google-earth.kmz                 kmz;
+    application/vnd.ms-excel                         xls;
+    application/vnd.ms-fontobject                    eot;
+    application/vnd.ms-powerpoint                    ppt;
+    application/vnd.oasis.opendocument.graphics      odg;
+    application/vnd.oasis.opendocument.presentation  odp;
+    application/vnd.oasis.opendocument.spreadsheet   ods;
+    application/vnd.oasis.opendocument.text          odt;
+    application/vnd.openxmlformats-officedocument.presentationml.presentation
+                                                     pptx;
+    application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+                                                     xlsx;
+    application/vnd.openxmlformats-officedocument.wordprocessingml.document
+                                                     docx;
+    application/vnd.wap.wmlc                         wmlc;
+    application/wasm                                 wasm;
+    application/x-7z-compressed                      7z;
+    application/x-cocoa                              cco;
+    application/x-java-archive-diff                  jardiff;
+    application/x-java-jnlp-file                     jnlp;
+    application/x-makeself                           run;
+    application/x-perl                               pl pm;
+    application/x-pilot                              prc pdb;
+    application/x-rar-compressed                     rar;
+    application/x-redhat-package-manager             rpm;
+    application/x-sea                                sea;
+    application/x-shockwave-flash                    swf;
+    application/x-stuffit                            sit;
+    application/x-tcl                                tcl tk;
+    application/x-x509-ca-cert                       der pem crt;
+    application/x-xpinstall                          xpi;
+    application/xhtml+xml                            xhtml;
+    application/xslt+xml                             xsl xslt;
+    application/xspf+xml                             xspf;
+    application/zip                                  zip;
+    application/octet-stream                         bin exe dll;
+    application/octet-stream                         deb;
+    application/octet-stream                         dmg;
+    application/octet-stream                         iso img;
+    application/octet-stream                         msi msp msm;
+    audio/midi                                       mid midi kar;
+    audio/mpeg                                       mp3;
+    audio/ogg                                        ogg;
+    audio/x-m4a                                      m4a;
+    audio/x-realaudio                                ra;
+    video/3gpp                                       3gpp 3gp;
+    video/mp2t                                       ts;
+    video/mp4                                        mp4;
+    video/mpeg                                       mpeg mpg;
+    video/ogg                                        ogv;
+    video/quicktime                                  mov;
+    video/webm                                       webm;
+    video/x-flv                                      flv;
+    video/x-m4v                                      m4v;
+    video/x-matroska                                 mkv;
+    video/x-mng                                      mng;
+    video/x-ms-asf                                   asx asf;
+    video/x-ms-wmv                                   wmv;
+    video/x-msvideo                                  avi;
+}
+server {
+	listen 80 default_server;
+	listen [::]:80 default_server;
+	root /var/www/html;
+	index index.html index.htm index.nginx-debian.html;
+	server_name _;
+	location / {
+		try_files $uri $uri/ =404;
+	}
+}
+server {
+    server_name lesser.tax;
+    client_max_body_size 15m;
+    location = /api/signups {
+        proxy_pass http://127.0.0.1:3001;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+    location = /api/business-signups {
+        proxy_pass http://127.0.0.1:3001;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+    location /api/ {
+        rewrite ^/api/(.*)$ /app/api/$1 break;
+        proxy_pass http://127.0.0.1:3002;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_buffer_size 16k;
+        proxy_buffers 4 16k;
+        proxy_busy_buffers_size 32k;
+    }
+    location = /agent {
+        return 301 /agent/;
+    }
+    location /agent/ {
+        rewrite ^/agent/(.*)$ /api/$1 break;
+        proxy_pass http://127.0.0.1:8000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_buffering off;
+        proxy_cache off;
+        chunked_transfer_encoding on;
+        proxy_read_timeout 300s;
+        proxy_send_timeout 300s;
+    }
+    location = /bot {
+        return 301 /bot/;
+    }
+    location = /bot/health {
+        rewrite ^/bot/health$ /health break;
+        proxy_pass http://127.0.0.1:3003;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+    location /bot/webhooks/ {
+        rewrite ^/bot/webhooks/(.*)$ /webhooks/$1 break;
+        proxy_pass http://127.0.0.1:3003;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+    location /bot/api/ {
+        rewrite ^/bot/api/(.*)$ /api/$1 break;
+        proxy_pass http://127.0.0.1:3003;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+    location /bot/ {
+        alias /var/www/bot/;
+        try_files $uri $uri/ /bot/index.html;
+    }
+    location /app {
+        proxy_pass http://127.0.0.1:3002;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_buffer_size 16k;
+        proxy_buffers 4 16k;
+        proxy_busy_buffers_size 32k;
+    }
+    location / {
+        proxy_pass http://127.0.0.1:3001;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_buffer_size 16k;
+        proxy_buffers 4 16k;
+        proxy_busy_buffers_size 32k;
+    }
+    listen 443 ssl; # managed by Certbot
+    ssl_certificate /etc/letsencrypt/live/lesser.tax/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/lesser.tax/privkey.pem; # managed by Certbot
+    include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
+}
+server {
+    if ($host = lesser.tax) {
+        return 301 https://$host$request_uri;
+    } # managed by Certbot
+    server_name lesser.tax;
+    listen 80;
+    return 404; # managed by Certbot
+}
+ssl_session_cache shared:le_nginx_SSL:10m;
+ssl_session_timeout 1440m;
+ssl_session_tickets off;
+ssl_protocols TLSv1.2 TLSv1.3;
+ssl_prefer_server_ciphers off;
+ssl_ciphers "ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:DHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-GCM-SHA384";
+server {
+    listen 80;
+    server_name www.lesser.tax;
+    location / { return 301 https://lesser.tax$request_uri; }
+    listen 443 ssl; # managed by Certbot
+    ssl_certificate /etc/letsencrypt/live/lesser.tax/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/lesser.tax/privkey.pem; # managed by Certbot
+    include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
+}
+server {
+    listen 80;
+    server_name app.lesser.tax;
+    location / { return 301 https://lesser.tax/app$request_uri; }
+    listen 443 ssl; # managed by Certbot
+    ssl_certificate /etc/letsencrypt/live/lesser.tax/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/lesser.tax/privkey.pem; # managed by Certbot
+    include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
+}
+server {
+    listen 80;
+    server_name blog.lesser.tax;
+    location / { rewrite ^/(.*)$ https://lesser.tax/blog/$1 permanent; }
+    listen 443 ssl; # managed by Certbot
+    ssl_certificate /etc/letsencrypt/live/lesser.tax/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/lesser.tax/privkey.pem; # managed by Certbot
+    include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
+}
+server {
+    server_name staging.lesser.tax;
+    client_max_body_size 15m;
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Host $host;
+
+===== CADDY =====
+
+===== CERTS =====
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Found the following certs:
+  Certificate Name: lesser.tax
+    Serial Number: 6a0df8c5ad0b110da427a8aa1adbe9afdc7
+    Key Type: ECDSA
+    Domains: lesser.tax app.lesser.tax blog.lesser.tax www.lesser.tax
+    Expiry Date: 2026-12-25 11:05:24+00:00 (VALID: 68 days)
+    Certificate Path: /etc/letsencrypt/live/lesser.tax/fullchain.pem
+    Private Key Path: /etc/letsencrypt/live/lesser.tax/privkey.pem
+  Certificate Name: staging.lesser.tax
+    Serial Number: 6e997f908119506da30dfb258b1fe20b0e0
+    Key Type: ECDSA
+    Domains: staging.lesser.tax
+    Expiry Date: 2027-01-01 20:32:36+00:00 (VALID: 76 days)
+    Certificate Path: /etc/letsencrypt/live/staging.lesser.tax/fullchain.pem
+    Private Key Path: /etc/letsencrypt/live/staging.lesser.tax/privkey.pem
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+===== APP_DIRS =====
+/home/ubuntu:
+total 240
+drwxr-x--- 16 ubuntu ubuntu  4096 Oct 17 19:51 .
+drwxr-xr-x  4 root   root    4096 Oct  9 20:51 ..
+-rw-------  1 ubuntu ubuntu  7496 Oct 17 02:13 .bash_history
+-rw-r--r--  1 ubuntu ubuntu   220 Feb 13  2026 .bash_logout
+-rw-r--r--  1 ubuntu ubuntu  3968 Aug  3 19:04 .bashrc
+drwx------ 10 ubuntu ubuntu  4096 Oct  9 20:43 .cache
+drwx------ 14 ubuntu ubuntu  4096 Oct 17 20:21 .claude
+-rw-------  1 ubuntu ubuntu 79913 Oct 17 19:51 .claude.json
+-rw-------  1 ubuntu ubuntu 63112 Sep  5 21:24 .claude.json.backup
+drwxrwxr-x  4 ubuntu ubuntu  4096 Aug 31 19:45 .config
+drwx------  5 ubuntu ubuntu  4096 Oct  5 19:40 .copilot
+drwxrwxr-x  3 ubuntu ubuntu  4096 Aug  3 19:09 .dotnet
+-rw-rw-r--  1 ubuntu ubuntu    61 Aug  3 20:21 .gitconfig
+-rw-------  1 ubuntu ubuntu    20 Oct 11 19:06 .lesshst
+drwxrwxr-x  4 ubuntu ubuntu  4096 Aug 31 20:02 .local
+drwxrwxr-x  7 ubuntu ubuntu  4096 Oct 16 21:44 .npm
+drwxrwxr-x  8 ubuntu ubuntu  4096 Aug  3 19:05 .nvm
+drwxrwxr-x  5 ubuntu ubuntu  4096 Aug  3 20:35 .pm2
+-rw-r--r--  1 ubuntu ubuntu   807 Feb 13  2026 .profile
+drwx------  2 ubuntu ubuntu  4096 Aug  8 21:00 .ssh
+drwx------  3 ubuntu ubuntu  4096 Sep 27 18:31 .supabase
+drwxr-x---  5 ubuntu ubuntu  4096 Oct 17 19:37 .vscode-server
+-rw-rw-r--  1 ubuntu ubuntu   183 Oct  3 17:21 .wget-hsts
+drwxrwxr-x  7 ubuntu ubuntu  4096 Sep 30 17:49 apps
+drwx------  3 ubuntu ubuntu  4096 Sep 29 20:34 backups
+
+/opt:
+total 8
+drwxr-xr-x  2 root root 4096 Jun  4 05:29 .
+drwxr-xr-x 19 root root 4096 Aug  4 19:52 ..
+
+/srv:
+total 8
+drwxr-xr-x  2 root root 4096 Jun  4 05:29 .
+drwxr-xr-x 19 root root 4096 Aug  4 19:52 ..
+
+/var/www:
+total 16
+drwxr-xr-x  4 root   root   4096 Sep  2 20:36 .
+drwxr-xr-x 14 root   root   4096 Aug  3 20:36 ..
+drwxrwxr-x  3 ubuntu ubuntu 4096 Sep  3 21:38 bot
+drwxr-xr-x  2 root   root   4096 Aug  3 20:36 html
+--- /home/ubuntu/apps/PR-bot-project
+origin	https://github.com/sanikommushirisha/PR-bot-project.git (fetch)
+main
+efefd65 handled the error coming while claude running in the bot
+. .. .env .env.example .git .gitignore DEPLOY.md ON_HOLD.md README.md apps data deploy dist ecosystem.config.cjs package.json pnpm-lock.yaml pnpm-workspace.yaml scratch src tsconfig.json tsconfig.typecheck.json 
+  env file /home/ubuntu/apps/PR-bot-project/.env keys:
+LINEAR_API_KEY LINEAR_TEAM_KEY LINEAR_TRIGGER_STATE_NAME LINEAR_WEBHOOK_SECRET SLACK_BOT_TOKEN SLACK_ALLOWED_CHANNEL_ID SLACK_SIGNING_SECRET GITHUB_TOKEN GITHUB_REPO GITHUB_BASE_BRANCH ANTHROPIC_API_KEY SCRATCH_DIR DB_PATH PORT DASHBOARD_USERNAME DASHBOARD_PASSWORD DASHBOARD_JWT_SECRET DASHBOARD_CORS_ORIGINS 
+  env file /home/ubuntu/apps/PR-bot-project/.env.example keys:
+LINEAR_API_KEY LINEAR_TEAM_KEY LINEAR_TRIGGER_STATE_NAME LINEAR_WEBHOOK_SECRET SLACK_BOT_TOKEN SLACK_ALLOWED_CHANNEL_ID SLACK_SIGNING_SECRET GITHUB_TOKEN GITHUB_REPO GITHUB_BASE_BRANCH ANTHROPIC_API_KEY SCRATCH_DIR DB_PATH PORT DASHBOARD_USERNAME DASHBOARD_PASSWORD DASHBOARD_JWT_SECRET DASHBOARD_CORS_ORIGINS 
+--- /home/ubuntu/.nvm
+origin	https://github.com/nvm-sh/nvm.git (fetch)
+977563e v0.40.3
+. .. .cache .dockerignore .editorconfig .git .gitattributes .github .gitignore .gitmodules .mailmap .npmrc .travis.yml CODE_OF_CONDUCT.md CONTRIBUTING.md Dockerfile GOVERNANCE.md LICENSE.md Makefile PROJECT_CHARTER.md README.md ROADMAP.md alias bash_completion install.sh nvm-exec nvm.sh package.json rename_test.sh test update_test_mocks.sh versions 
+
+===== POSTGRES =====
+● postgresql@18-main.service - PostgreSQL Cluster 18-main
+     Loaded: loaded (/usr/lib/systemd/system/postgresql@.service; enabled-runtime; preset: enabled)
+     Active: active (running) since Fri 2026-10-09 06:32:05 UTC; 1 week 1 day ago
+ Invocation: a000b78e2b204082b7bdb64f48304428
+   Main PID: 925620 (postgres)
+PostgreSQL 18.6 (Ubuntu 18.6-0ubuntu0.26.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, 64-bit
+postgres
+lesser_staging_rehearsal
+lesser_staging
+lesser_prod
+postgres
+lesser_app
+lesser_prod_app
+retool_readonly
+conf.d
+environment
+pg_ctl.conf
+pg_hba.conf
+pg_hba.conf.bak-20261009-retool
+pg_ident.conf
+postgresql.conf
+start.conf
+
+===== CRON =====
+certbot
+e2scrub_all
+
+===== DEPLOY_SCRIPTS =====
+
+===== FIREWALL =====
+Status: inactive

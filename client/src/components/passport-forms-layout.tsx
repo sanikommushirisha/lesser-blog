@@ -8,7 +8,7 @@ import SharedNavbar from "@/components/shared-navbar";
 import { FaqJsonLd } from "@/components/json-ld";
 import PageBackdrop from "@/components/page-backdrop";
 import RelatedGuides, { GUIDES } from "@/components/related-guides";
-import lesserLogo from "@assets/lesser_logo.png";
+import { SiteFooter } from "@/components/site-footer";
 
 export function FormsPageFrame({ sourcePage, children }: { sourcePage: string; children: ReactNode }) {
   return (
@@ -19,7 +19,7 @@ export function FormsPageFrame({ sourcePage, children }: { sourcePage: string; c
         <main className="relative pt-28 pb-16">{children}</main>
       </div>
       <RelatedGuides heading="Indian passport renewal guides" guides={GUIDES.passport} />
-      <FormsFooter />
+      <SiteFooter />
     </div>
   );
 }
@@ -49,20 +49,3 @@ export function FaqSection({ items }: { items: [string, string][] }) {
   );
 }
 
-function FormsFooter() {
-  return (
-    <footer className="relative overflow-hidden bg-foreground">
-      <div className="relative mx-auto max-w-6xl px-6 py-8">
-        <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
-          <img src={lesserLogo} alt="Lesser Tax" width={96} height={96} className="h-8 w-auto opacity-70 brightness-0 invert" />
-          <div className="flex items-center gap-4 text-xs text-white/60">
-            <a href="/marketplace" className="transition-colors hover:text-white">Passport renewal</a>
-            <a href="/privacy" className="transition-colors hover:text-white">Privacy</a>
-            <a href="/terms" className="transition-colors hover:text-white">Terms</a>
-            <a href="mailto:use@lesser.tax" className="transition-colors hover:text-white">use@lesser.tax</a>
-          </div>
-        </div>
-      </div>
-    </footer>
-  );
-}

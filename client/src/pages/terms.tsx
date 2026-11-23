@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import SharedNavbar from "@/components/shared-navbar";
+import { SiteFooter } from "@/components/site-footer";
 
 export default function TermsPage() {
   useEffect(() => {
@@ -97,6 +98,7 @@ export default function TermsPage() {
           </div>
         </div>
       </div>
+      <SiteFooter />
     </>
   );
 }

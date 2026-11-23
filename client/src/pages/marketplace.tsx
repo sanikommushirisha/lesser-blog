@@ -14,6 +14,7 @@ import teamDavidImg from "@assets/team_david_clean.webp";
 import teamVishweshImg from "@assets/team_vishwesh_clean.webp";
 import { openIntercomWithText } from "@shared/intercom-prefill";
 import teamJithendraImg from "@assets/team_jithendra_clean.webp";
+import { SiteFooter } from "@/components/site-footer";
 
 // The app's marketplace, on the public site. Live tools ask a signed-out
 // visitor to sign in or sign up right here (AuthModal), then open the tool in
@@ -327,6 +328,7 @@ export default function MarketplacePage() {
           <RelatedLinks />
         </div>
       </main>
+      <SiteFooter />
 
       {selected && (
         <AuthModal

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import SharedNavbar from "@/components/shared-navbar";
 import { WEBINARS, type WebinarEntry } from "@shared/webinars";
+import { SiteFooter } from "@/components/site-footer";
 
 // Same card as the blog's post list (blog/src/components/PostCard.tsx): rounded image with a
 // label chip (top right here, so it never covers the headline in the event image), a small date line, a bold two-line title and a person row.
@@ -117,6 +118,7 @@ export default function WebinarsPage() {
           )}
         </section>
       </main>
+      <SiteFooter />
     </>
   );
 }

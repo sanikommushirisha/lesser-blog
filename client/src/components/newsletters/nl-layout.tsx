@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
 import SharedNavbar from "@/components/shared-navbar";
 import PageBackdrop from "@/components/page-backdrop";
-import lesserLogo from "@assets/lesser_logo_wordmark.png";
+import { SiteFooter } from "@/components/site-footer";
 
 /**
  * Page frame for every /newsletters screen: site navbar, faint green backdrop,
- * content and the blog's footer. The frame is a full-height column and the
+ * content and the shared site footer. The frame is a full-height column and the
  * content grows (flex-1), so the footer sits at the very bottom of the screen
  * however little content a page has, exactly like the blog.
  */
@@ -17,44 +17,11 @@ export function NlLayout({ children, sourcePage }: { children: ReactNode; source
         <PageBackdrop />
         <main className="relative pt-28 pb-16">{children}</main>
       </div>
-      <NlFooter />
+      <SiteFooter className="mt-20" />
     </div>
   );
 }
 
-/** Same footer as the blog (blog/src/components/Footer.tsx): logo and tagline, quick links, legal, copyright. */
-export function NlFooter() {
-  return (
-    <footer className="mt-20 bg-foreground">
-      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-12 sm:grid-cols-3">
-        <div>
-          <img src={lesserLogo} alt="Lesser Tax" width={237} height={103} className="h-10 w-auto brightness-0 invert" />
-          <p className="mt-3 text-sm text-white/60">Flat-fee tax planning &amp; filing for tech professionals.</p>
-        </div>
-        <div>
-          <h2 className="text-sm font-semibold !text-white">Quick links</h2>
-          <ul className="mt-3 space-y-2 text-sm text-white/60">
-            <li><a href="/" className="transition-colors hover:text-white">Home</a></li>
-            <li><a href="/#pricing" className="transition-colors hover:text-white">Pricing</a></li>
-            <li><a href="/blog" className="transition-colors hover:text-white">Blog</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2 className="text-sm font-semibold !text-white">Legal</h2>
-          <ul className="mt-3 space-y-2 text-sm text-white/60">
-            <li><a href="/privacy" className="transition-colors hover:text-white">Privacy policy</a></li>
-            <li><a href="/terms" className="transition-colors hover:text-white">Terms of service</a></li>
-          </ul>
-        </div>
-      </div>
-      <div className="border-t border-white/10">
-        <p className="mx-auto max-w-7xl px-6 py-5 text-xs text-white/60">
-          © <span suppressHydrationWarning>{new Date().getFullYear()}</span> Lesser. All rights reserved.
-        </p>
-      </div>
-    </footer>
-  );
-}
 
 export const WRAP = "mx-auto max-w-6xl px-6";
 export const NARROW = "mx-auto max-w-3xl px-6";

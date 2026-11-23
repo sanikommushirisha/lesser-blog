@@ -2,6 +2,7 @@
 @import 'tailwindcss';
 /* The free passport form widgets live in shared/ (outside this app): scan them too. */
 @source '../../shared/passport-forms';
+@source '../../shared/site-footer.tsx';
 
 /* LESSER BRAND THEME — mirrors the marketing site's tokens, expressed in
    Tailwind v4 @theme syntax (this app is on v4; the marketing site is on

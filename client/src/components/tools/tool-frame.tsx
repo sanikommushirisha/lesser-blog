@@ -13,7 +13,7 @@ import RelatedGuides, { type Guide } from "@/components/related-guides";
 import { FaqSection } from "@/components/passport-forms-layout";
 import { trackTool } from "@/lib/tool-analytics";
 import { TAX_YEAR, TOOLS_FIGURES_CHECKED } from "@shared/tools/federal";
-import lesserLogo from "@assets/lesser_logo.png";
+import { SiteFooter } from "@/components/site-footer";
 
 export const TOOLS_HUB = "/tools";
 
@@ -120,26 +120,8 @@ export default function ToolFrame(p: ToolFrameProps) {
         </main>
       </div>
       <RelatedGuides heading={p.guides.heading} guides={p.guides.items} />
-      <ToolsFooter />
+      <SiteFooter />
     </div>
   );
 }
 
-export function ToolsFooter() {
-  return (
-    <footer className="relative overflow-hidden bg-foreground">
-      <div className="relative mx-auto max-w-6xl px-6 py-8">
-        <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
-          <img src={lesserLogo} alt="Lesser Tax" width={96} height={96} className="h-8 w-auto opacity-70 brightness-0 invert" />
-          <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-white/60">
-            <a href={TOOLS_HUB} className="transition-colors hover:text-white">Free tax tools</a>
-            <a href="/blog" className="transition-colors hover:text-white">Blog</a>
-            <a href="/privacy" className="transition-colors hover:text-white">Privacy</a>
-            <a href="/terms" className="transition-colors hover:text-white">Terms</a>
-            <a href="mailto:use@lesser.tax" className="transition-colors hover:text-white">use@lesser.tax</a>
-          </div>
-        </div>
-      </div>
-    </footer>
-  );
-}
