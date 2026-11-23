@@ -27,7 +27,7 @@ export default function NewsletterWelcomePage() {
       text: hasDetails ? "Your work type, income range, state and interests are saved. You can change them any time." : "Work type, income range, state and interests, saved as ranges and categories.",
       action: <a className={BTN} href="/newsletters/preferences">{hasDetails ? "Edit details" : "Add details"}</a>,
     },
-    { title: "See published issues", text: "Everything we have sent to the web is listed on the newsletter page.", action: <a className={BTN_GHOST} href="/newsletters">View issues</a> },
+    { title: "See published editions", text: "Everything we have sent to the web is listed on the newsletter page.", action: <a className={BTN_GHOST} href="/newsletters">View editions</a> },
   ];
 
   return (

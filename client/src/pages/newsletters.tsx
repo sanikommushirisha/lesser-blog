@@ -57,7 +57,7 @@ export default function NewslettersPage() {
         <div className="max-w-2xl">
           <p className={EYEBROW}>From Lesser Tax</p>
           <h1 className={H1}>Lesser Weekly</h1>
-          <p className="mb-6 text-lg leading-relaxed text-muted-foreground">A free weekly email from Lesser Tax.</p>
+          <p className="mb-6 text-lg leading-relaxed text-muted-foreground">A weekly email from Lesser Tax.</p>
           <SubscribeForm id="hero" />
           <p className="mt-3 inline-flex items-center gap-2 text-sm text-muted-foreground" data-testid="newsletter-subscriber-count">
             <Check className="h-4 w-4 text-primary" aria-hidden="true" />
@@ -70,11 +70,11 @@ export default function NewslettersPage() {
         </div>
       </section>
 
-      <section className={`${WRAP} mt-16`} aria-labelledby="nl-issues">
-        <h2 id="nl-issues" className={`${H2} mb-4`}>Issues</h2>
-        {state.status === "loading" && <NoData>Loading issues...</NoData>}
-        {state.status === "error" && <NoData>We could not load the issues right now. Please try again in a few minutes.</NoData>}
-        {state.status === "ready" && state.data.issues.length === 0 && <NoData>No issues published yet. Subscribe above and the first one will reach your inbox.</NoData>}
+      <section className={`${WRAP} mt-16`} aria-labelledby="nl-editions">
+        <h2 id="nl-editions" className={`${H2} mb-4`}>Editions</h2>
+        {state.status === "loading" && <NoData>Loading editions...</NoData>}
+        {state.status === "error" && <NoData>We could not load the editions right now. Please try again in a few minutes.</NoData>}
+        {state.status === "ready" && state.data.issues.length === 0 && <NoData>No editions published yet. Subscribe above and the first one will reach your inbox.</NoData>}
         {state.status === "ready" && state.data.issues.length > 0 && (
           <ul className="rounded-[20px] border border-[#e0e8e5] bg-white px-6">
             {state.data.issues.map((i, n) => <IssueRow key={i.id} issue={i} first={n === 0} />)}

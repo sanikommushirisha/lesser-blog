@@ -69,7 +69,7 @@ export function SubscribeForm({ id, className = "" }: { id: string; className?: 
           className="absolute -left-[9999px] h-px w-px opacity-0"
         />
         <button className={`${BTN} whitespace-nowrap`} type="submit" disabled={busy} data-testid={`button-newsletter-${id}`}>
-          {busy ? "Subscribing..." : "Subscribe free"}
+          {busy ? "Subscribing..." : "Subscribe"}
         </button>
       </form>
       <p id={`${id}-msg`} role="status" className={`mt-2 min-h-5 text-sm ${error ? "text-red-600" : "text-muted-foreground"}`}>

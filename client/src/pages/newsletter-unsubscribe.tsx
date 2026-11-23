@@ -65,7 +65,7 @@ export default function NewsletterUnsubscribePage() {
                 </>
               ) : (
                 <p className="max-w-md text-muted-foreground">
-                  To stop Lesser Weekly, use the unsubscribe link at the bottom of any issue. It works in one click, with no login. Want fewer emails instead? Change your{" "}
+                  To stop Lesser Weekly, use the unsubscribe link at the bottom of any edition. It works in one click, with no login. Want fewer emails instead? Change your{" "}
                   <a href="/newsletters/preferences" className="font-semibold text-primary hover:underline">preferences</a>.
                 </p>
               )}
