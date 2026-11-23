@@ -444,7 +444,7 @@ function HeroBackground() {
   );
 }
 
-const ROTATING_WORDS = ["tech employees", "business owners", "solopreneurs"];
+const ROTATING_WORDS = ["tech employees", "solopreneurs"];
 const WORD_HOLD = 2800;
 const CHAR_STAGGER = 40;
 const EXIT_DURATION = 400;
