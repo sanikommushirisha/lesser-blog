@@ -163,18 +163,6 @@ function useMagneticButton(strength = 0.3) {
   return { ref, onMouseMove, onMouseLeave };
 }
 
-function createRipple(e: React.MouseEvent<HTMLElement>) {
-  const el = e.currentTarget;
-  const rect = el.getBoundingClientRect();
-  const ripple = document.createElement('span');
-  ripple.className = 'btn-ripple';
-  ripple.style.left = `${e.clientX - rect.left}px`;
-  ripple.style.top = `${e.clientY - rect.top}px`;
-  el.appendChild(ripple);
-  setTimeout(() => ripple.remove(), 600);
-}
-
-
 function SectionDecorations({ variant = "default" }: { variant?: "default" | "alt" | "dark" }) {
   const color = variant === "dark" ? "255,255,255" : "3,79,70";
   const baseOpacity = variant === "dark" ? 0.04 : 0.03;
@@ -1599,86 +1587,6 @@ function FAQSection() {
   );
 }
 
-function CTASection() {
-  const { ref, isVisible } = useInView();
-
-  return (
-    <section ref={ref} className="relative py-24 lg:py-32 overflow-hidden" data-testid="section-cta">
-      <div className="absolute inset-0 bg-foreground" />
-
-      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-        <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(3,79,70,0.15) 0%, transparent 70%)' }} />
-        <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse 60% 60% at 80% 100%, rgba(3,79,70,0.08) 0%, transparent 60%)' }} />
-        <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse 40% 40% at 10% 80%, rgba(3,79,70,0.06) 0%, transparent 60%)' }} />
-
-        <svg className="absolute inset-0 w-full h-full" style={{ opacity: 0.03 }}>
-          <defs>
-            <pattern id="cta-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" strokeWidth="0.5" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#cta-grid)" />
-        </svg>
-
-        <div className="absolute top-[15%] right-[10%] w-20 h-20 rounded-2xl border border-white/5 rotate-12 section-bg-float" />
-        <div className="absolute bottom-[20%] left-[8%] w-14 h-14 rounded-xl border border-white/5 -rotate-12 section-bg-float-reverse" />
-        <div className="absolute top-[50%] right-[25%] w-8 h-8 rounded-lg border border-white/4 rotate-45 section-bg-float" />
-      </div>
-
-      <div className="absolute inset-x-0 top-0 h-px" style={{ background: 'linear-gradient(90deg, transparent, rgba(3,79,70,0.3) 50%, transparent)' }} />
-
-      <div className="relative max-w-3xl mx-auto px-6 text-center">
-        <div className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 mb-8 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
-          <div className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-          <span className="text-xs font-semibold text-white/60 uppercase tracking-[0.15em]">Limited availability</span>
-        </div>
-
-        <h2
-          className={`text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-[-0.03em] text-white tracking-tight mb-6 transition-all duration-700 delay-100 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
-          data-testid="text-cta-heading"
-        >
-          Ready to stop overpaying{" "}
-          <br />
-          <span className="relative">
-            on taxes?
-            <span className="absolute -bottom-2 left-0 right-0 h-[3px] rounded-full" style={{ background: 'linear-gradient(90deg, rgba(3,79,70,0.8), rgba(3,79,70,0.2))' }} />
-          </span>
-        </h2>
-        <p
-          className={`text-lg text-white/55 mb-12 max-w-xl mx-auto leading-relaxed transition-all duration-700 delay-200 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
-          data-testid="text-cta-subheading"
-        >
-          Answer a few questions about your tax situation and see your flat annual fee instantly.
-        </p>
-
-        <div className={`flex flex-wrap justify-center gap-4 transition-all duration-700 delay-300 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-          <a
-            href="https://lesser.tax/app/auth/sign-up"
-            onClick={(e) => { createRipple(e); }}
-            className="group relative inline-flex items-center gap-2.5 px-8 py-4 text-base font-semibold text-foreground bg-white rounded-xl transition-all duration-300 hover:shadow-[0_8px_32px_rgba(255,255,255,0.25)] hover:scale-[1.03] active:scale-[0.98] no-default-hover-elevate overflow-hidden cta-btn-shimmer"
-            data-testid="button-cta-primary"
-          >
-            <span className="btn-magnetic-text relative z-10">
-              Talk to an expert
-              <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </span>
-          </a>
-        </div>
-
-        <div className={`flex items-center justify-center gap-6 mt-10 transition-all duration-700 delay-400 ${isVisible ? 'opacity-100' : 'opacity-0'}`}>
-          {["Flat-fee pricing", "No hourly billing", "Cancel anytime"].map((item, i) => (
-            <div key={i} className="flex items-center gap-2">
-              <CheckCircle2 className="w-3.5 h-3.5 text-primary/70" />
-              <span className="text-xs text-white/40 font-medium">{item}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-
 export default function LandingPage() {
   return (
     <div className="min-h-screen bg-white dark:bg-background">
@@ -1696,7 +1604,6 @@ export default function LandingPage() {
       <FAQSection />
       <FaqJsonLd items={faqs} />
       <RelatedGuides heading="Tax guides for tech professionals" guides={GUIDES.tech} />
-      <CTASection />
       <SiteFooter />
     </div>
   );
