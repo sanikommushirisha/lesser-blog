@@ -3,7 +3,7 @@ import compression from "compression";
 import fs from "fs";
 import path from "path";
 import { NOT_FOUND_META, normalizePath, routeMeta, type PageMeta } from "../shared/page-meta";
-import { mountSitemap } from "./sitemap";
+import { hasPage, mountSitemap } from "./sitemap";
 
 export { PAGE_META } from "../shared/page-meta";
 export type { PageMeta } from "../shared/page-meta";
@@ -267,7 +267,21 @@ export function serveStatic(app: Express) {
   });
   // The two service pages were removed: their links (search results, old posts) go to the NRI services page.
   app.get(["/services/passport-renewal", "/services/india-tax-filing"], (_req: Request, res: Response) => res.redirect(301, "/marketplace"));
+  app.get("/services/business-tax", (_req: Request, res: Response) => res.redirect(301, "/business"));
   app.use(express.static(distPath, staticOptions()));
+
+  // Redirect old post links at the site root after giving static files priority.
+  const blogDir = path.resolve(distPath, "blog");
+  app.get("/:slug", (req: Request, res: Response, next: NextFunction) => {
+    const slug = String(req.params.slug ?? "");
+    if (!/^[a-z0-9-]+$/.test(slug) || routeMeta("/" + slug) || !hasPage(blogDir, slug)) {
+      next();
+      return;
+    }
+    const queryStart = req.originalUrl.indexOf("?");
+    const query = queryStart === -1 ? "" : req.originalUrl.slice(queryStart);
+    res.redirect(301, `/blog/${slug}${query}`);
+  });
 
   app.use("/{*path}", marketingPages(distPath, path.resolve(__dirname, "prerendered")));
 }

@@ -131,7 +131,7 @@ function postsFromBlogSitemap(blogDir: string): SanityPost[] {
 }
 
 /** Whether the blog has a prerendered page for this slug, i.e. /blog/<slug> answers 200. */
-function hasPage(blogDir: string, slug: string): boolean {
+export function hasPage(blogDir: string, slug: string): boolean {
   const file = path.resolve(blogDir, slug, "index.html");
   return file.startsWith(blogDir + path.sep) && fs.existsSync(file);
 }
