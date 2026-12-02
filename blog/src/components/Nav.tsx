@@ -12,6 +12,8 @@ import { NAV_GROUPS } from '../../../shared/nav-links'
  */
 
 const SIGN_UP = 'https://lesser.tax/app/auth/sign-up'
+// Returning clients go straight to the login screen, not sign-up.
+const LOGIN = 'https://lesser.tax/app/auth/login'
 const WHATSAPP = 'https://wa.me/12098842051'
 
 function Chevron({ open }: { open: boolean }) {
@@ -157,6 +159,12 @@ export function Nav() {
             <WhatsApp />
           </a>
           <a
+            href={LOGIN}
+            className="hidden items-center rounded-full px-4 py-2 text-sm font-semibold text-foreground/80 transition-all duration-300 hover:bg-muted/50 hover:text-primary sm:inline-flex"
+          >
+            Login
+          </a>
+          <a
             href={SIGN_UP}
             className="hidden items-center gap-1.5 rounded-full bg-primary px-5 py-2 text-sm font-semibold text-white transition-all duration-300 hover:scale-[1.03] hover:shadow-lg hover:shadow-primary/25 active:scale-[0.98] sm:inline-flex"
           >
@@ -222,6 +230,9 @@ export function Nav() {
                 >
                   <WhatsApp />
                   Connect on WhatsApp
+                </a>
+                <a href={LOGIN} className="flex items-center justify-center gap-2 rounded-xl border border-primary/30 px-4 py-2.5 text-sm font-semibold text-primary">
+                  Login
                 </a>
                 <a href={SIGN_UP} className="flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white">
                   Get Started

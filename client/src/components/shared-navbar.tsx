@@ -70,6 +70,8 @@ export default function SharedNavbar({ variant, sourcePage, minimal = false, cta
 
   const ctaLabel = cta?.label ?? (variant === "business" ? "Start Your Return" : "Get Started");
   const ctaHref = cta?.href ?? "https://lesser.tax/app/auth/sign-up";
+  // Returning clients go straight to the login screen, not sign-up.
+  const loginHref = "https://lesser.tax/app/auth/login";
 
   return (
     <>
@@ -152,6 +154,16 @@ export default function SharedNavbar({ variant, sourcePage, minimal = false, cta
               aria-label="WhatsApp"
             >
               <SiWhatsapp className="w-4 h-4" />
+            </a>
+            )}
+
+            {!minimal && (
+            <a
+              href={loginHref}
+              className="hidden sm:inline-flex items-center px-4 py-2 text-sm font-semibold text-foreground/80 rounded-full transition-all duration-300 hover:text-primary hover:bg-muted/50"
+              data-testid="link-nav-login"
+            >
+              Login
             </a>
             )}
 
@@ -242,6 +254,14 @@ export default function SharedNavbar({ variant, sourcePage, minimal = false, cta
                 >
                   <SiWhatsapp className="w-4 h-4" />
                   Connect on WhatsApp
+                </a>
+                <a
+                  href={loginHref}
+                  onClick={() => { setMobileOpen(false); }}
+                  className="flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-xl border border-primary/30 text-primary transition-all duration-300 hover:bg-primary/5 sm:hidden"
+                  data-testid="link-nav-login-mobile"
+                >
+                  Login
                 </a>
                 <a
                   href="https://lesser.tax/app/auth/sign-up"
