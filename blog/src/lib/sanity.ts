@@ -4,7 +4,12 @@ import type { SanityImageSource } from '@sanity/image-url'
 import type { PortableTextBlock } from '@portabletext/react'
 import { asset } from './base'
 
-const projectId = import.meta.env.VITE_SANITY_PROJECT_ID
+// The project ID is public (it ships in the browser bundle), so fall back to
+// Lesser's own project when the deploy environment does not set it. Without
+// this, a build on a host missing the variable fails at prerender.
+const SANITY_PROJECT_ID = '1mxaoto5'
+
+const projectId = import.meta.env.VITE_SANITY_PROJECT_ID || SANITY_PROJECT_ID
 
 export const isConfigured = Boolean(projectId) && projectId !== 'your-project-id'
 
