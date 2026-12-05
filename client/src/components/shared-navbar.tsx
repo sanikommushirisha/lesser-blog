@@ -103,8 +103,8 @@ export default function SharedNavbar({
           aria-hidden="true"
         />
 
-        <div className={`${containerClassName} h-16 flex items-center justify-between gap-4`}>
-          <a href="/" className="flex-shrink-0 group" data-testid="img-nav-logo">
+        <div className={`${containerClassName} h-16 flex items-center justify-between gap-4 ${minimal ? "" : "lg:grid lg:grid-cols-[1fr_auto_1fr]"}`}>
+          <a href="/" className="flex-shrink-0 group lg:justify-self-start" data-testid="img-nav-logo">
             <img src={lesserLogo} alt="Lesser Tax" width={237} height={103} className="w-auto h-[52px]" />
           </a>
 
@@ -119,7 +119,7 @@ export default function SharedNavbar({
                   onMouseLeave={handleDropdownLeave}
                 >
                   <button
-                    className="flex items-center gap-1 px-4 py-1.5 text-sm font-medium text-muted-foreground rounded-full transition-all duration-300 hover:text-foreground hover:bg-white dark:hover:bg-white/10 hover:shadow-sm"
+                    className="flex items-center gap-1 px-4 py-1.5 text-sm font-semibold text-foreground rounded-full transition-all duration-300 hover:text-primary hover:bg-white dark:hover:bg-white/10 hover:shadow-sm"
                     data-testid={`link-nav-${group.label.toLowerCase()}`}
                   >
                     {group.label}
@@ -138,10 +138,10 @@ export default function SharedNavbar({
                             className="flex flex-col gap-0.5 px-3.5 py-2.5 rounded-lg transition-all duration-200 hover:bg-primary/5 group/item"
                             data-testid={`link-nav-${item.name.toLowerCase().replace(/\s+/g, "-")}`}
                           >
-                            <span className="text-sm font-medium text-foreground group-hover/item:text-primary transition-colors duration-200">
+                            <span className="text-sm font-semibold text-foreground group-hover/item:text-primary transition-colors duration-200">
                               {item.name}
                             </span>
-                            <span className="text-xs text-muted-foreground leading-snug">
+                            <span className="text-xs text-foreground/70 leading-snug">
                               {item.description}
                             </span>
                           </a>
@@ -155,13 +155,13 @@ export default function SharedNavbar({
           </div>
           )}
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2.5 lg:justify-self-end">
             {!minimal && (
             <a
               href="https://wa.me/12098842051"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center justify-center w-9 h-9 text-muted-foreground hover:text-foreground rounded-full transition-all duration-300 hover:bg-muted/50"
+              className="hidden sm:inline-flex items-center justify-center w-9 h-9 text-foreground hover:text-primary rounded-full transition-all duration-300 hover:bg-muted/50"
               data-testid="link-nav-whatsapp"
               aria-label="WhatsApp"
             >
@@ -172,7 +172,7 @@ export default function SharedNavbar({
             {!minimal && (
             <a
               href={loginHref}
-              className="hidden sm:inline-flex items-center px-4 py-2 text-sm font-semibold text-foreground/80 rounded-full transition-all duration-300 hover:text-primary hover:bg-muted/50"
+              className="hidden sm:inline-flex items-center px-4 py-2 text-sm font-semibold text-foreground rounded-full transition-all duration-300 hover:text-primary hover:bg-muted/50"
               data-testid="link-nav-login"
             >
               Login
@@ -223,7 +223,7 @@ export default function SharedNavbar({
                 return (
                   <div key={group.label}>
                     <button
-                      className="flex items-center justify-between w-full px-4 py-3 text-sm font-medium text-muted-foreground rounded-xl transition-all duration-300 hover:text-foreground hover:bg-primary/5"
+                      className="flex items-center justify-between w-full px-4 py-3 text-sm font-semibold text-foreground rounded-xl transition-all duration-300 hover:text-primary hover:bg-primary/5"
                       onClick={() => setMobileExpanded(isExpanded ? null : group.label)}
                       data-testid={`link-nav-${group.label.toLowerCase()}-mobile`}
                     >
@@ -243,8 +243,8 @@ export default function SharedNavbar({
                             data-testid={`link-nav-${item.name.toLowerCase().replace(/\s+/g, "-")}-mobile`}
                             onClick={() => setMobileOpen(false)}
                           >
-                            <span className="text-sm font-medium text-foreground">{item.name}</span>
-                            <span className="text-[11px] text-muted-foreground leading-snug">{item.description}</span>
+                            <span className="text-sm font-semibold text-foreground">{item.name}</span>
+                            <span className="text-xs text-foreground/70 leading-snug">{item.description}</span>
                           </a>
                         ))}
                       </div>
@@ -261,7 +261,7 @@ export default function SharedNavbar({
                   href="https://wa.me/12098842051"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium rounded-xl border border-border/50 text-muted-foreground transition-all duration-300 hover:bg-muted/50 sm:hidden"
+                  className="flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-xl border border-border/50 text-foreground transition-all duration-300 hover:bg-muted/50 sm:hidden"
                   data-testid="link-nav-whatsapp-mobile"
                 >
                   <SiWhatsapp className="w-4 h-4" />
