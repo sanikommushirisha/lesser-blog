@@ -29,9 +29,21 @@ interface SharedNavbarProps {
     /** The page's script adds the visitor's ad tags to this link (data-reg-link). */
     registerLink?: boolean;
   };
+  /** Replaces the bar's width and side padding, so a page can line the logo and
+   *  buttons up with its own content edges (the home page uses its gutters). */
+  containerClassName?: string;
+  /** Side margin of the phone menu panel, to match containerClassName. */
+  mobilePanelClassName?: string;
 }
 
-export default function SharedNavbar({ variant, sourcePage, minimal = false, cta }: SharedNavbarProps) {
+export default function SharedNavbar({
+  variant,
+  sourcePage,
+  minimal = false,
+  cta,
+  containerClassName = "max-w-7xl mx-auto px-6",
+  mobilePanelClassName = "mx-4",
+}: SharedNavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
@@ -91,13 +103,13 @@ export default function SharedNavbar({ variant, sourcePage, minimal = false, cta
           aria-hidden="true"
         />
 
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+        <div className={`${containerClassName} h-16 flex items-center justify-between gap-4`}>
           <a href="/" className="flex-shrink-0 group" data-testid="img-nav-logo">
             <img src={lesserLogo} alt="Lesser Tax" width={237} height={103} className="w-auto h-[52px]" />
           </a>
 
           {!minimal && (
-          <div className="hidden md:flex items-center">
+          <div className="hidden lg:flex items-center">
             <div className="flex items-center gap-1 bg-muted/40 rounded-full px-1.5 py-1 border border-border/50">
               {NAV_GROUPS.map((group) => (
                 <div
@@ -183,7 +195,7 @@ export default function SharedNavbar({ variant, sourcePage, minimal = false, cta
 
             {!minimal && (
             <button
-              className="md:hidden relative w-9 h-9 flex items-center justify-center rounded-full border border-border/50 bg-muted/30 transition-all duration-300 hover:bg-muted/60"
+              className="lg:hidden relative w-9 h-9 flex items-center justify-center rounded-full border border-border/50 bg-muted/30 transition-all duration-300 hover:bg-muted/60"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
@@ -201,10 +213,10 @@ export default function SharedNavbar({ variant, sourcePage, minimal = false, cta
 
         {!minimal && (
         <div
-          className={`md:hidden overflow-hidden transition-all duration-400 ease-out ${mobileOpen ? "max-h-[600px] opacity-100" : "max-h-0 opacity-0"}`}
+          className={`lg:hidden overflow-hidden transition-all duration-400 ease-out ${mobileOpen ? "max-h-[600px] opacity-100" : "max-h-0 opacity-0"}`}
           data-testid="nav-mobile-menu"
         >
-          <div className="nav-glass mx-4 mb-3 rounded-2xl border border-border/30 shadow-xl shadow-black/5 overflow-hidden">
+          <div className={`nav-glass ${mobilePanelClassName} mb-3 rounded-2xl border border-border/30 shadow-xl shadow-black/5 overflow-hidden`}>
             <div className="flex flex-col p-4 gap-0.5">
               {NAV_GROUPS.map((group) => {
                 const isExpanded = mobileExpanded === group.label;
