@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Star, Clock } from "lucide-react";
 
-const GOOGLE_REVIEWS = [
+export const GOOGLE_REVIEWS = [
   {
     id: "gr1",
     name: "Pavan Pullugulla",
@@ -60,7 +60,7 @@ const GOOGLE_REVIEWS = [
 
 const GOOGLE_MAPS_EMBED_URL = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.5!2d-122.3952658!3d37.7750361!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x808f7f4a4b7a6e09%3A0x43d4cd5241489044!2sLesser%20Tax!5e0!3m2!1sen!2sus!4v1";
 const GOOGLE_MAPS_LINK = "https://www.google.com/maps/place/Lesser+Tax/@37.7750361,-122.3952658,17z";
-const GOOGLE_PROFILE_LINK = "https://share.google/duASFhWVX4lpV3gHS";
+export const GOOGLE_PROFILE_LINK = "https://share.google/duASFhWVX4lpV3gHS";
 
 function GoogleLogo({ className = "w-5 h-5" }: { className?: string }) {
   return (
