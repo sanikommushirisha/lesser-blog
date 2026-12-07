@@ -1,0 +1,116 @@
+.nris-bridge {
+  background-color: #07695c;
+  background-image: radial-gradient(rgb(255 255 255 / 6%) 1.5px, transparent 1.5px);
+  background-size: 8px 8px;
+}
+
+.nris-step-art {
+  display: grid;
+  aspect-ratio: 1020 / 660;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #dfffed url("/images/nris/step-pattern.svg") center / auto 100% no-repeat;
+}
+
+.nris-step-art img {
+  display: block;
+  width: 94%;
+  height: auto;
+}
+
+.nris-audience {
+  width: 100%;
+}
+
+.nris-audience-lines,
+.nris-audience-logo {
+  display: none;
+}
+
+.nris-audience-list {
+  display: grid;
+  gap: 12px;
+}
+
+.nris-audience-item {
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  gap: clamp(12px, 1.04vw, 20px);
+  border-radius: clamp(16px, 1.67vw, 32px);
+  background: #25312f;
+  padding: 14px clamp(14px, 1.04vw, 20px);
+  font-size: clamp(14px, 0.84vw, 16px);
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+@media (max-width: 639px) {
+  .nris-page h2.font-display {
+    font-size: clamp(36px, 9.75vw, 48px);
+    line-height: 1.25;
+  }
+}
+
+@media (min-width: 640px) {
+  .nris-audience-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .nris-hero {
+    min-height: clamp(670px, 56.25vw, 1080px);
+    grid-template-columns: minmax(0, 861fr) minmax(0, 819fr);
+  }
+
+  .nris-audience {
+    position: relative;
+    min-height: 410px;
+    aspect-ratio: 1428 / 712;
+    max-width: 1440px;
+  }
+
+  .nris-audience-lines {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .nris-audience-logo {
+    position: absolute;
+    top: 54.3%;
+    left: 50%;
+    display: grid;
+    width: clamp(92px, 7.3vw, 140px);
+    aspect-ratio: 1;
+    place-items: center;
+    border-radius: 50%;
+    background: #07695c;
+    transform: translate(-50%, -50%);
+  }
+
+  .nris-audience-logo img {
+    width: 62%;
+  }
+
+  .nris-audience-item {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    width: 35%;
+    min-height: clamp(74px, 5.83vw, 112px);
+    transform: translate(-50%, -50%);
+  }
+
+  .nris-audience-item:nth-child(1) { --x: 50%; --y: 7%; }
+  .nris-audience-item:nth-child(2) { --x: 77%; --y: 24.5%; }
+  .nris-audience-item:nth-child(3) { --x: 82.5%; --y: 54.3%; }
+  .nris-audience-item:nth-child(4) { --x: 73%; --y: 91%; }
+  .nris-audience-item:nth-child(5) { --x: 27%; --y: 91%; }
+  .nris-audience-item:nth-child(6) { --x: 17.5%; --y: 54.3%; }
+  .nris-audience-item:nth-child(7) { --x: 23%; --y: 24.5%; }
+}

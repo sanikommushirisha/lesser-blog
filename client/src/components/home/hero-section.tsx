@@ -1,4 +1,5 @@
-import { GUTTER, IMG, TalkToExpertButton } from "./home-ui";
+import { HeroBackground } from "./hero-background";
+import { GUTTER, H1, IMG, TalkToExpertButton } from "./home-ui";
 
 /** Figma "Frame 159" (247:497597): headline, subtitle and button left, family photo right. */
 export function HeroSection() {
@@ -7,19 +8,7 @@ export function HeroSection() {
       className="relative overflow-hidden bg-white pt-[104px] lg:flex lg:min-h-[min(1080px,100svh)] lg:items-center lg:pb-20 lg:pt-[120px]"
       data-testid="section-hero"
     >
-      <img
-        src={`${IMG}/hero-pattern.svg`}
-        alt=""
-        aria-hidden="true"
-        width={1920}
-        height={1315}
-        className="pointer-events-none absolute left-1/2 top-[-235px] h-[1315px] w-[1920px] max-w-none -translate-x-1/2"
-      />
-      {/* Figma "Layer Blur": fades the grid out at the bottom. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-[-200px] h-[394px] bg-white blur-[90px]"
-      />
+      <HeroBackground />
 
       <div
         className={`relative mx-auto flex w-full max-w-[1920px] flex-col items-center gap-10 ${GUTTER} lg:flex-row lg:gap-[clamp(48px,6.25vw,120px)]`}
@@ -27,10 +16,10 @@ export function HeroSection() {
         <div className="flex w-full flex-col items-center gap-[clamp(32px,3.1vw,60px)] text-center lg:w-[46%] lg:max-w-[734px] lg:shrink-0 lg:items-start lg:text-left">
           <div className="flex flex-col gap-5 lg:gap-8">
             <h1
-              className="hero-fade-up text-[clamp(44px,4.7vw,90px)] font-extrabold leading-[1.15] tracking-[-0.04em] text-[#1d2826]"
+              className={`hero-fade-up ${H1} text-[#1d2826]`}
               data-testid="text-hero-heading"
             >
-              Tax Filing and Planning for <span className="text-[#28a291] lg:whitespace-nowrap">business owners</span>
+              Tax Filing and Planning for <span className="text-[#28a291] sm:whitespace-nowrap">NRIs in the US</span>
             </h1>
             <p
               className="hero-fade-up text-[16px] font-medium leading-[30px] text-[#1d2826] sm:text-[18px] sm:leading-[36px]"

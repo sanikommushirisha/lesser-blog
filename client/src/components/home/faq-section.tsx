@@ -36,10 +36,16 @@ export const HOME_FAQS = [
  * Answers stay in the HTML when closed (collapsed by height), so crawlers
  * read them and FAQPage markup matches the page.
  */
-export function FaqSection() {
+export function FaqSection({
+  items = HOME_FAQS,
+  testId = "section-faq",
+}: {
+  items?: { question: string; answer: string }[];
+  testId?: string;
+} = {}) {
   const [open, setOpen] = useState<number | null>(null);
   return (
-    <section id="faq" className={`bg-white py-[60px] ${GUTTER}`} aria-labelledby="faq-heading" data-testid="section-faq">
+    <section id="faq" className={`bg-white py-[60px] ${GUTTER}`} aria-labelledby="faq-heading" data-testid={testId}>
       <div className={`${COLUMN} flex flex-col gap-[60px] lg:flex-row`}>
         <div className="flex flex-1 flex-col gap-5 text-[#1d2826]">
           <h2 id="faq-heading" className={H2}>
@@ -53,7 +59,7 @@ export function FaqSection() {
           </p>
         </div>
         <div className="w-full lg:w-[47%] lg:max-w-[790px] lg:shrink-0">
-          {HOME_FAQS.map((f, i) => {
+          {items.map((f, i) => {
             const isOpen = open === i;
             return (
               <div key={f.question} className="border-b border-[#eee] py-5" data-testid={`card-faq-${i}`}>
@@ -91,7 +97,7 @@ export function FaqSection() {
           })}
         </div>
       </div>
-      <FaqJsonLd items={HOME_FAQS} />
+      <FaqJsonLd items={items} />
     </section>
   );
 }

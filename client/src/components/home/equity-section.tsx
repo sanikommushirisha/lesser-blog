@@ -1,6 +1,6 @@
 import { CONTENT_UPDATED } from "@/components/quick-answer";
 import { QUICK_ANSWERS } from "@/components/quick-answers";
-import { BODY, COLUMN, GUTTER, H3_32, IMG, SectionIntro } from "./home-ui";
+import { AMOUNT_48, BODY, COLUMN, GUTTER, H3_32, IMG, SectionIntro } from "./home-ui";
 
 /**
  * Figma "Frame 142" (247:497714): the home page's answer-first block (what
@@ -134,7 +134,7 @@ function RothCard() {
           >
             <p className="text-[14px] font-semibold leading-6 text-[#778491]">{t.label}</p>
             <div className="text-[#1d2826]">
-              <p className="text-[clamp(40px,2.5vw,48px)] font-extrabold leading-[1.6] tracking-[-0.03em]">{t.amount}</p>
+              <p className={AMOUNT_48}>{t.amount}</p>
               <p className="text-[16px] font-semibold leading-8">{t.note}</p>
             </div>
           </div>

@@ -34,6 +34,7 @@ interface SharedNavbarProps {
   containerClassName?: string;
   /** Side margin of the phone menu panel, to match containerClassName. */
   mobilePanelClassName?: string;
+  appearance?: "default" | "figma" | "figma-on-dark";
 }
 
 export default function SharedNavbar({
@@ -43,6 +44,7 @@ export default function SharedNavbar({
   cta,
   containerClassName = "max-w-7xl mx-auto px-6",
   mobilePanelClassName = "mx-4",
+  appearance = "default",
 }: SharedNavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -84,11 +86,15 @@ export default function SharedNavbar({
   const ctaHref = cta?.href ?? "https://lesser.tax/app/auth/sign-up";
   // Returning clients go straight to the login screen, not sign-up.
   const loginHref = "https://lesser.tax/app/auth/login";
+  const whatsappHref = "https://wa.me/12098842051";
+  const figma = appearance !== "default";
+  const darkHero = appearance === "figma-on-dark";
+  const overDarkHero = darkHero && !scrolled;
 
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-out ${scrolled ? "nav-glass py-0 shadow-[0_1px_3px_rgba(0,0,0,0.06),0_4px_12px_rgba(0,0,0,0.03)]" : "bg-transparent py-1"}`}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-out ${scrolled ? "nav-glass py-0 shadow-[0_1px_3px_rgba(0,0,0,0.06),0_4px_12px_rgba(0,0,0,0.03)]" : figma ? (overDarkHero ? "bg-transparent" : "bg-white") : "bg-transparent py-1"}`}
         data-testid="nav-main"
       >
         <div
@@ -99,27 +105,36 @@ export default function SharedNavbar({
         {/* Signature header treatment: a 3% green top-to-transparent wash
             over the blurred white bar. */}
         <div
-          className={`pointer-events-none absolute inset-0 bg-gradient-to-b from-[#034f46]/[0.03] to-transparent transition-opacity duration-500 ${scrolled ? "opacity-100" : "opacity-0"}`}
+          className={`pointer-events-none absolute inset-0 bg-gradient-to-b from-[#034f46]/[0.03] to-transparent transition-opacity duration-500 ${scrolled && !figma ? "opacity-100" : "opacity-0"}`}
           aria-hidden="true"
         />
 
-        <div className={`${containerClassName} h-16 flex items-center justify-between gap-4 ${minimal ? "" : "lg:grid lg:grid-cols-[1fr_auto_1fr]"}`}>
+        <div className={`${containerClassName} flex items-center justify-between gap-4 ${figma ? (darkHero ? "h-[84px] lg:h-[100px]" : "h-[76px] lg:h-[100px]") : "h-16"} ${minimal || figma ? "" : "lg:grid lg:grid-cols-[1fr_auto_1fr]"}`}>
           <a href="/" className="flex-shrink-0 group lg:justify-self-start" data-testid="img-nav-logo">
-            <img src={lesserLogo} alt="Lesser Tax" width={237} height={103} className="w-auto h-[52px]" />
+            {figma ? (
+              <img src={overDarkHero ? "/images/home-v2/lesser-logo-white.webp" : "/images/lesser-logo.webp"} alt="Lesser Tax" width={512} height={121} className={`h-auto ${darkHero ? "w-[80px]" : "w-[92px]"} lg:w-[120px]`} />
+            ) : (
+              <img src={lesserLogo} alt="Lesser Tax" width={237} height={103} className="w-auto h-[52px]" />
+            )}
           </a>
 
           {!minimal && (
           <div className="hidden lg:flex items-center">
-            <div className="flex items-center gap-1 bg-muted/40 rounded-full px-1.5 py-1 border border-border/50">
+            <div className={`flex items-center gap-1 ${figma ? "" : "bg-muted/40 rounded-full px-1.5 py-1 border border-border/50"}`}>
               {NAV_GROUPS.map((group) => (
                 <div
                   key={group.label}
                   className="relative"
                   onMouseEnter={() => handleDropdownEnter(group.label)}
                   onMouseLeave={handleDropdownLeave}
+                  onFocus={figma ? () => handleDropdownEnter(group.label) : undefined}
+                  onBlur={figma ? (event) => {
+                    if (!event.currentTarget.contains(event.relatedTarget)) handleDropdownLeave();
+                  } : undefined}
                 >
                   <button
-                    className="flex items-center gap-1 px-4 py-1.5 text-sm font-semibold text-foreground rounded-full transition-all duration-300 hover:text-primary hover:bg-white dark:hover:bg-white/10 hover:shadow-sm"
+                    aria-expanded={figma ? openDropdown === group.label : undefined}
+                    className={`flex items-center gap-1 rounded-full text-sm transition-all duration-300 ${figma ? (overDarkHero ? "px-3 py-2 font-bold text-white hover:bg-white/15" : "px-3 py-2 font-bold text-black hover:bg-muted") : "px-4 py-1.5 font-semibold text-foreground hover:text-primary hover:bg-white dark:hover:bg-white/10 hover:shadow-sm"}`}
                     data-testid={`link-nav-${group.label.toLowerCase()}`}
                   >
                     {group.label}
@@ -146,6 +161,12 @@ export default function SharedNavbar({
                             </span>
                           </a>
                         ))}
+                        {figma && group.label === "Resources" && (
+                          <>
+                            <a href={loginHref} className="block rounded-lg px-3.5 py-2.5 text-sm font-semibold hover:bg-primary/5" data-testid="link-nav-login-desktop">Login</a>
+                            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="block rounded-lg px-3.5 py-2.5 text-sm font-semibold hover:bg-primary/5" data-testid="link-nav-whatsapp-desktop">Connect on WhatsApp</a>
+                          </>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -158,10 +179,10 @@ export default function SharedNavbar({
           <div className="flex items-center gap-2.5 lg:justify-self-end">
             {!minimal && (
             <a
-              href="https://wa.me/12098842051"
+              href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center justify-center w-9 h-9 text-foreground hover:text-primary rounded-full transition-all duration-300 hover:bg-muted/50"
+              className={`hidden sm:inline-flex items-center justify-center w-9 h-9 hover:text-primary rounded-full transition-all duration-300 hover:bg-muted/50 ${figma ? "lg:hidden" : ""} ${overDarkHero ? "text-white" : "text-foreground"}`}
               data-testid="link-nav-whatsapp"
               aria-label="WhatsApp"
             >
@@ -172,7 +193,7 @@ export default function SharedNavbar({
             {!minimal && (
             <a
               href={loginHref}
-              className="hidden sm:inline-flex items-center px-4 py-2 text-sm font-semibold text-foreground rounded-full transition-all duration-300 hover:text-primary hover:bg-muted/50"
+              className={`hidden sm:inline-flex items-center px-4 py-2 text-sm font-semibold rounded-full transition-all duration-300 hover:text-primary hover:bg-muted/50 ${figma ? "lg:hidden" : ""} ${overDarkHero ? "text-white" : "text-foreground"}`}
               data-testid="link-nav-login"
             >
               Login
@@ -184,7 +205,7 @@ export default function SharedNavbar({
               {...(cta?.external ? { target: "_blank", rel: "noopener" } : {})}
               {...(cta?.registerLink ? { "data-reg-link": "" } : {})}
               onClick={(e) => { createRipple(e); }}
-              className={`${minimal ? "inline-flex" : "hidden sm:inline-flex"} items-center gap-2 px-5 py-2 text-sm font-semibold text-white bg-primary rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-primary/25 hover:scale-[1.03] active:scale-[0.98] no-default-hover-elevate relative overflow-hidden`}
+              className={`${minimal || figma ? "inline-flex" : "hidden sm:inline-flex"} items-center gap-2 text-sm rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-primary/25 hover:scale-[1.03] active:scale-[0.98] no-default-hover-elevate relative overflow-hidden ${figma ? `px-5 font-extrabold lg:h-[52px] lg:px-10 ${darkHero ? "h-[52px]" : "h-[44px]"}` : "bg-primary px-5 py-2 font-semibold"} ${overDarkHero ? "bg-white text-[#07695c] hover:bg-white/90" : figma ? "bg-black text-white hover:bg-[#25312f]" : "text-white"}`}
               data-testid="button-nav-cta"
             >
               <span className="btn-magnetic-text relative z-10 flex items-center gap-1.5">
@@ -195,16 +216,16 @@ export default function SharedNavbar({
 
             {!minimal && (
             <button
-              className="lg:hidden relative w-9 h-9 flex items-center justify-center rounded-full border border-border/50 bg-muted/30 transition-all duration-300 hover:bg-muted/60"
+              className={`lg:hidden relative w-9 h-9 flex items-center justify-center rounded-full transition-all duration-300 ${overDarkHero ? "text-white hover:bg-white/15" : "border border-border/50 bg-muted/30 text-foreground hover:bg-muted/60"}`}
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
               data-testid="button-nav-hamburger"
             >
-              <div className="flex flex-col items-center justify-center w-4 gap-[4px]">
-                <span className={`block w-full h-[1.5px] bg-foreground rounded-full transition-all duration-300 origin-center ${mobileOpen ? "rotate-45 translate-y-[2.75px]" : ""}`} />
-                <span className={`block w-full h-[1.5px] bg-foreground rounded-full transition-all duration-300 ${mobileOpen ? "opacity-0 scale-x-0" : ""}`} />
-                <span className={`block w-full h-[1.5px] bg-foreground rounded-full transition-all duration-300 origin-center ${mobileOpen ? "-rotate-45 -translate-y-[2.75px]" : ""}`} />
+              <div className={`flex flex-col items-center justify-center gap-1 ${overDarkHero ? "w-[30px]" : "w-4"}`}>
+                <span className={`block w-full bg-current rounded-full transition-all duration-300 origin-center ${overDarkHero ? "h-[3px]" : "h-[1.5px]"} ${mobileOpen ? "rotate-45 translate-y-[2.75px]" : ""}`} />
+                <span className={`block w-full bg-current rounded-full transition-all duration-300 ${overDarkHero ? "h-[3px]" : "h-[1.5px]"} ${mobileOpen ? "opacity-0 scale-x-0" : ""}`} />
+                <span className={`block w-full bg-current rounded-full transition-all duration-300 origin-center ${overDarkHero ? "h-[3px]" : "h-[1.5px]"} ${mobileOpen ? "-rotate-45 -translate-y-[2.75px]" : ""}`} />
               </div>
             </button>
             )}
@@ -258,7 +279,7 @@ export default function SharedNavbar({
 
               <div className="flex flex-col gap-2 px-2 pt-1 pb-1">
                 <a
-                  href="https://wa.me/12098842051"
+                  href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-xl border border-border/50 text-foreground transition-all duration-300 hover:bg-muted/50 sm:hidden"
@@ -275,6 +296,7 @@ export default function SharedNavbar({
                 >
                   Login
                 </a>
+                {!figma && (
                 <a
                   href="https://lesser.tax/app/auth/sign-up"
                   onClick={() => { setMobileOpen(false); }}
@@ -284,6 +306,7 @@ export default function SharedNavbar({
                   {ctaLabel}
                   <ArrowRight className="w-3.5 h-3.5" />
                 </a>
+                )}
               </div>
             </div>
           </div>

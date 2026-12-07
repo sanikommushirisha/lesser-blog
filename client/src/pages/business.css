@@ -1,0 +1,70 @@
+.business-hero {
+  gap: 60px;
+  padding-block: 120px 50px;
+}
+
+.business-comparison {
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 1024px) {
+  .business-hero {
+    min-height: clamp(720px, 56.25vw, 1080px);
+    grid-template-columns: minmax(0, 1157fr) minmax(0, 763fr);
+    gap: 0;
+    padding-block: 0;
+  }
+}
+
+@media (min-width: 1280px) {
+  .business-team ul > li > img {
+    height: clamp(340px, 22.66vw, 435px);
+  }
+
+  .business-team > div > ul > li {
+    min-height: clamp(580px, 37.14vw, 713px);
+  }
+}
+
+@media (max-width: 639px) {
+  .business-navbar-layout {
+    height: 84px;
+  }
+
+  .business-navbar-layout [data-testid="img-nav-logo"] img {
+    width: 80px;
+  }
+
+  .business-navbar-layout [data-testid="button-nav-cta"] {
+    height: 52px;
+  }
+
+  .business-navbar-layout [data-testid="button-nav-hamburger"] {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: black;
+  }
+
+  .business-navbar-layout [data-testid="button-nav-hamburger"] > div {
+    width: 30px;
+  }
+
+  .business-navbar-layout [data-testid="button-nav-hamburger"] span {
+    height: 3px;
+  }
+
+  .business-page h1 {
+    font-size: clamp(40px, 13.64vw, 60px);
+    line-height: 1.6667;
+  }
+
+  .business-page h2.font-display {
+    font-size: clamp(34px, 10.91vw, 48px);
+    line-height: 1.6667;
+  }
+
+  .business-page h3.font-display {
+    line-height: 1.7;
+  }
+}

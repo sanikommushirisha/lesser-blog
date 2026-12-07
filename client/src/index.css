@@ -2,6 +2,18 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Parafina Trial Bold S: the display face of the Figma home page (every
+   title and price). The file is a Latin subset converted from the OTF the
+   design team supplied. It has no "$", "%" or straight apostrophe, so those
+   fall back to Plus Jakarta Sans through --font-display. */
+@font-face {
+  font-family: 'Parafina Trial';
+  src: url('/fonts/parafina-trial-bold-s.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* LESSER BRAND THEME — warm cream page, white cards, one deep-teal green.
    HSL triples below are exact conversions of the brand hexes (verified by
    round-tripping back to hex), NOT the approximations printed in the
@@ -53,6 +65,7 @@
      class (Jakarta 800). Use .font-eb-garamond for a real serif. */
   --font-serif: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
   --font-eb-garamond: 'EB Garamond Variable', 'EB Garamond', Georgia, serif;
+  --font-display: 'Parafina Trial', 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
   --font-mono: Menlo, monospace;
   --radius: .75rem;
   --shadow-2xs: 0 1px 2px 0 rgb(2 6 23 / 0.04);
@@ -941,6 +954,11 @@
   from { opacity: 0.01; transform: translateX(40px); }
   to { opacity: 1; transform: translateX(0); }
 }
+/* Home hero A/B test: client/index.html sets <html data-hero="a|b">.
+   Without the attribute (crawlers, no JavaScript) hero A shows. */
+html[data-hero="b"] .hero-a-only { display: none; }
+html:not([data-hero="b"]) .hero-b-only { display: none; }
+
 .hero-fade-up {
   animation: hero-text-reveal-sub 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
 }

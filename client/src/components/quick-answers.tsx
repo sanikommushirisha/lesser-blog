@@ -51,8 +51,8 @@ export const QUICK_ANSWERS = {
     facts: [
       { label: "FBAR (FinCEN 114)", value: "Required if your foreign accounts together exceed $10,000 at any time in the year. Due April 15, 2027, automatically extended to October 15, 2027." },
       { label: "Form 8938 (FATCA)", value: "Single filers living in the U.S.: over $50,000 on December 31 or over $75,000 at any time. Married filing jointly: $100,000 or $150,000." },
-      { label: "Indian mutual funds", value: "Usually PFICs, reported on Form 8621 each year, with punitive default tax if handled wrongly." },
-      { label: "Foreign tax credit", value: "Claim tax paid in India on Form 1116, under the India-U.S. tax treaty." },
+      { label: "Form 8621", value: "Indian mutual funds are usually PFICs, reported on Form 8621 each year, with punitive default tax if handled wrongly." },
+      { label: "Form 1116", value: "Claim tax paid in India on Form 1116, under the India-U.S. tax treaty." },
     ],
     sources: [IRS.spt, IRS.fbar, IRS.fbarVs8938, IRS.f8621, IRS.f1116],
   },

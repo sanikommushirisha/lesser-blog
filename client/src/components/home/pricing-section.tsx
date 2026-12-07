@@ -1,4 +1,4 @@
-import { COLUMN, GUTTER, H3_32, IMG, SectionIntro } from "./home-ui";
+import { COLUMN, GUTTER, H3_32, IMG, PRICE_60, SectionIntro } from "./home-ui";
 
 /**
  * The plans and their features are today's (the Figma cards repeat the
@@ -36,7 +36,7 @@ const PLANS = [
   {
     name: "Private Client",
     price: 999,
-    subtitle: "Founders, investors & business owners who need proactive strategy",
+    subtitle: "NRI individuals in the US who need proactive strategy",
     features: [
       "Everything in premium",
       "Quarterly CPA Strategy Calls",
@@ -100,7 +100,7 @@ export function PricingSection() {
                   </p>
                 </div>
                 <p className="flex items-center gap-2">
-                  <span className="text-[clamp(48px,3.125vw,60px)] font-extrabold leading-[1.4] tracking-[-0.03em]">
+                  <span className={PRICE_60}>
                     ${p.price}
                   </span>
                   <span className="text-[20px] font-semibold leading-9">/yr</span>

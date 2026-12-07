@@ -2,28 +2,39 @@ import { Link } from 'react-router-dom'
 import { imageUrl, altText, readTime, formatDate, cardImage, type PostListItem } from '../lib/sanity'
 import { parseYouTubeUrl } from '../lib/youtube'
 import { VideoBadge } from './VideoBadge'
-import { ArrowUpRightIcon } from './Icons'
+
+/*
+ * Blog cards, from the Figma "Blog" frame (Desktop - 8, 1920px wide).
+ * Titles use the display face (Parafina Trial Bold S); the sizes below are the
+ * Figma sizes at 1920px, scaled down fluidly with the viewport width:
+ *   card title    32px / 64px   ->  24px / 36px on a phone
+ *   featured      48px / 80px   ->  30px / 44px on a phone
+ */
 
 const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary'
+const CARD_TITLE =
+  'font-parafina text-[clamp(24px,1.667vw,32px)] leading-[clamp(36px,3.333vw,64px)]'
+const FEATURED_TITLE =
+  'font-parafina text-[clamp(30px,2.5vw,48px)] leading-[clamp(44px,4.167vw,80px)]'
 
-/**
- * The post's topic, in the card text. Not on the image: the cover templates
- * already draw the topic in their top-left corner.
- */
+/** The post's topic, as a soft green pill. */
 function TopicChip({ post }: { post: PostListItem }) {
   if (!post.category) return null
   return (
-    <span className="rounded-full bg-chip-tint px-2.5 py-1 text-xs font-semibold text-primary">{post.category.title}</span>
+    <span className="rounded-full bg-[#ecfffc] px-4 py-1 text-xs font-extrabold text-[#167c6e] lg:px-5 lg:text-sm lg:leading-6">
+      {post.category.title}
+    </span>
   )
 }
 
-/** "Nov 12, 2026 · Vishveshwar Rao": date and author, in the brand green. */
-function Byline({ post }: { post: PostListItem }) {
+/** "Tax planning  7 min read  Nov 27, 2026": the small meta row above a title. */
+function MetaRow({ post }: { post: PostListItem }) {
   return (
-    <p className="text-sm font-medium text-primary-mid">
+    <div className="flex flex-wrap items-center gap-x-[clamp(12px,1.04vw,20px)] gap-y-2 text-sm font-bold text-[#61717d] lg:text-base lg:leading-8">
+      <TopicChip post={post} />
+      <span>{readTime(post.wordCount)}</span>
       <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
-      {post.author?.name ? ` · ${post.author.name}` : null}
-    </p>
+    </div>
   )
 }
 
@@ -38,11 +49,8 @@ export function PostCard({ post, hidden = false }: { post: PostListItem; hidden?
 
   return (
     <li hidden={hidden}>
-      <Link
-        to={`/${post.slug}`}
-        className={`group flex h-full flex-col overflow-hidden rounded-card border border-card-border bg-card shadow-card transition-shadow duration-300 hover:shadow-card-lg ${focusRing}`}
-      >
-        <div className="relative overflow-hidden">
+      <Link to={`/${post.slug}`} className={`group flex h-full flex-col rounded-[20px] ${focusRing}`}>
+        <div className="relative overflow-hidden rounded-[20px]">
           {cover ? (
             <img
               src={cover}
@@ -50,31 +58,23 @@ export function PostCard({ post, hidden = false }: { post: PostListItem; hidden?
               width={600}
               height={400}
               loading="lazy"
-              className="aspect-[3/2] w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+              className="aspect-[13/10] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
             />
           ) : (
-            <div className="aspect-[3/2] w-full bg-secondary" aria-hidden="true" />
+            <div className="aspect-[13/10] w-full bg-secondary" aria-hidden="true" />
           )}
           {hasVideo && <VideoBadge />}
         </div>
-        <div className="flex flex-1 flex-col p-6">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <TopicChip post={post} />
-            <Byline post={post} />
-          </div>
-          <h3 className="mt-2 line-clamp-3 text-xl font-bold leading-snug text-foreground transition-colors group-hover:text-primary">
+        <div className="mt-[clamp(24px,3.125vw,60px)] flex flex-1 flex-col gap-[clamp(12px,1.25vw,24px)]">
+          <MetaRow post={post} />
+          <h3 className={`line-clamp-3 !text-black transition-colors group-hover:!text-primary ${CARD_TITLE}`}>
             {post.title}
           </h3>
           {post.excerpt && (
-            <p className="mt-3 line-clamp-3 text-[15px] leading-relaxed text-muted-foreground">{post.excerpt}</p>
+            <p className="line-clamp-3 text-base font-medium leading-8 text-[#1d2826] xl:text-lg xl:leading-9">
+              {post.excerpt}
+            </p>
           )}
-          <div className="mt-auto flex items-center justify-between gap-4 pt-6 text-sm">
-            <span className="inline-flex items-center gap-1 font-semibold text-primary">
-              Read the guide
-              <ArrowUpRightIcon className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </span>
-            <span className="text-muted-foreground">{readTime(post.wordCount)}</span>
-          </div>
         </div>
       </Link>
     </li>
@@ -82,51 +82,40 @@ export function PostCard({ post, hidden = false }: { post: PostListItem; hidden?
 }
 
 /**
- * The newest guide, shown large above the grid. Its image is the page's
- * largest element on desktop, so it loads eagerly with high priority.
+ * The newest guide, large beside its image above the grid. Its image is the
+ * page's largest element on desktop, so it loads eagerly with high priority.
  */
 export function FeaturedPostCard({ post }: { post: PostListItem }) {
   const image = cardImage(post)
-  const cover = imageUrl(image, 1200, 800)
+  const cover = imageUrl(image, 1200, 1120)
 
   return (
     <Link
       to={`/${post.slug}`}
-      className={`group grid overflow-hidden rounded-[28px] border border-card-border bg-card shadow-card transition-shadow duration-300 hover:shadow-card-lg lg:grid-cols-2 ${focusRing}`}
+      className={`group grid gap-[clamp(26px,3.125vw,60px)] rounded-[20px] lg:grid-cols-2 lg:items-center ${focusRing}`}
     >
-      <div className="relative overflow-hidden">
+      <div className="relative overflow-hidden rounded-[20px]">
         {cover ? (
           <img
             src={cover}
             alt={altText(image?.alt, post.slug)}
             width={1200}
-            height={800}
+            height={1120}
             fetchPriority="high"
-            className="aspect-[3/2] h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+            className="aspect-[4/3] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02] lg:aspect-[810/754]"
           />
         ) : (
-          <div className="aspect-[3/2] h-full w-full bg-secondary" aria-hidden="true" />
+          <div className="aspect-[4/3] w-full bg-secondary lg:aspect-[810/754]" aria-hidden="true" />
         )}
       </div>
-      <div className="flex flex-col justify-center p-6 sm:p-10 lg:p-12">
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="rounded-full bg-primary px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-primary-foreground">
-            Latest
-          </span>
-          <TopicChip post={post} />
-          <Byline post={post} />
-        </div>
-        <h3 className="mt-5 font-display text-[28px] leading-[1.12] text-foreground transition-colors group-hover:text-primary sm:text-4xl">
-          {post.title}
-        </h3>
-        {post.excerpt && <p className="mt-4 line-clamp-4 text-lg leading-relaxed text-muted-foreground">{post.excerpt}</p>}
-        <div className="mt-8 flex items-center gap-4 text-sm">
-          <span className="inline-flex items-center gap-1 font-semibold text-primary">
-            Read the guide
-            <ArrowUpRightIcon className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </span>
-          <span className="text-muted-foreground">{readTime(post.wordCount)}</span>
-        </div>
+      <div className="flex max-w-[754px] flex-col gap-[clamp(16px,1.667vw,32px)]">
+        <MetaRow post={post} />
+        <h2 className={`!text-black transition-colors group-hover:!text-primary ${FEATURED_TITLE}`}>{post.title}</h2>
+        {post.excerpt && (
+          <p className="line-clamp-4 text-base font-medium leading-8 text-[#1d2826] xl:text-lg xl:leading-9">
+            {post.excerpt}
+          </p>
+        )}
       </div>
     </Link>
   )

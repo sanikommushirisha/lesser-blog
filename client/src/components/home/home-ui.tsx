@@ -5,8 +5,8 @@ import type { ReactNode } from "react";
  * file (desktop frame 247:497595, phone frame 375:99984). Sizes are the
  * Figma values at 1920px wide and scale down with the screen through clamp().
  *
- * The design's display font (Parafina) is not licensed for the site, so
- * titles use Plus Jakarta Sans ExtraBold, the site's existing display face.
+ * Titles and prices use the design's display font, Parafina Trial Bold S
+ * (public/fonts); everything else is Plus Jakarta Sans.
  */
 
 export const IMG = "/images/home-v2";
@@ -17,13 +17,25 @@ export const GUTTER = "px-5 sm:px-8 lg:px-12 2xl:px-[120px]";
 /** Content column: 1680px at 1920. */
 export const COLUMN = "mx-auto w-full max-w-[1680px]";
 
-/** 80px section titles in Figma ("80 Parafina Bold"). */
-export const H2 =
-  "font-extrabold tracking-[-0.035em] text-[clamp(36px,4.17vw,80px)] leading-[1.2]";
-/** 48px titles ("48 Parafina Bold"). */
-export const H3_48 = "font-extrabold tracking-[-0.03em] text-[clamp(28px,2.5vw,48px)] leading-[1.25]";
-/** 32px titles ("32 Parafina Bold"). */
-export const H3_32 = "font-extrabold tracking-[-0.03em] text-[clamp(22px,1.67vw,32px)] leading-[1.4]";
+/**
+ * Display type: Parafina Trial Bold S, as in the Figma file. Sizes and line
+ * heights are the Figma values at 1920px (desktop frame) and 440px (phone
+ * frame), blended linearly in between and held outside that range.
+ * fluid(min, max) = clamp(min, min - (max-min)/1480*440 + (max-min)/1480*100vw, max).
+ */
+export const DISPLAY = "font-display font-bold tracking-normal";
+/** Hero title: 100px (phone 60px), automatic line height. */
+export const H1 = `${DISPLAY} text-[clamp(60px,calc(48.108px_+_2.7027vw),100px)] leading-[1.3]`;
+/** Section titles: 80px / 120px line (phone 48px / 80px). */
+export const H2 = `${DISPLAY} text-[clamp(48px,calc(38.486px_+_2.1622vw),80px)] leading-[clamp(80px,calc(68.108px_+_2.7027vw),120px)]`;
+/** Card and step titles: 48px / 80px line (phone 32px / 64px). */
+export const H3_48 = `${DISPLAY} text-[clamp(32px,calc(27.243px_+_1.0811vw),48px)] leading-[clamp(64px,calc(59.243px_+_1.0811vw),80px)]`;
+/** Plan and feature titles: 32px / 64px line on every screen. */
+export const H3_32 = `${DISPLAY} text-[32px] leading-[64px]`;
+/** Amounts in cards and tiles: 48px / 80px line on every screen. */
+export const AMOUNT_48 = `${DISPLAY} text-[48px] leading-[80px]`;
+/** Plan prices: 60px / 100px line on every screen. */
+export const PRICE_60 = `${DISPLAY} text-[60px] leading-[100px]`;
 /** Body text ("18 Medium", 36px line height). */
 export const BODY = "font-medium text-[16px] leading-[30px] sm:text-[18px] sm:leading-[36px]";
 

@@ -9,6 +9,7 @@ import { filterPosts, topicsOf } from '../lib/blog-filters'
 import { takeInitialData } from '../lib/initial-data'
 import { SITE_URL } from '../lib/base'
 import { BRAND, ORGANIZATION } from '../lib/seo'
+import contours from '../../../client/public/images/home-v2/cta-topographic.svg?url'
 
 const TITLE = `NRI Tax and Indian Passport Guides for the USA | ${BRAND}`
 const DESCRIPTION =
@@ -47,7 +48,7 @@ function blogJsonLd(posts: PostListItem[]) {
 }
 
 /** Guides shown in the grid before "Show more", and how many each click adds. */
-const PAGE_SIZE = 12
+const PAGE_SIZE = 6
 const SIGN_UP = 'https://lesser.tax/app/auth/sign-up?utm_source=blog&utm_medium=blog_list'
 
 function capture(event: string, props: Record<string, unknown>) {
@@ -67,9 +68,9 @@ const useHydrated = () =>
     () => false
   )
 
-const eyebrow = 'text-sm font-semibold uppercase tracking-[0.14em] text-primary-mid'
 const pillButton =
-  'inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
+  'inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
+const INK = 'text-[#1d2826]'
 
 export function BlogList() {
   const seeded = useMemo(() => takeInitialData('/'), [])
@@ -135,15 +136,12 @@ export function BlogList() {
     return () => window.clearTimeout(timer)
   }, [query, topic, resultCount])
 
-  const heading = query.trim()
-    ? `Results for "${query.trim()}"${topic ? ` in ${topic.title}` : ''}`
-    : (topic?.title ?? 'All guides')
   const countLine = filtering
-    ? `${resultCount} ${resultCount === 1 ? 'guide' : 'guides'}`
+    ? `${resultCount} ${resultCount === 1 ? 'guide' : 'guides'}${query.trim() ? ` for "${query.trim()}"` : ''}${topic ? ` in ${topic.title}` : ''}`
     : `${posts?.length ?? 0} guides, newest first`
 
   return (
-    <main className="w-full pb-4">
+    <main className="w-full pb-[clamp(60px,6.25vw,120px)]">
       <Helmet>
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
@@ -160,57 +158,27 @@ export function BlogList() {
         {posts?.length ? <script type="application/ld+json">{JSON.stringify(blogJsonLd(posts))}</script> : null}
       </Helmet>
 
-      {/* Hero: title, search and topics, on a soft brand-green glow. */}
-      <section className="relative isolate overflow-hidden px-6 pt-16 pb-12 sm:pt-20">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[560px]"
-          style={{ background: 'radial-gradient(ellipse 55% 65% at 50% 0%, #e8f5f3 0%, transparent 100%)' }} /* hero-tint */
-        />
-        <div className="mx-auto max-w-4xl text-center">
-          <p className={eyebrow}>The {BRAND} blog</p>
-          <h1 className="mt-4 font-display text-4xl leading-[1.05] text-foreground sm:text-5xl lg:text-6xl">
-            Tax and passport guides for Indians in the U.S.
-          </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            Plain-English guides to NRI taxes, FBAR, the India-U.S. tax treaty, Indian passport renewal, and equity
-            and business taxes for founders, from the tax team at {BRAND}.
-          </p>
+      <section className="blog-archive-container pb-[clamp(32px,3.125vw,60px)] pt-12 sm:pt-16 lg:pt-[clamp(64px,7.292vw,140px)]">
+        <p className="text-sm font-extrabold leading-6 text-[#167c6e]">The {BRAND} blog</p>
+        <h1
+          className="font-parafina mt-[clamp(16px,1.667vw,32px)] max-w-[1100px] text-[clamp(36px,4.167vw,80px)] leading-[1.2] !text-[#1d2826] lg:leading-[1.5]"
+        >
+          Tax and passport guides <br className="hidden lg:block" />
+          for Indians in the U.S.
+        </h1>
+        <p className={`mt-[clamp(20px,1.667vw,32px)] text-sm font-bold leading-7 sm:text-base sm:leading-8 ${INK}`}>
+          Plain-English guides to NRI taxes, FBAR, the India-U.S. tax treaty, Indian passport renewal, and equity and
+          business taxes for founders, from the tax team at {BRAND}.
+        </p>
 
-          <form role="search" className="relative mx-auto mt-9 max-w-xl" onSubmit={(e) => e.preventDefault()}>
-            <label htmlFor="blog-search" className="sr-only">
-              Search the guides
-            </label>
-            <SearchIcon className="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
-            <input
-              id="blog-search"
-              type="search"
-              value={query}
-              onChange={(e) => setFilter({ q: e.target.value }, { replace: true })}
-              placeholder="Search guides: FBAR, OCI, RSUs, ITR..."
-              autoComplete="off"
-              enterKeyHint="search"
-              className="h-14 w-full rounded-full border border-card-border bg-card pl-13 pr-12 text-base text-foreground shadow-card outline-none transition-shadow placeholder:text-muted-foreground focus:border-primary focus:shadow-card-lg [&::-webkit-search-cancel-button]:hidden"
-            />
-            {query && (
-              <button
-                type="button"
-                onClick={() => setFilter({ q: '' }, { replace: true })}
-                className="absolute right-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
-                aria-label="Clear search"
-              >
-                <CloseIcon className="h-4 w-4" />
-              </button>
-            )}
-          </form>
-
-          {topics.length > 0 && (
+        <div className="mt-[clamp(32px,3.125vw,60px)] flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
+          {topics.length > 0 ? (
             <div
               role="group"
               aria-label="Filter by topic"
-              className="-mx-6 mt-6 flex gap-2 overflow-x-auto px-6 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0"
+              className="-mx-5 flex gap-2 overflow-x-auto px-5 py-1 [scrollbar-width:none] sm:-mx-8 sm:px-8 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0 lg:py-0"
             >
-              {[{ slug: '', title: 'All guides', count: posts?.length ?? 0 }, ...topics].map((t) => {
+              {[{ slug: '', title: 'All guides' }, ...topics].map((t) => {
                 const active = (topic?.slug ?? '') === t.slug
                 return (
                   <button
@@ -218,73 +186,87 @@ export function BlogList() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => pickTopic(t.slug)}
-                    className={`${pillButton} ${
-                      active
-                        ? 'border-primary bg-primary text-primary-foreground'
-                        : 'border-card-border bg-card text-foreground hover:border-primary'
+                    className={`inline-flex h-11 shrink-0 items-center rounded-full px-5 text-sm font-bold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:h-14 lg:px-[clamp(20px,1.667vw,32px)] lg:text-base ${
+                      active ? 'bg-[#07695c] text-white' : 'bg-[#ecfffc] text-[#07695c] hover:bg-[#d9f5ef]'
                     }`}
                   >
                     {t.title}
-                    <span className={active ? 'text-primary-foreground/75' : 'text-muted-foreground'}>{t.count}</span>
                   </button>
                 )
               })}
             </div>
+          ) : (
+            <span />
           )}
+
+          <form role="search" className="relative w-full shrink-0 lg:w-[240px]" onSubmit={(e) => e.preventDefault()}>
+            <label htmlFor="blog-search" className="sr-only">
+              Search the guides
+            </label>
+            <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-5 -translate-y-1/2 text-[#61717d]" />
+            <input
+              id="blog-search"
+              type="search"
+              value={query}
+              onChange={(e) => setFilter({ q: e.target.value }, { replace: true })}
+              placeholder="Search"
+              autoComplete="off"
+              enterKeyHint="search"
+              className="h-12 w-full border-b border-[#e5e7eb] bg-transparent pr-9 pl-11 text-sm font-semibold text-[#1d2826] outline-none transition-colors placeholder:text-[#61717d] focus:border-[#07695c] lg:h-[53px] lg:text-base [&::-webkit-search-cancel-button]:hidden"
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={() => setFilter({ q: '' }, { replace: true })}
+                className="absolute right-0 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-[#6b7280] hover:bg-muted hover:text-foreground"
+                aria-label="Clear search"
+              >
+                <CloseIcon className="h-4 w-4" />
+              </button>
+            )}
+          </form>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6">
+      <div className="blog-archive-container">
         {error && (
-          <p className="mt-10 text-muted-foreground">
+          <p className="text-muted-foreground">
             {isConfigured
               ? "Couldn't load articles right now. Please refresh in a moment."
               : 'The blog is not connected to Sanity yet: set VITE_SANITY_PROJECT_ID in the deployment environment variables.'}
           </p>
         )}
 
-        {!error && posts?.length === 0 && <p className="mt-10 text-muted-foreground">New articles coming soon.</p>}
+        {!error && posts?.length === 0 && <p className="text-muted-foreground">New articles coming soon.</p>}
+
+        <h2 className="sr-only" aria-live="polite">
+          {countLine}
+        </h2>
+
+        {filtering && (
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+            <p className={`text-base font-bold ${INK}`}>{countLine}</p>
+            <button
+              type="button"
+              onClick={() => setFilter({ q: '', topic: '' }, { replace: false })}
+              className={`${pillButton} border-[#d5dcd9] bg-white text-[#1d2826] hover:border-[#0a5c4f]`}
+            >
+              <CloseIcon className="h-4 w-4" />
+              Clear filters
+            </button>
+          </div>
+        )}
 
         {featured && (
-          <section aria-labelledby="latest-heading" className="mt-4">
-            <div className="mb-8 text-center">
-              <p className={eyebrow}>Latest</p>
-              <h2 id="latest-heading" className="mt-2 font-display text-3xl text-foreground sm:text-4xl">
-                Fresh from our tax team
-              </h2>
-            </div>
+          <section aria-label="Latest guide" className="mb-[clamp(36px,3.125vw,60px)]">
             <FeaturedPostCard post={featured} />
           </section>
         )}
 
-        <section aria-labelledby="guides-heading" className={featured ? 'mt-20' : 'mt-4'}>
-          <div
-            className={`mb-8 flex flex-wrap items-end gap-4 ${filtering ? 'justify-between' : 'justify-center text-center'}`}
-          >
-            <div>
-              {!filtering && <p className={`${eyebrow} mb-2`}>Browse</p>}
-              <h2 id="guides-heading" className="font-display text-3xl text-foreground sm:text-4xl">
-                {heading}
-              </h2>
-              <p className="mt-2 text-muted-foreground" aria-live="polite">
-                {countLine}
-              </p>
-            </div>
-            {filtering && (
-              <button
-                type="button"
-                onClick={() => setFilter({ q: '', topic: '' }, { replace: false })}
-                className={`${pillButton} border-card-border bg-card text-foreground hover:border-primary`}
-              >
-                <CloseIcon className="h-4 w-4" />
-                Clear filters
-              </button>
-            )}
-          </div>
-
+        <section aria-label="Guides">
           {filtering && resultCount === 0 ? (
-            <div className="rounded-card border border-dashed border-card-border bg-card px-6 py-14 text-center">
-              <p className="text-lg font-semibold text-foreground">
+            <div className="rounded-3xl border border-dashed border-[#d5dcd9] px-6 py-14 text-center">
+              <p className={`text-lg font-semibold ${INK}`}>
                 No guides match &ldquo;{query.trim()}&rdquo;{topic ? ` in ${topic.title}` : ''}.
               </p>
               <p className="mx-auto mt-2 max-w-md text-muted-foreground">
@@ -294,17 +276,17 @@ export function BlogList() {
                 <button
                   type="button"
                   onClick={() => setFilter({ q: '', topic: '' }, { replace: false })}
-                  className={`${pillButton} border-card-border bg-card text-foreground hover:border-primary`}
+                  className={`${pillButton} border-[#d5dcd9] bg-white text-[#1d2826] hover:border-[#0a5c4f]`}
                 >
                   Show all guides
                 </button>
-                <a href={SIGN_UP} className={`${pillButton} border-primary bg-primary text-primary-foreground hover:bg-primary-dark`}>
+                <a href={SIGN_UP} className={`${pillButton} border-[#0a5c4f] bg-[#0a5c4f] text-white hover:bg-[#08493f]`}>
                   Ask a CPA
                 </a>
               </div>
             </div>
           ) : (
-            <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+            <ul className="grid grid-cols-1 gap-x-[clamp(24px,3.125vw,60px)] gap-y-[clamp(40px,3.125vw,60px)] sm:grid-cols-2 lg:grid-cols-3">
               {posts === null && !error ? (
                 <>
                   <PostCardSkeleton />
@@ -318,44 +300,51 @@ export function BlogList() {
           )}
 
           {grid.length > shown && (
-            <div className="mt-12 flex justify-center">
+            <div className="mt-[clamp(32px,3.125vw,60px)] flex justify-center">
               <button
                 type="button"
                 onClick={() => setExtra({ key: filterKey, count: shown })}
-                className={`${pillButton} border-card-border bg-card px-6 py-3 font-semibold text-foreground shadow-card hover:border-primary`}
+                className={`${pillButton} border-[#0a5c4f] bg-white px-7 py-3 text-[#0a5c4f] hover:bg-[#e3f7f0]`}
               >
-                Show more guides <span className="text-muted-foreground">({grid.length - shown})</span>
+                Show more guides <span className="text-[#6b7280]">({grid.length - shown})</span>
                 <ArrowDownIcon className="h-4 w-4" />
               </button>
             </div>
           )}
         </section>
 
-        {/* Closing call to action, like the reference's end band, in the brand green. */}
-        <section className="relative isolate mt-24 overflow-hidden rounded-[28px] bg-primary px-6 py-14 text-primary-foreground sm:px-14 sm:py-16">
-          <div
+        <section
+          aria-labelledby="blog-cta-heading"
+          className="relative isolate mt-[clamp(60px,7.292vw,140px)] flex flex-col items-center justify-center overflow-hidden rounded-[32px] bg-[#25312f] px-[clamp(24px,6.25vw,120px)] py-16 text-center text-white lg:min-h-[clamp(480px,38.23vw,734px)]"
+        >
+          <img
+            src={contours}
+            alt=""
+            width={821}
+            height={1071}
+            loading="lazy"
             aria-hidden="true"
-            className="pointer-events-none absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-primary-mid opacity-60 blur-3xl"
+            className="pointer-events-none absolute top-[-13.96%] right-[-3.45%] -z-10 h-full w-auto max-w-none lg:h-[145.7%] lg:w-[48.8%]"
           />
-          <h2 className="max-w-2xl font-display text-3xl leading-[1.08] text-primary-foreground! sm:text-5xl">
+          <h2 id="blog-cta-heading" className="font-parafina text-[clamp(34px,4.167vw,80px)] leading-[1.2] !text-white [text-wrap:balance] lg:leading-[1.5]">
             Have a question a guide can&rsquo;t answer?
           </h2>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-primary-foreground/80">
-            A Big Four-trained CPA can look at your own situation: NRI income, FBAR, RSUs, your India tax return or
-            your Indian passport renewal.
+          <p className="mt-5 self-start text-base font-medium leading-8 sm:text-lg sm:leading-9 lg:text-left">
+            A Big Four-trained CPA can look at your own situation: NRI income, FBAR, RSUs, your India tax return or your
+            Indian passport renewal.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-[clamp(32px,3.125vw,60px)] flex flex-wrap justify-center gap-5">
             <a
               href={SIGN_UP}
-              className="inline-flex items-center rounded-full bg-background px-6 py-3 font-semibold text-primary transition-colors hover:bg-hero-tint"
+              className="inline-flex h-[52px] items-center gap-2 rounded-full bg-white px-8 text-sm font-extrabold text-[#07695c] transition-colors hover:bg-[#ecfffc] lg:px-10"
             >
-              Get started
+              Get started <span aria-hidden="true">&rarr;</span>
             </a>
             <a
               href="/nris"
-              className="inline-flex items-center rounded-full border border-primary-foreground/40 px-6 py-3 font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/10"
+              className="inline-flex h-[52px] items-center gap-2 rounded-full border border-white px-8 text-sm font-extrabold text-white transition-colors hover:bg-white/10 lg:px-10"
             >
-              See NRI tax services
+              See NRI tax services <span aria-hidden="true">&rarr;</span>
             </a>
           </div>
         </section>

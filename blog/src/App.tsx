@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { Routes, Route, Outlet, useParams } from 'react-router-dom'
+import { Routes, Route, Outlet, useMatch, useParams } from 'react-router-dom'
 import { Nav } from './components/Nav'
 import { Footer } from './components/Footer'
 import { ErrorBoundary } from './components/ErrorBoundary'
@@ -11,6 +11,8 @@ import { RenewalWatchPage } from './pages/RenewalWatchPage'
 const StudioPage = lazy(() => import('./pages/StudioPage'))
 
 function SiteLayout() {
+  const archive = useMatch('/') !== null
+
   return (
     <div className="flex min-h-screen flex-col">
       <a
@@ -19,13 +21,13 @@ function SiteLayout() {
       >
         Skip to content
       </a>
-      <Nav />
+      <Nav archive={archive} />
       <div id="main" className="flex-1">
         <ErrorBoundary>
           <Outlet />
         </ErrorBoundary>
       </div>
-      <Footer />
+      <Footer archive={archive} />
     </div>
   )
 }

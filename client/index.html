@@ -15,6 +15,22 @@
       gtag('config', 'G-PZM9S3W008');
       gtag('config', 'AW-17968454942');
     </script>
+    <!-- Home hero A/B test. Picks "a" (the current hero) or "b" (the second
+         Figma hero) once per visitor, keeps it in localStorage, and sets
+         <html data-hero> before the first paint so there is no flash.
+         ?hero=a or ?hero=b forces one for a single visit (not stored);
+         crawlers and previews always get "a". Tagged in GA4 as the user
+         property hero_variant. -->
+    <script>
+(function(){try{
+var d=document.documentElement,K="lsr_hero",f=new URLSearchParams(location.search).get("hero"),v=f&&/^[ab]$/i.test(f)?f.toLowerCase():"";
+if(!v){try{v=localStorage.getItem(K)}catch(e){}
+if(v!=="a"&&v!=="b"){v=/bot|crawl|spider|slurp|lighthouse|headless|prerender|preview|facebookexternalhit/i.test(navigator.userAgent)?"a":(Math.random()<.5?"a":"b");
+try{localStorage.setItem(K,v)}catch(e){}}}
+d.setAttribute("data-hero",v);
+if(typeof gtag==="function")gtag("set","user_properties",{hero_variant:v});
+}catch(e){}})();
+    </script>
     <!-- Marketing attribution: records which channel (UTM tags / referring site)
          brought the visitor in the lsr_attr cookie; the app saves it on sign-up.
          EXACT COPY of ATTRIBUTION_SCRIPT in lesser/lib/attribution.ts: keep in sync. -->
@@ -86,6 +102,8 @@ d.cookie=N+"="+encodeURIComponent(JSON.stringify(a))+";path=/;max-age=7776000;sa
     <meta name="twitter:image" content="https://lesser.tax/og-landing.jpg" />
 
     <meta name="theme-color" content="#034f46" />
+    <!-- Display font of the home page titles (hero title is the largest paint). -->
+    <link rel="preload" href="/fonts/parafina-trial-bold-s.woff2" as="font" type="font/woff2" crossorigin />
     <!-- Same icon as the Lesser Tax app (lesser/app/favicon.ico, icon.png). -->
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/png" href="/favicon.png" sizes="192x192" />

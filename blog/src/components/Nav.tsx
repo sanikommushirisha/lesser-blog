@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { NAV_GROUPS } from '../../../shared/nav-links'
+import archiveLogo from '../../../client/public/images/lesser-logo.webp?url'
 
 /**
  * Same navigation bar as the marketing site (client/src/components/shared-navbar.tsx):
@@ -62,7 +63,7 @@ function WhatsApp() {
 const mobileLink =
   'flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-muted-foreground transition-all duration-300 hover:bg-primary/5 hover:text-foreground'
 
-export function Nav() {
+export function Nav({ archive = false }: { archive?: boolean }) {
   const [openMenu, setOpenMenu] = useState<string | null>(null)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [mobileGroup, setMobileGroup] = useState<string | null>(null)
@@ -81,24 +82,25 @@ export function Nav() {
     setOpenMenu(label)
   }
   const leave = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current)
     closeTimer.current = setTimeout(() => setOpenMenu(null), 150)
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-black/5 bg-white/90 shadow-[0_1px_3px_rgba(0,0,0,0.06),0_4px_12px_rgba(0,0,0,0.03)] backdrop-blur-xl backdrop-saturate-[1.8]">
-      <nav aria-label="Main" className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-6">
+    <header className={`sticky top-0 z-50 ${archive ? 'bg-white' : 'border-b border-black/5 bg-white/90 shadow-[0_1px_3px_rgba(0,0,0,0.06),0_4px_12px_rgba(0,0,0,0.03)] backdrop-blur-xl backdrop-saturate-[1.8]'}`}>
+      <nav aria-label="Main" className={`flex items-center justify-between gap-4 ${archive ? 'blog-archive-container h-[76px] lg:h-[100px]' : 'mx-auto h-16 max-w-7xl px-6'}`}>
         <a href="/" className="flex-shrink-0" aria-label="Lesser Tax home">
           <img
-            src={`${import.meta.env.BASE_URL}logo.png`}
+            src={archive ? archiveLogo : `${import.meta.env.BASE_URL}logo.png`}
             alt="Lesser Tax"
-            width={237}
-            height={103}
-            className="h-[52px] w-auto"
+            width={archive ? 512 : 237}
+            height={archive ? 121 : 103}
+            className={archive ? 'h-auto w-[92px] lg:w-[120px]' : 'h-[52px] w-auto'}
           />
         </a>
 
-        <div className="hidden items-center md:flex">
-          <div className="flex items-center gap-1 rounded-full border border-border/50 bg-muted/40 px-1.5 py-1">
+        <div className={`hidden items-center ${archive ? 'lg:flex' : 'md:flex'}`}>
+          <div className={`flex items-center gap-1 ${archive ? '' : 'rounded-full border border-border/50 bg-muted/40 px-1.5 py-1'}`}>
             {NAV_GROUPS.map((group) => {
               const open = openMenu === group.label
               return (
@@ -108,13 +110,16 @@ export function Nav() {
                   onMouseEnter={() => enter(group.label)}
                   onMouseLeave={leave}
                   onFocus={() => enter(group.label)}
-                  onBlur={leave}
+                  onBlur={(event) => {
+                    if (!event.currentTarget.contains(event.relatedTarget)) leave()
+                  }}
                 >
                   <button
                     type="button"
                     aria-expanded={open}
-                    className={`flex items-center gap-1 rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-300 ${
-                      open ? 'bg-white text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
+                    className={`flex items-center gap-1 rounded-full text-sm transition-colors ${archive
+                      ? 'px-3 py-2 font-bold text-black hover:bg-muted'
+                      : `px-4 py-1.5 font-medium ${open ? 'bg-white text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'}`
                     }`}
                   >
                     {group.label}
@@ -139,6 +144,12 @@ export function Nav() {
                             <span className="text-xs leading-snug text-muted-foreground">{item.description}</span>
                           </a>
                         ))}
+                        {archive && group.label === 'Resources' && (
+                          <>
+                            <a href={LOGIN} className="block rounded-lg px-3.5 py-2.5 text-sm font-medium hover:bg-primary/5">Login</a>
+                            <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="block rounded-lg px-3.5 py-2.5 text-sm font-medium hover:bg-primary/5">Connect on WhatsApp</a>
+                          </>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -154,21 +165,23 @@ export function Nav() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="WhatsApp"
-            className="hidden h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-all duration-300 hover:bg-muted/50 hover:text-foreground sm:inline-flex"
+            className={`hidden h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-all duration-300 hover:bg-muted/50 hover:text-foreground ${archive ? '' : 'sm:inline-flex'}`}
           >
             <WhatsApp />
           </a>
           <a
             href={LOGIN}
-            className="hidden items-center rounded-full px-4 py-2 text-sm font-semibold text-foreground/80 transition-all duration-300 hover:bg-muted/50 hover:text-primary sm:inline-flex"
+            className={`hidden items-center rounded-full px-4 py-2 text-sm font-semibold text-foreground/80 transition-all duration-300 hover:bg-muted/50 hover:text-primary ${archive ? '' : 'sm:inline-flex'}`}
           >
             Login
           </a>
           <a
             href={SIGN_UP}
-            className="hidden items-center gap-1.5 rounded-full bg-primary px-5 py-2 text-sm font-semibold text-white transition-all duration-300 hover:scale-[1.03] hover:shadow-lg hover:shadow-primary/25 active:scale-[0.98] sm:inline-flex"
+            className={`items-center gap-2 rounded-full text-sm whitespace-nowrap text-white transition-colors ${archive
+              ? 'inline-flex h-11 bg-black px-5 font-extrabold hover:bg-[#25312f] lg:h-[52px] lg:px-10'
+              : 'hidden bg-primary px-5 py-2 font-semibold transition-all duration-300 hover:scale-[1.03] hover:shadow-lg hover:shadow-primary/25 active:scale-[0.98] sm:inline-flex'}`}
           >
-            Get Started
+            {archive ? 'Get started' : 'Get Started'}
             <Arrow />
           </a>
           <button
@@ -176,7 +189,7 @@ export function Nav() {
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
-            className="relative flex h-9 w-9 items-center justify-center rounded-full border border-border/50 bg-muted/30 transition-all duration-300 md:hidden"
+            className={`relative flex h-9 w-9 items-center justify-center rounded-full border border-border/50 bg-muted/30 transition-all duration-300 ${archive ? 'lg:hidden' : 'md:hidden'}`}
           >
             <span className="flex w-4 flex-col items-center justify-center gap-[4px]">
               <span className={`block h-[1.5px] w-full origin-center rounded-full bg-foreground transition-all duration-300 ${mobileOpen ? 'translate-y-[5.5px] rotate-45' : ''}`} />
@@ -188,7 +201,7 @@ export function Nav() {
       </nav>
 
       {mobileOpen && (
-        <div className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto px-4 pb-3 md:hidden">
+        <div className={`absolute inset-x-0 top-full overflow-y-auto px-4 pb-3 ${archive ? 'max-h-[calc(100dvh-76px)] lg:hidden' : 'max-h-[calc(100dvh-4rem)] md:hidden'}`}>
           <div className="overflow-hidden rounded-2xl border border-border/30 bg-white shadow-xl shadow-black/5">
             <div className="flex flex-col gap-0.5 p-4">
               {NAV_GROUPS.map((group) => {
@@ -234,10 +247,12 @@ export function Nav() {
                 <a href={LOGIN} className="flex items-center justify-center gap-2 rounded-xl border border-primary/30 px-4 py-2.5 text-sm font-semibold text-primary">
                   Login
                 </a>
-                <a href={SIGN_UP} className="flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white">
-                  Get Started
-                  <Arrow />
-                </a>
+                {!archive && (
+                  <a href={SIGN_UP} className="flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white">
+                    Get Started
+                    <Arrow />
+                  </a>
+                )}
               </div>
             </div>
           </div>

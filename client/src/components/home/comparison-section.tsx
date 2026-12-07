@@ -1,4 +1,4 @@
-import { BODY, GUTTER, IMG, SectionIntro } from "./home-ui";
+import { BODY, GUTTER, H3_48, IMG, SectionIntro } from "./home-ui";
 
 const TRADITIONAL = ["Generalist approach", "Manual back-and-forth", "File and forget", "Hourly billing, no cap"];
 const LESSER = [
@@ -41,7 +41,7 @@ function Card({ lesser }: { lesser: boolean }) {
       <div className="mt-auto flex items-center justify-between gap-4 border-t-[3px] border-dashed border-white p-8">
         <p className="text-[14px] font-extrabold leading-6 text-white">TAX STRATEGY</p>
         <p
-          className={`text-[clamp(32px,2.5vw,48px)] font-extrabold leading-[1.3] tracking-[-0.03em] ${
+          className={`${H3_48} ${
             lesser ? "text-white" : "text-[#ff3838]"
           }`}
         >

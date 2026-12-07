@@ -1,4 +1,4 @@
-import { COLUMN, GUTTER, IMG, SectionIntro } from "./home-ui";
+import { AMOUNT_48, COLUMN, GUTTER, IMG, SectionIntro } from "./home-ui";
 
 /**
  * Today's client results. The Figma cards carry a placeholder client ("Priya
@@ -54,7 +54,7 @@ export function SavingsSection() {
             align="left"
             title={
               <>
-                Your tax situation isn&apos;t simple. <br className="hidden xl:block" />
+                Your tax situation isn’t simple. <br className="hidden xl:block" />
                 We decode what others miss.
               </>
             }
@@ -67,7 +67,7 @@ export function SavingsSection() {
           </SectionIntro>
           <div className="w-fit shrink-0 rounded-[12px] bg-[#ffd979] px-5 py-3 text-[#493a15] shadow-[0_17px_18px_rgba(20,48,33,0.14)] lg:mr-[38px] lg:mt-[166px]">
             <p className="text-[12px] font-extrabold leading-5">Tax savings for 5 of the clients below</p>
-            <p className="text-[clamp(36px,2.5vw,48px)] font-extrabold leading-[1.6] tracking-[-0.03em]">$233,200</p>
+            <p className={AMOUNT_48}>$233,200</p>
           </div>
         </div>
       </div>
@@ -83,7 +83,7 @@ export function SavingsSection() {
             className="flex w-[348px] shrink-0 snap-start flex-col overflow-hidden rounded-[20px] border border-[#eee] bg-[#fafafa] lg:w-[420px]"
           >
             <p className="flex items-baseline gap-2 border-b-2 border-dashed border-[#eee] p-8 text-[#059669]">
-              <span className="text-[clamp(40px,2.5vw,48px)] font-extrabold leading-[1.6] tracking-[-0.03em]">{r.amount}</span>
+              <span className={AMOUNT_48}>{r.amount}</span>
               <span className="text-[14px] font-extrabold leading-6">/{r.label}</span>
             </p>
             <div className="flex flex-col gap-8 p-8">

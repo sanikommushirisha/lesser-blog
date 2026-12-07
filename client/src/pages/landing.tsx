@@ -1,5 +1,6 @@
 import SharedNavbar from "@/components/shared-navbar";
 import { HeroSection } from "@/components/home/hero-section";
+import { HeroSectionB } from "@/components/home/hero-section-b";
 import { HandledSection } from "@/components/home/handled-section";
 import { ComparisonSection } from "@/components/home/comparison-section";
 import { PricingSection } from "@/components/home/pricing-section";
@@ -29,7 +30,16 @@ export default function LandingPage() {
         mobilePanelClassName="mx-5 sm:mx-8"
       />
       <main>
-        <HeroSection />
+        {/* Two heroes, one shown per visitor: client/index.html sets
+            <html data-hero="a|b"> before the first paint and index.css hides
+            the other. Both are always in the markup, so the server HTML and
+            the first client render match. */}
+        <div className="hero-a-only">
+          <HeroSection />
+        </div>
+        <div className="hero-b-only">
+          <HeroSectionB />
+        </div>
         <HandledSection />
         <ComparisonSection />
         <PricingSection />

@@ -24,7 +24,7 @@ function Stars({ size }: { size: number }) {
  * (GOOGLE_REVIEWS), in the design's cards. The design's subtitle repeated
  * another section's copy, so it is left out.
  */
-export function ReviewsSection() {
+export function ReviewsSection({ description }: { description?: string } = {}) {
   return (
     <section
       className={`bg-white py-[60px] ${GUTTER}`}
@@ -32,7 +32,9 @@ export function ReviewsSection() {
       data-testid="section-google-reviews"
     >
       <div className={`${COLUMN} flex flex-col items-center gap-[60px]`}>
-        <SectionIntro id="reviews-heading" title="Trusted by Clients on Google" />
+        <SectionIntro id="reviews-heading" title="Trusted by Clients on Google">
+          {description && <p>{description}</p>}
+        </SectionIntro>
 
         <a
           href={GOOGLE_PROFILE_LINK}
