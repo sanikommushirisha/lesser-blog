@@ -1,34 +1,31 @@
-.nextdoor-hero {
-  min-height: clamp(800px, 245.45vw, 1080px);
+/* The hero photo fills the whole screen at every width; svh keeps it to the
+   visible area on phones, where the browser bars come and go. */
+.offer-hero {
+  min-height: 100vh;
+  min-height: 100svh;
 }
 
-.nextdoor-hero-photo {
+.offer-hero-photo {
   object-position: center;
 }
 
-.nextdoor-hero-emphasis {
+.offer-hero-emphasis {
   display: block;
 }
 
-.nextdoor-card-heading {
+.offer-card-heading {
   display: flex;
   align-items: flex-start;
   gap: clamp(14px, 1.67vw, 32px);
 }
 
-.nextdoor-card-heading > div {
+.offer-card-heading > div {
   display: grid;
   gap: 8px;
 }
 
-@media (min-width: 640px) and (max-width: 1023px) {
-  .nextdoor-hero {
-    min-height: clamp(620px, 95vw, 850px);
-  }
-}
-
 @media (min-width: 640px) {
-  .nextdoor-strategy::before {
+  .offer-strategy::before {
     position: absolute;
     top: clamp(21px, 1.5625vw, 30px);
     right: 12.5%;
@@ -39,52 +36,48 @@
 }
 
 @media (min-width: 1024px) {
-  .nextdoor-hero {
-    min-height: clamp(690px, 56.25vw, 1080px);
-  }
-
-  .nextdoor-hero-photo {
+  .offer-hero-photo {
     transform: scale(1.083);
     filter: blur(2px);
   }
 
-  .nextdoor-hero-content {
+  .offer-hero-content {
     transform: translateX(clamp(20px, 3.125vw, 60px));
   }
 }
 
 @media (max-width: 639px) {
-  .nextdoor-hero-photo {
+  .offer-hero-photo {
     transform: translateX(-8px) scale(1.093);
     filter: blur(2px);
   }
 
-  .nextdoor-page h1 {
+  .offer-page h1 {
     font-size: clamp(40px, 13.64vw, 60px);
     line-height: 1.6667;
   }
 
-  .nextdoor-page h2.font-display {
+  .offer-page h2.font-display {
     font-size: clamp(34px, 10.91vw, 48px);
     line-height: 1.6667;
   }
 
-  .nextdoor-page h3.font-display {
+  .offer-page h3.font-display {
     font-size: 32px;
     line-height: 2;
   }
 
-  .nextdoor-card-heading {
+  .offer-card-heading {
     flex-direction: column;
     gap: 32px;
   }
 
-  .nextdoor-card-heading > span {
+  .offer-card-heading > span {
     width: 80px;
     height: 80px;
   }
 
-  .nextdoor-strategy li:not(:last-child)::after {
+  .offer-strategy li:not(:last-child)::after {
     height: 60px;
     margin-top: -12px;
     border-left: 2px dotted #88bfb6;
