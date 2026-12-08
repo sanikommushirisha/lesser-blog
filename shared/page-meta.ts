@@ -8,6 +8,16 @@
 // enforces them (checkMeta in script/prerender.ts).
 
 import { PASSPORT_PRICE } from "./passport-pricing";
+import {
+  ANY_SYMBOL_SLUG,
+  LISTED_ASSETS,
+  TICKER_HUB,
+  TICKER_NAME,
+  findAsset,
+  tickerCrumb,
+  tickerDescription,
+  tickerTitle,
+} from "./tax-ticker/meta";
 
 export const BASE_URL = "https://lesser.tax";
 export const BRAND = "Lesser Tax";
@@ -269,6 +279,16 @@ export const PAGE_META: Record<string, PageMeta> = {
       breadcrumbs(["Free tax tools", "/tools"], ["401(k) calculator", "/tools/401k-calculator"]),
     ],
   }),
+  // Stock Tax Ticker: the hub here, one page per stock, private company and
+  // prediction market added below from shared/tax-ticker/meta.ts.
+  [TICKER_HUB]: page(TICKER_HUB, {
+    title: "Stock Tax Ticker: Tax If You Sell Any US Stock | Lesser Tax",
+    description: "See the federal tax if you sell any US stock today vs after one year, with live prices. Also covers pre-IPO tender offers and Kalshi and Polymarket winnings.",
+    jsonLd: [
+      webApp({ name: TICKER_NAME, path: TICKER_HUB, description: "Federal tax range on selling a US stock, pre-IPO shares or prediction market winnings, today vs after one year." }),
+      breadcrumbs(["Free tax tools", "/tools"], [TICKER_NAME, TICKER_HUB]),
+    ],
+  }),
   // Free Indian passport forms (LD-78): the hub and one page per form. Copy and
   // FAQs come from shared/passport-forms/engine/content.ts (synced from the app).
   "/tools/indian-passport-forms": page("/tools/indian-passport-forms", {
@@ -493,6 +513,20 @@ for (const [p, [title, description]] of Object.entries(noindexPages)) {
   PAGE_META[p] = page(p, { title, description, robots: NOINDEX });
 }
 
+// One Stock Tax Ticker page per listed stock, private company and prediction market.
+for (const a of LISTED_ASSETS) {
+  const p = `${TICKER_HUB}/${a.slug}`;
+  const description = tickerDescription(a);
+  PAGE_META[p] = page(p, {
+    title: tickerTitle(a),
+    description,
+    jsonLd: [
+      webApp({ name: `${tickerCrumb(a)} tax calculator`, path: p, description }),
+      breadcrumbs(["Free tax tools", "/tools"], [TICKER_NAME, TICKER_HUB], [tickerCrumb(a), p]),
+    ],
+  });
+}
+
 const TAX_EXPERT_PAGE = /^\/dashboard\/tax-experts\/[^/]+(\/booking)?$/;
 
 export const NOT_FOUND_META: PageMeta = {
@@ -514,6 +548,12 @@ export function normalizePath(url: string): string {
 export function routeMeta(url: string): PageMeta | null {
   const p = normalizePath(url);
   if (PAGE_META[p]) return PAGE_META[p];
+  // Any other US ticker: rendered in the browser, kept out of search.
+  const ticker = p.startsWith(`${TICKER_HUB}/`) ? p.slice(TICKER_HUB.length + 1) : null;
+  if (ticker && ANY_SYMBOL_SLUG.test(ticker)) {
+    const a = findAsset(ticker)!;
+    return page(p, { title: tickerTitle(a), description: tickerDescription(a), robots: NOINDEX });
+  }
   if (TAX_EXPERT_PAGE.test(p)) {
     return page(p, {
       title: p.endsWith("/booking") ? `Your Consultation Booking | ${BRAND}` : `Tax Expert Profile | ${BRAND}`,
@@ -524,7 +564,7 @@ export function routeMeta(url: string): PageMeta | null {
   return null;
 }
 
-/** Routes rendered to static HTML at build time (dynamic expert pages are not). */
+/** Routes rendered to static HTML at build time (dynamic expert and unlisted ticker pages are not). */
 export const PRERENDER_ROUTES = Object.keys(PAGE_META);
 
 /** Indexable routes, i.e. what belongs in sitemap.xml. */

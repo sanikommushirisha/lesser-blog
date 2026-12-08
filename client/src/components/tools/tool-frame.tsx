@@ -24,6 +24,8 @@ export type ToolFrameProps = {
   toolId: string;
   /** Breadcrumb name. */
   name: string;
+  /** Breadcrumb steps between "Free tax tools" and this page. */
+  trail?: { name: string; href: string }[];
   h1: string;
   /** The 40 to 60 word answer to the page's main query, shown under the H1. */
   answer: ReactNode;
@@ -80,6 +82,16 @@ export default function ToolFrame(p: ToolFrameProps) {
               <a href={TOOLS_HUB} className="hover:text-primary">
                 Free tax tools
               </a>
+              {p.trail?.map((t) => (
+                <span key={t.href}>
+                  <span className="mx-2" aria-hidden="true">
+                    /
+                  </span>
+                  <a href={t.href} className="hover:text-primary">
+                    {t.name}
+                  </a>
+                </span>
+              ))}
               <span className="mx-2" aria-hidden="true">
                 /
               </span>

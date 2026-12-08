@@ -64,6 +64,21 @@ function K401Illustration({ className }: Props) {
   );
 }
 
+function TickerIllustration({ className }: Props) {
+  return (
+    <svg viewBox="0 0 48 48" fill="none" className={className} role="img" aria-label="Stock tax ticker">
+      <rect x="5" y="12" width="38" height="24" rx="4" fill={NAVY} />
+      <path d="M10 29l6-6 5 4 7-8 4 3 6-6" stroke={GREEN} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <rect x="10" y="16" width="10" height="3" rx="1.5" fill={PAPER} />
+      <rect x="10" y="31" width="28" height="2" rx="1" fill={GREY} />
+      <circle cx="38" cy="12" r="6" fill={GOLD} stroke="#b8860b" strokeWidth="1" />
+      <text x="38" y="15.2" fontSize="8.5" fontWeight="700" fill="#fff" textAnchor="middle" fontFamily="system-ui, sans-serif">
+        %
+      </text>
+    </svg>
+  );
+}
+
 export function ToolIllustration({ id, className }: { id: string; className?: string }) {
   switch (id) {
     case "tax-estimator":
@@ -72,6 +87,8 @@ export function ToolIllustration({ id, className }: { id: string; className?: st
       return <RsuIllustration className={className} />;
     case "401k-calculator":
       return <K401Illustration className={className} />;
+    case "tax-ticker":
+      return <TickerIllustration className={className} />;
     default:
       return <ServiceIllustration id="passport-renewal" className={className} />;
   }
