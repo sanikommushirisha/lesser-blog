@@ -12,7 +12,7 @@ import { SavingsSection } from "@/components/home/savings-section";
 import { FaqSection } from "@/components/home/faq-section";
 import { CtaSection } from "@/components/home/cta-section";
 import { HomeFooter } from "@/components/home/home-footer";
-import { GUTTER } from "@/components/home/home-ui";
+import { SIGNUP_URL } from "@/components/home/home-ui";
 
 /**
  * Home page, built from the Figma "Lesser Tax Website" file (desktop frame
@@ -24,10 +24,8 @@ export default function LandingPage() {
       <SharedNavbar
         variant="individual"
         sourcePage="/"
-        // The logo file has ~14px of empty space on its left at this size;
-        // pulling it back puts the visible mark on the content edge.
-        containerClassName={`mx-auto w-full max-w-[1920px] ${GUTTER} [&>a:first-child]:-ml-[14px]`}
-        mobilePanelClassName="mx-5 sm:mx-8"
+        transparentTop
+        cta={{ label: "Get started", href: SIGNUP_URL }}
       />
       <main>
         {/* Two heroes, one shown per visitor: client/index.html sets
@@ -51,7 +49,7 @@ export default function LandingPage() {
         <FaqSection />
         <CtaSection />
       </main>
-      <HomeFooter />
+      <HomeFooter stackOnMobile />
     </div>
   );
 }

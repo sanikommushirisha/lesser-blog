@@ -11,8 +11,8 @@ import { RenewalWatchPage } from './pages/RenewalWatchPage'
 const StudioPage = lazy(() => import('./pages/StudioPage'))
 
 function SiteLayout() {
+  // The blog list runs into the footer by design; articles and videos keep a gap.
   const archive = useMatch('/') !== null
-
   return (
     <div className="flex min-h-screen flex-col">
       <a
@@ -21,13 +21,14 @@ function SiteLayout() {
       >
         Skip to content
       </a>
-      <Nav archive={archive} />
+      {/* Every blog page uses the marketing site's Figma navbar and footer. */}
+      <Nav archive />
       <div id="main" className="flex-1">
         <ErrorBoundary>
           <Outlet />
         </ErrorBoundary>
       </div>
-      <Footer archive={archive} />
+      <Footer spaced={!archive} />
     </div>
   )
 }

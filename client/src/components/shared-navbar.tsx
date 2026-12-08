@@ -35,6 +35,9 @@ interface SharedNavbarProps {
   /** Side margin of the phone menu panel, to match containerClassName. */
   mobilePanelClassName?: string;
   appearance?: "default" | "figma" | "figma-on-dark";
+  /** Figma bar only: no white fill until the page scrolls, so a hero
+   *  background (the real estate page's lines) shows behind it. */
+  transparentTop?: boolean;
 }
 
 export default function SharedNavbar({
@@ -42,9 +45,12 @@ export default function SharedNavbar({
   sourcePage,
   minimal = false,
   cta,
-  containerClassName = "max-w-7xl mx-auto px-6",
-  mobilePanelClassName = "mx-4",
-  appearance = "default",
+  // The Figma bar, lined up with the Figma pages' gutters (home-ui GUTTER),
+  // is the site's navbar; "default" is the older pill bar.
+  containerClassName = "mx-auto w-full max-w-[1920px] px-5 sm:px-8 lg:px-12 2xl:px-[120px]",
+  mobilePanelClassName = "mx-5 sm:mx-8",
+  appearance = "figma",
+  transparentTop = false,
 }: SharedNavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -82,19 +88,19 @@ export default function SharedNavbar({
     }, 150);
   };
 
-  const ctaLabel = cta?.label ?? (variant === "business" ? "Start Your Return" : "Get Started");
+  const figma = appearance !== "default";
+  const ctaLabel = cta?.label ?? (figma ? "Get started" : variant === "business" ? "Start Your Return" : "Get Started");
   const ctaHref = cta?.href ?? "https://lesser.tax/app/auth/sign-up";
   // Returning clients go straight to the login screen, not sign-up.
   const loginHref = "https://lesser.tax/app/auth/login";
   const whatsappHref = "https://wa.me/12098842051";
-  const figma = appearance !== "default";
   const darkHero = appearance === "figma-on-dark";
   const overDarkHero = darkHero && !scrolled;
 
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-out ${scrolled ? "nav-glass py-0 shadow-[0_1px_3px_rgba(0,0,0,0.06),0_4px_12px_rgba(0,0,0,0.03)]" : figma ? (overDarkHero ? "bg-transparent" : "bg-white") : "bg-transparent py-1"}`}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-out ${scrolled ? "nav-glass py-0 shadow-[0_1px_3px_rgba(0,0,0,0.06),0_4px_12px_rgba(0,0,0,0.03)]" : figma ? (overDarkHero || transparentTop ? "bg-transparent" : "bg-white") : "bg-transparent py-1"}`}
         data-testid="nav-main"
       >
         <div
@@ -109,10 +115,10 @@ export default function SharedNavbar({
           aria-hidden="true"
         />
 
-        <div className={`${containerClassName} flex items-center justify-between gap-4 ${figma ? (darkHero ? "h-[84px] lg:h-[100px]" : "h-[76px] lg:h-[100px]") : "h-16"} ${minimal || figma ? "" : "lg:grid lg:grid-cols-[1fr_auto_1fr]"}`}>
+        <div className={`${containerClassName} flex items-center justify-between gap-4 ${figma ? "h-[84px] lg:h-[100px]" : "h-16"} ${minimal || figma ? "" : "lg:grid lg:grid-cols-[1fr_auto_1fr]"}`}>
           <a href="/" className="flex-shrink-0 group lg:justify-self-start" data-testid="img-nav-logo">
             {figma ? (
-              <img src={overDarkHero ? "/images/home-v2/lesser-logo-white.webp" : "/images/lesser-logo.webp"} alt="Lesser Tax" width={512} height={121} className={`h-auto ${darkHero ? "w-[80px]" : "w-[92px]"} lg:w-[120px]`} />
+              <img src={overDarkHero ? "/images/home-v2/lesser-logo-white.webp" : "/images/lesser-logo.webp"} alt="Lesser Tax" width={512} height={121} className={`h-auto w-[80px] lg:w-[120px]`} />
             ) : (
               <img src={lesserLogo} alt="Lesser Tax" width={237} height={103} className="w-auto h-[52px]" />
             )}
@@ -205,7 +211,7 @@ export default function SharedNavbar({
               {...(cta?.external ? { target: "_blank", rel: "noopener" } : {})}
               {...(cta?.registerLink ? { "data-reg-link": "" } : {})}
               onClick={(e) => { createRipple(e); }}
-              className={`${minimal || figma ? "inline-flex" : "hidden sm:inline-flex"} items-center gap-2 text-sm rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-primary/25 hover:scale-[1.03] active:scale-[0.98] no-default-hover-elevate relative overflow-hidden ${figma ? `px-5 font-extrabold lg:h-[52px] lg:px-10 ${darkHero ? "h-[52px]" : "h-[44px]"}` : "bg-primary px-5 py-2 font-semibold"} ${overDarkHero ? "bg-white text-[#07695c] hover:bg-white/90" : figma ? "bg-black text-white hover:bg-[#25312f]" : "text-white"}`}
+              className={`${minimal || figma ? "inline-flex" : "hidden sm:inline-flex"} items-center gap-2 text-sm rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-primary/25 hover:scale-[1.03] active:scale-[0.98] no-default-hover-elevate relative overflow-hidden ${figma ? "h-[52px] px-5 font-extrabold lg:px-10" : "bg-primary px-5 py-2 font-semibold"} ${overDarkHero ? "bg-white text-[#07695c] hover:bg-white/90" : figma ? "bg-black text-white hover:bg-[#25312f]" : "text-white"}`}
               data-testid="button-nav-cta"
             >
               <span className="btn-magnetic-text relative z-10 flex items-center gap-1.5">
@@ -216,16 +222,16 @@ export default function SharedNavbar({
 
             {!minimal && (
             <button
-              className={`lg:hidden relative w-9 h-9 flex items-center justify-center rounded-full transition-all duration-300 ${overDarkHero ? "text-white hover:bg-white/15" : "border border-border/50 bg-muted/30 text-foreground hover:bg-muted/60"}`}
+              className={`lg:hidden relative w-9 h-9 flex items-center justify-center rounded-full transition-all duration-300 ${overDarkHero ? "text-white hover:bg-white/15" : figma ? "text-black hover:bg-muted/60" : "border border-border/50 bg-muted/30 text-foreground hover:bg-muted/60"}`}
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
               data-testid="button-nav-hamburger"
             >
-              <div className={`flex flex-col items-center justify-center gap-1 ${overDarkHero ? "w-[30px]" : "w-4"}`}>
-                <span className={`block w-full bg-current rounded-full transition-all duration-300 origin-center ${overDarkHero ? "h-[3px]" : "h-[1.5px]"} ${mobileOpen ? "rotate-45 translate-y-[2.75px]" : ""}`} />
-                <span className={`block w-full bg-current rounded-full transition-all duration-300 ${overDarkHero ? "h-[3px]" : "h-[1.5px]"} ${mobileOpen ? "opacity-0 scale-x-0" : ""}`} />
-                <span className={`block w-full bg-current rounded-full transition-all duration-300 origin-center ${overDarkHero ? "h-[3px]" : "h-[1.5px]"} ${mobileOpen ? "-rotate-45 -translate-y-[2.75px]" : ""}`} />
+              <div className={`flex flex-col items-center justify-center gap-1 ${figma ? "w-[30px]" : "w-4"}`}>
+                <span className={`block w-full bg-current rounded-full transition-all duration-300 origin-center ${figma ? `h-[3px] ${mobileOpen ? "rotate-45 translate-y-[7px]" : ""}` : `h-[1.5px] ${mobileOpen ? "rotate-45 translate-y-[2.75px]" : ""}`}`} />
+                <span className={`block w-full bg-current rounded-full transition-all duration-300 ${figma ? "h-[3px]" : "h-[1.5px]"} ${mobileOpen ? "opacity-0 scale-x-0" : ""}`} />
+                <span className={`block w-full bg-current rounded-full transition-all duration-300 origin-center ${figma ? `h-[3px] ${mobileOpen ? "-rotate-45 -translate-y-[7px]" : ""}` : `h-[1.5px] ${mobileOpen ? "-rotate-45 -translate-y-[2.75px]" : ""}`}`} />
               </div>
             </button>
             )}

@@ -507,7 +507,7 @@ export default function NrisPage() {
         <FaqJsonLd items={faqs} />
         <RelatedGuides heading="NRI tax guides" guides={GUIDES.nri} />
       </main>
-      <HomeFooter />
+      <HomeFooter stackOnMobile />
     </div>
   );
 }

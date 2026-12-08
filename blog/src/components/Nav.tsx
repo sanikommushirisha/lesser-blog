@@ -88,14 +88,14 @@ export function Nav({ archive = false }: { archive?: boolean }) {
 
   return (
     <header className={`sticky top-0 z-50 ${archive ? 'bg-white' : 'border-b border-black/5 bg-white/90 shadow-[0_1px_3px_rgba(0,0,0,0.06),0_4px_12px_rgba(0,0,0,0.03)] backdrop-blur-xl backdrop-saturate-[1.8]'}`}>
-      <nav aria-label="Main" className={`flex items-center justify-between gap-4 ${archive ? 'blog-archive-container h-[76px] lg:h-[100px]' : 'mx-auto h-16 max-w-7xl px-6'}`}>
+      <nav aria-label="Main" className={`flex items-center justify-between gap-4 ${archive ? 'blog-archive-container h-[84px] lg:h-[100px]' : 'mx-auto h-16 max-w-7xl px-6'}`}>
         <a href="/" className="flex-shrink-0" aria-label="Lesser Tax home">
           <img
             src={archive ? archiveLogo : `${import.meta.env.BASE_URL}logo.png`}
             alt="Lesser Tax"
             width={archive ? 512 : 237}
             height={archive ? 121 : 103}
-            className={archive ? 'h-auto w-[92px] lg:w-[120px]' : 'h-[52px] w-auto'}
+            className={archive ? 'h-auto w-[80px] lg:w-[120px]' : 'h-[52px] w-auto'}
           />
         </a>
 
@@ -178,7 +178,7 @@ export function Nav({ archive = false }: { archive?: boolean }) {
           <a
             href={SIGN_UP}
             className={`items-center gap-2 rounded-full text-sm whitespace-nowrap text-white transition-colors ${archive
-              ? 'inline-flex h-11 bg-black px-5 font-extrabold hover:bg-[#25312f] lg:h-[52px] lg:px-10'
+              ? 'inline-flex h-[52px] bg-black px-5 font-extrabold hover:bg-[#25312f] lg:h-[52px] lg:px-10'
               : 'hidden bg-primary px-5 py-2 font-semibold transition-all duration-300 hover:scale-[1.03] hover:shadow-lg hover:shadow-primary/25 active:scale-[0.98] sm:inline-flex'}`}
           >
             {archive ? 'Get started' : 'Get Started'}
@@ -189,19 +189,19 @@ export function Nav({ archive = false }: { archive?: boolean }) {
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
-            className={`relative flex h-9 w-9 items-center justify-center rounded-full border border-border/50 bg-muted/30 transition-all duration-300 ${archive ? 'lg:hidden' : 'md:hidden'}`}
+            className={`relative flex h-9 w-9 items-center justify-center rounded-full transition-all duration-300 ${archive ? 'text-black hover:bg-muted/60 lg:hidden' : 'border border-border/50 bg-muted/30 md:hidden'}`}
           >
-            <span className="flex w-4 flex-col items-center justify-center gap-[4px]">
-              <span className={`block h-[1.5px] w-full origin-center rounded-full bg-foreground transition-all duration-300 ${mobileOpen ? 'translate-y-[5.5px] rotate-45' : ''}`} />
-              <span className={`block h-[1.5px] w-full rounded-full bg-foreground transition-all duration-300 ${mobileOpen ? 'scale-x-0 opacity-0' : ''}`} />
-              <span className={`block h-[1.5px] w-full origin-center rounded-full bg-foreground transition-all duration-300 ${mobileOpen ? '-translate-y-[5.5px] -rotate-45' : ''}`} />
+            <span className={`flex flex-col items-center justify-center gap-[4px] ${archive ? 'w-[30px]' : 'w-4'}`}>
+              <span className={`block w-full origin-center rounded-full bg-current transition-all duration-300 ${archive ? `h-[3px] ${mobileOpen ? 'translate-y-[7px] rotate-45' : ''}` : `h-[1.5px] ${mobileOpen ? 'translate-y-[5.5px] rotate-45' : ''}`}`} />
+              <span className={`block w-full rounded-full bg-current transition-all duration-300 ${archive ? 'h-[3px]' : 'h-[1.5px]'} ${mobileOpen ? 'scale-x-0 opacity-0' : ''}`} />
+              <span className={`block w-full origin-center rounded-full bg-current transition-all duration-300 ${archive ? `h-[3px] ${mobileOpen ? '-translate-y-[7px] -rotate-45' : ''}` : `h-[1.5px] ${mobileOpen ? '-translate-y-[5.5px] -rotate-45' : ''}`}`} />
             </span>
           </button>
         </div>
       </nav>
 
       {mobileOpen && (
-        <div className={`absolute inset-x-0 top-full overflow-y-auto px-4 pb-3 ${archive ? 'max-h-[calc(100dvh-76px)] lg:hidden' : 'max-h-[calc(100dvh-4rem)] md:hidden'}`}>
+        <div className={`absolute inset-x-0 top-full overflow-y-auto px-4 pb-3 ${archive ? 'max-h-[calc(100dvh-84px)] lg:hidden' : 'max-h-[calc(100dvh-4rem)] md:hidden'}`}>
           <div className="overflow-hidden rounded-2xl border border-border/30 bg-white shadow-xl shadow-black/5">
             <div className="flex flex-col gap-0.5 p-4">
               {NAV_GROUPS.map((group) => {
