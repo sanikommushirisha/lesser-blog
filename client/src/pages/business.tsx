@@ -1,10 +1,8 @@
 import { useEffect } from "react";
 import {
   ArrowRight,
-  Check,
   CheckCircle2,
   Eye,
-  ExternalLink,
   FileCog,
   Info,
   RefreshCw,
@@ -17,6 +15,8 @@ import SharedNavbar from "@/components/shared-navbar";
 import { FaqSection } from "@/components/home/faq-section";
 import { FilingDeadlinePanel } from "@/components/home/filing-deadline-panel";
 import { HomeFooter } from "@/components/home/home-footer";
+import { LesserVsCpaSection, type LesserVsCpaRow } from "@/components/home/lesser-vs-cpa-section";
+import { OfficialSources } from "@/components/home/official-sources";
 import { ReviewsSection } from "@/components/home/reviews-section";
 import { TaxTeamSection } from "@/components/home/tax-team-section";
 import { COLUMN, DISPLAY, GUTTER, H1, H2, H3_48, IMG, SectionIntro, SIGNUP_URL } from "@/components/home/home-ui";
@@ -134,7 +134,7 @@ const notFit = [
   "Businesses needing year-round tax advisory",
 ];
 
-const comparisonData = [
+const comparisonData: LesserVsCpaRow[] = [
   { feature: "Price", lesser: "$100", traditional: "$1,500+" },
   { feature: "Turnaround", lesser: "48 hours", traditional: "2–4 weeks" },
   { feature: "Document Upload", lesser: "Drag & drop portal", traditional: "Email back-and-forth" },
@@ -243,15 +243,7 @@ function FormTypesSection() {
             A single-member LLC generally doesn't file a separate business tax return. Its income is reported on the owner's Form 1040 (Schedule C or E).
           </p>
         </aside>
-        <p className="flex flex-wrap items-center gap-x-5 gap-y-3 text-sm font-medium leading-7 sm:text-base">
-          <strong className="font-extrabold text-black">Official sources:</strong>
-          {QUICK_ANSWERS.business.sources.map(({ label, href }) => (
-            <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-[#246a9f] hover:underline">
-              {label}
-              <ExternalLink className="size-5" aria-hidden="true" />
-            </a>
-          ))}
-        </p>
+        <OfficialSources sources={QUICK_ANSWERS.business.sources} />
       </div>
     </section>
   );
@@ -351,53 +343,6 @@ function FitSection() {
   );
 }
 
-function ComparisonSection() {
-  return (
-    <section className={`${GUTTER} ${SECTION_PAD} bg-[#1d2826] text-white`} aria-labelledby="business-comparison-heading" data-testid="section-comparison">
-      <div className={`${COLUMN} flex flex-col items-center ${GAP}`}>
-        <SectionIntro id="business-comparison-heading" titleClassName="text-white" title={<><span className="text-[#00ffdd]">Lesser</span> vs Traditional CPA</>}>
-          <p className={BODY}>See why thousands of businesses are switching.</p>
-        </SectionIntro>
-        <div className="w-full max-w-[1110px] overflow-hidden rounded-[20px] bg-[#25312f]">
-          <table className="business-comparison w-full table-fixed border-collapse text-center">
-            <colgroup>
-              <col className="w-[27%] md:w-[24%]" />
-              <col />
-              <col />
-            </colgroup>
-            <thead>
-              <tr className="h-[72px] border-b border-white/10">
-                <th scope="col"><span className="sr-only">Feature</span></th>
-                <th scope="col" className="bg-[#07695c] px-2">
-                  <img src={`${IMG}/lesser-logo-white.webp`} alt="Lesser" width={86} height={20} loading="lazy" className="mx-auto h-auto" />
-                </th>
-                <th scope="col" className="px-2 text-base font-extrabold">Others</th>
-              </tr>
-            </thead>
-            <tbody>
-              {comparisonData.map(({ feature, lesser, traditional }) => (
-                <tr key={feature} className="h-[clamp(90px,6.25vw,120px)] border-b border-white/10 last:border-0">
-                  <th scope="row" className="px-3 text-left text-sm font-extrabold leading-6 md:text-center">{feature}</th>
-                  {[lesser, traditional].map((value, index) => (
-                    <td key={index} className={`px-2 text-sm font-bold leading-6 md:text-base ${index === 0 ? "bg-[#07695c]" : ""}`}>
-                      {typeof value === "boolean" ? (
-                        <span className={`mx-auto grid size-5 place-items-center rounded-full ${value ? "bg-white text-[#07695c]" : "bg-[#ef4444] text-[#25312f]"}`}>
-                          {value ? <Check className="size-3.5" aria-hidden="true" /> : <X className="size-3.5" aria-hidden="true" />}
-                          <span className="sr-only">{value ? "Included" : "Not included"}</span>
-                        </span>
-                      ) : value}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function HowItWorksSection() {
   return (
     <section className={`${GUTTER} pb-[60px]`} aria-labelledby="business-steps-heading" data-testid="section-how-it-works">
@@ -449,7 +394,7 @@ export default function BusinessPage() {
         sourcePage="/business"
         appearance="figma"
         cta={{ label: "Get started", href: SIGNUP_URL }}
-        containerClassName={`business-navbar-layout mx-auto w-full max-w-[1920px] ${GUTTER}`}
+        containerClassName={`mx-auto w-full max-w-[1920px] ${GUTTER}`}
         mobilePanelClassName="mx-5 sm:mx-8"
       />
       <main>
@@ -458,7 +403,7 @@ export default function BusinessPage() {
         <TrustSignalsSection />
         <FeaturesSection />
         <FitSection />
-        <ComparisonSection />
+        <LesserVsCpaSection rows={comparisonData} headingId="business-comparison-heading" testId="section-comparison" className={SECTION_PAD} />
         <TaxTeamSection headingId="business-team-heading" testId="section-business-team" padding={`business-team ${SECTION_PAD}`} />
         <HowItWorksSection />
         <ReviewsSection description="One portal. One dedicated team. Everything handled. From organizing your finances to filing your returns and planning ahead, your tax team keeps everything moving." />

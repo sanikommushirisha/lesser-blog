@@ -3,9 +3,12 @@ import { COLUMN, H2, IMG, TalkToExpertButton } from "./home-ui";
 export function FilingDeadlinePanel({
   headingId,
   buttonTestId,
+  buttonLabel,
 }: {
   headingId: string;
   buttonTestId: string;
+  /** Replaces "Talk to an expert" (the real estate page says "Start your return"). */
+  buttonLabel?: string;
 }) {
   return (
     <div className={`${COLUMN} relative isolate flex min-h-[clamp(880px,237.5vw,1045px)] flex-col items-center overflow-hidden rounded-[32px] bg-[#1d2826] px-[clamp(24px,6.25vw,120px)] pt-[clamp(70px,27.27vw,120px)] text-center text-white lg:min-h-[clamp(360px,38.23vw,734px)] lg:justify-center lg:bg-[#25312f] lg:py-16`}>
@@ -24,7 +27,7 @@ export function FilingDeadlinePanel({
           <span>Calendar-year C corporations generally file by April 15. Start now to file on time.</span>
         </p>
       </div>
-      <TalkToExpertButton className="mt-10 shrink-0 lg:mt-[clamp(32px,3.125vw,60px)]" testId={buttonTestId} />
+      <TalkToExpertButton label={buttonLabel} className="mt-10 shrink-0 lg:mt-[clamp(32px,3.125vw,60px)]" testId={buttonTestId} />
       <img
         src={`${IMG}/cta-woman.webp`}
         alt=""

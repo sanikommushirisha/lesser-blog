@@ -1,100 +1,61 @@
+import { useEffect } from "react";
 import {
-  CheckCircle2,
+  AlarmClockCheck,
+  ArrowDown,
   ArrowRight,
-  ChevronDown,
-  Shield,
+  Banknote,
+  FileCheck,
+  FileCog,
+  Landmark,
+  User,
+  UserCheck,
   Users,
-  Clock,
-  DollarSign,
-  Building2,
-  FileText,
-  Eye,
-  Zap,
-  CalendarClock,
-  Home,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { useState, useEffect, useRef, useCallback } from "react";
 import SharedNavbar from "@/components/shared-navbar";
-import GoogleReviewsSection from "@/components/google-reviews-section";
-import { FaqJsonLd } from "@/components/json-ld";
-import RelatedGuides, { GUIDES } from "@/components/related-guides";
-import QuickAnswer from "@/components/quick-answer";
+import { FaqSection } from "@/components/home/faq-section";
+import { FilingDeadlinePanel } from "@/components/home/filing-deadline-panel";
+import { HomeFooter } from "@/components/home/home-footer";
+import { LesserVsCpaSection, type LesserVsCpaRow } from "@/components/home/lesser-vs-cpa-section";
+import { OfficialSources } from "@/components/home/official-sources";
+import { ReviewsSection } from "@/components/home/reviews-section";
+import { COLUMN, GUTTER, H1, H2, SectionIntro, SIGNUP_URL } from "@/components/home/home-ui";
 import { QUICK_ANSWERS } from "@/components/quick-answers";
-import { SiteFooter } from "@/components/site-footer";
+import "./business.css";
 
+/**
+ * /business/realestate, rebuilt from the Figma "Lesser Tax Website" desktop
+ * frame 196:194875 (built from screenshots; the phone layout follows the
+ * business page). Colours, type and shared sections come from the home and
+ * business pages.
+ */
 
-function createRipple(e: React.MouseEvent<HTMLElement>) {
-  const el = e.currentTarget;
-  const rect = el.getBoundingClientRect();
-  const ripple = document.createElement('span');
-  ripple.className = 'btn-ripple';
-  ripple.style.left = `${e.clientX - rect.left}px`;
-  ripple.style.top = `${e.clientY - rect.top}px`;
-  el.appendChild(ripple);
-  setTimeout(() => ripple.remove(), 600);
-}
+const ASSETS = "/images/realestate";
+const BODY = "text-lg font-medium leading-9";
+const SECTION_PAD = "py-[120px] sm:py-[clamp(72px,6.25vw,120px)]";
+const CARD = "rounded-[24px] border border-[#eee] bg-white p-[clamp(24px,7.27vw,32px)] shadow-[4px_4px_30px_rgba(0,0,0,0.045)]";
+const BODY_LINK = "underline decoration-[#28a291]/40 decoration-1 underline-offset-4 transition-colors hover:text-[#07695c]";
+/** The footer's dot texture, on the teal cards. */
+const DOTS = { backgroundImage: "radial-gradient(rgba(255,255,255,0.04) 2px, transparent 2px)", backgroundSize: "8px 8px" };
 
-
-function useInView(threshold = 0.15) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, [threshold]);
-
-  return { ref, isVisible };
-}
-
-const multiEntityFeatures = [
-  {
-    icon: DollarSign,
-    title: "$100 Per LLC",
-    description: "5 LLCs = $500, not $7,500.",
-  },
-  {
-    icon: Users,
-    title: "K-1s Included",
-    description: "Partner K-1s generated automatically.",
-  },
-  {
-    icon: FileText,
-    title: "Form 1065",
-    description: "Partnership returns done right.",
-  },
-  {
-    icon: Home,
-    title: "Depreciation",
-    description: "Our team handles rental depreciation.",
-  },
-  {
-    icon: Shield,
-    title: "CPA-Reviewed",
-    description: "Tax pros verify every number.",
-  },
-  {
-    icon: Clock,
-    title: "24-Hour Each",
-    description: "All entities filed fast.",
-  },
+const features = [
+  { icon: Banknote, title: "$100 Per LLC", description: "5 LLCs = $500, not $7,500." },
+  { icon: FileCheck, title: "K-1s Included", description: "Partner K-1s generated automatically." },
+  { icon: FileCog, title: "Form 1065", description: "Partnership returns done right." },
+  { icon: Landmark, title: "Depreciation", description: "Our team handles rental depreciation." },
+  { icon: UserCheck, title: "CPA-Reviewed", description: "Tax pros verify every number." },
+  { icon: AlarmClockCheck, title: "24-Hour Each", description: "All entities filed fast." },
 ];
 
-const comparisonData = [
-  { feature: "Price Per Entity", lesser: "$100", traditional: "$1,500+" },
+const comparisonData: LesserVsCpaRow[] = [
+  { feature: "Price", lesser: "$100", traditional: "$1,500+" },
   { feature: "5 LLCs Total", lesser: "$500", traditional: "$7,500+" },
-  { feature: "Turnaround", lesser: "24 hours", traditional: "2-4 weeks" },
-  { feature: "K-1 Generation", lesser: "Included", traditional: "Extra cost" },
+  { feature: "Turnaround", lesser: "24 hours", traditional: "2–4 weeks" },
+  { feature: "K-1 Generation", lesser: true, traditional: false },
+];
+
+const ownership = [
+  { icon: User, title: "Single-member", subtitle: "Disregarded entity", result: "Owner’s Schedule E" },
+  { icon: Users, title: "Multi-member", subtitle: "Partnership taxation", result: "Form 1065 + 8825" },
 ];
 
 const faqs = [
@@ -124,550 +85,124 @@ const faqs = [
   },
 ];
 
-const howItWorksSteps = [
-  {
-    title: "Upload your documents",
-    desc: "Drop in your P&L, balance sheet, and any other docs. Our team extracts everything automatically.",
-  },
-  {
-    title: "We build your return",
-    desc: "We generate your complete tax return, typically within 24 hours. Every detail reviewed by a CPA.",
-  },
-  {
-    title: "Review and pay",
-    desc: "Check every line of your return. Pay $100 only if satisfied.",
-  },
-];
-
-const testimonials = [
-  {
-    id: "t1",
-    quote: "Filed all 4 rental LLCs for $400 total. My previous CPA charged $5,000 for the same work. The K-1s were delivered to partners within a day.",
-    name: "Priya K.",
-    role: "Real Estate Investor",
-  },
-  {
-    id: "t2",
-    quote: "Per-entity pricing finally makes sense for investors managing multiple LLCs. No more surprise bills. CPA review gives me real peace of mind.",
-    name: "James R.",
-    role: "Property Manager",
-  },
-];
-
-function HeroBackground() {
-  return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-      <svg className="absolute inset-0 w-full h-full" style={{ opacity: 0.035 }}>
-        <defs>
-          <pattern id="re-pricing-hero-grid" width="60" height="60" patternUnits="userSpaceOnUse">
-            <path d="M 60 0 L 0 0 0 60" fill="none" stroke="currentColor" strokeWidth="0.5" className="text-primary" />
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#re-pricing-hero-grid)" style={{ animation: 'hero-grid-draw 2s ease-out forwards' }} />
-      </svg>
-
-      <div className="absolute top-[15%] left-[8%] w-72 h-72 rounded-full opacity-20" style={{ background: 'radial-gradient(circle, rgba(3,79,70,0.15) 0%, transparent 70%)', animation: 'hero-glow-pulse 6s ease-in-out infinite' }} />
-      <div className="absolute bottom-[10%] right-[5%] w-96 h-96 rounded-full opacity-15" style={{ background: 'radial-gradient(circle, rgba(3,79,70,0.12) 0%, transparent 70%)', animation: 'hero-glow-pulse 8s ease-in-out infinite 2s' }} />
-      <div className="absolute top-[50%] left-[50%] -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full opacity-10" style={{ background: 'radial-gradient(circle, rgba(3,79,70,0.08) 0%, transparent 60%)', animation: 'hero-glow-pulse 10s ease-in-out infinite 1s' }} />
-
-      <div className="absolute top-[20%] right-[15%]" style={{ animation: 'hero-float-1 8s ease-in-out infinite' }}>
-        <div className="w-16 h-16 rounded-2xl border border-primary/10 bg-primary/[0.03] backdrop-blur-sm rotate-12" style={{ boxShadow: '0 8px 32px rgba(3,79,70,0.06)' }} />
-      </div>
-      <div className="absolute bottom-[25%] left-[10%]" style={{ animation: 'hero-float-2 10s ease-in-out infinite' }}>
-        <div className="w-12 h-12 rounded-xl border border-primary/8 bg-primary/[0.02] backdrop-blur-sm -rotate-6" style={{ boxShadow: '0 8px 32px rgba(3,79,70,0.04)' }} />
-      </div>
-
-      {[...Array(6)].map((_, i) => (
-        <div
-          key={i}
-          className="absolute w-1 h-1 rounded-full bg-primary/20"
-          style={{
-            left: `${15 + i * 14}%`,
-            bottom: '0%',
-            animation: `hero-particle-drift ${8 + i * 2}s linear infinite ${i * 1.5}s`,
-          }}
-        />
-      ))}
-    </div>
-  );
-}
-
 function HeroSection() {
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-  const heroRef = useRef<HTMLDivElement>(null);
-
-  const handleMouseMove = useCallback((e: React.MouseEvent) => {
-    if (!heroRef.current) return;
-    const rect = heroRef.current.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-    const y = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-    setMousePos({ x, y });
-  }, []);
-
   return (
     <section
-      ref={heroRef}
-      className="relative bg-white pt-24 pb-16 lg:pt-28 lg:pb-20 overflow-hidden"
-      onMouseMove={handleMouseMove}
-      data-testid="section-re-pricing-hero"
+      className="relative isolate flex min-h-[clamp(640px,56.25vw,1080px)] items-center justify-center overflow-hidden px-5 pb-20 pt-[140px] sm:px-8 lg:pb-0 lg:pt-[100px]"
+      aria-labelledby="re-hero-heading"
+      data-testid="section-re-hero"
     >
-      <HeroBackground />
-
-      <div className="absolute inset-0 pointer-events-none" aria-hidden="true" style={{ transform: `translate(${mousePos.x * -8}px, ${mousePos.y * -8}px)`, transition: 'transform 0.3s ease-out' }}>
-        <div className="absolute top-[18%] right-[18%] w-20 h-20 rounded-2xl border border-primary/8 bg-gradient-to-br from-primary/[0.04] to-transparent rotate-12" style={{ boxShadow: '0 12px 40px rgba(3,79,70,0.06)' }} />
-        <div className="absolute bottom-[22%] left-[15%] w-14 h-14 rounded-xl border border-primary/6 bg-gradient-to-br from-primary/[0.03] to-transparent -rotate-12" />
-      </div>
-
-      <div className="relative max-w-4xl mx-auto px-6 mt-[20px] mb-[20px]" style={{ perspective: '1000px' }}>
-        <div className="text-center" style={{ transform: `rotateX(${mousePos.y * -1}deg) rotateY(${mousePos.x * 1}deg)`, transition: 'transform 0.4s ease-out', transformStyle: 'preserve-3d' }}>
-          <div className="hero-text-reveal mb-6 inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/15 bg-primary/5">
-            <Home className="w-4 h-4 text-primary" />
-            <span className="text-sm font-semibold text-primary">Real Estate Investors</span>
-          </div>
-
-          <h1
-            className="hero-text-reveal text-4xl sm:text-5xl lg:text-[58px] font-extrabold tracking-[-0.03em] text-foreground tracking-tight mb-6 leading-tight"
-            data-testid="text-re-pricing-hero-heading"
-          >
-            $100 Per Entity. <span className="text-primary">Not $1,500.</span>
-          </h1>
-
-          <p
-            className="hero-text-reveal-sub text-lg lg:text-xl text-muted-foreground mb-8 leading-relaxed max-w-2xl mx-auto"
-            data-testid="text-re-pricing-hero-subheading"
-          >
-            Own 5 rental LLCs? That's $500 total with Lesser, not the $7,500 your CPA charges. Same Form 1065s. Same K-1s. CPA-reviewed. 24-hour turnaround.
-          </p>
-
-          <div className="hero-btn-appear flex flex-wrap justify-center items-center gap-4 mb-10">
-            <a
-              href="https://lesser.tax/app/auth/sign-up"
-              className="hero-btn-3d inline-flex items-center gap-2 text-base font-semibold bg-primary text-white rounded-xl px-8 py-4 transition-all duration-300 hover:shadow-lg hover:shadow-primary/25"
-              data-testid="button-hero-cta"
-            >
-              Start Your Return
-              <ArrowRight className="w-4 h-4" />
-            </a>
-          </div>
-
-          <div className="hero-checks-reveal grid grid-cols-3 gap-6 max-w-lg mx-auto">
-            {[
-              { value: "$100", label: "Per entity" },
-              { value: "10,000+", label: "Partnerships filed" },
-              { value: "24hrs", label: "Turnaround" },
-            ].map((stat, i) => (
-              <div key={i} data-testid={`text-hero-stat-${i}`}>
-                <p className="text-3xl sm:text-4xl font-bold text-primary">{stat.value}</p>
-                <p className="text-sm text-muted-foreground mt-1">{stat.label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function MultiEntitySection() {
-  const { ref, isVisible } = useInView();
-
-  return (
-    <section ref={ref} className="relative py-20 lg:py-28 bg-muted/20 overflow-hidden" data-testid="section-multi-entity">
-      <div className="relative max-w-7xl mx-auto px-6">
-        <div className="text-center mb-14">
-          <div className={`inline-flex items-center gap-2 bg-primary/5 border border-primary/10 rounded-full px-4 py-1.5 mb-5 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-            <Building2 className="w-3.5 h-3.5 text-primary" />
-            <span className="text-xs font-semibold text-primary uppercase tracking-[0.15em]">Multi-Entity Filing</span>
-          </div>
-          <h2
-            className={`text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-[-0.03em] text-foreground tracking-tight mb-4 transition-all duration-700 delay-100 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
-            data-testid="text-multi-entity-heading"
-          >
-            Built for multi-entity <span className="text-primary italic">investors</span>
-          </h2>
-          <p className={`text-lg text-muted-foreground max-w-xl mx-auto transition-all duration-700 delay-200 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-            File all your rental LLCs for $100 each
-          </p>
-        </div>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {multiEntityFeatures.map((feature, index) => {
-            const IconComp = feature.icon;
-            return (
-              <div
-                key={index}
-                className={`group relative bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-[0_2px_12px_-2px_rgba(0,0,0,0.06)] transition-all duration-700 ease-out hover:shadow-[0_12px_40px_-8px_rgba(3,79,70,0.12)] hover:border-primary/30 hover:-translate-y-1.5 ${isVisible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-10 scale-[0.97]'}`}
-                style={{ transitionDelay: `${200 + index * 100}ms` }}
-                data-testid={`card-feature-${index}`}
-              >
-                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-primary/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                <div className="p-7 text-center">
-                  <div className="w-14 h-14 mx-auto rounded-2xl bg-primary/8 flex items-center justify-center mb-5 group-hover:bg-primary/12 transition-colors duration-300">
-                    <IconComp className="w-7 h-7 text-primary" />
-                  </div>
-                  <h3 className="text-lg font-extrabold tracking-[-0.03em] text-foreground mb-2" data-testid={`text-feature-title-${index}`}>{feature.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{feature.description}</p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function ComparisonSection() {
-  const { ref, isVisible } = useInView();
-
-  return (
-    <section ref={ref} className="relative py-20 lg:py-28 bg-white overflow-hidden" data-testid="section-comparison">
-      <div className="relative max-w-4xl mx-auto px-6">
-        <div className="text-center mb-14">
-          <h2
-            className={`text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-[-0.03em] text-foreground tracking-tight mb-4 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
-            data-testid="text-comparison-heading"
-          >
-            Lesser vs <span className="text-primary italic">Your CPA</span>
-          </h2>
-          <p className={`text-lg text-muted-foreground transition-all duration-700 delay-100 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-            See why thousands of investors are switching.
-          </p>
-        </div>
-
-        <div className={`bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-[0_4px_24px_-4px_rgba(0,0,0,0.08)] transition-all duration-700 delay-200 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`} data-testid="table-comparison">
-          <div className="grid grid-cols-3 bg-muted/30 border-b border-gray-200">
-            <div className="p-4 sm:p-5"></div>
-            <div className="p-4 sm:p-5 text-center border-l border-gray-200">
-              <span className="text-sm font-bold text-primary">Lesser</span>
-            </div>
-            <div className="p-4 sm:p-5 text-center border-l border-gray-200">
-              <span className="text-sm font-bold text-muted-foreground">Traditional CPA</span>
-            </div>
-          </div>
-          {comparisonData.map((row, i) => (
-            <div key={i} className={`grid grid-cols-3 border-b border-gray-100 last:border-b-0 ${i % 2 === 0 ? '' : 'bg-muted/10'}`} data-testid={`row-comparison-${i}`}>
-              <div className="p-4 sm:p-5 flex items-center">
-                <span className="text-sm font-semibold text-foreground">{row.feature}</span>
-              </div>
-              <div className="p-4 sm:p-5 text-center border-l border-gray-100 flex items-center justify-center">
-                <span className="text-sm font-semibold text-primary">{row.lesser}</span>
-              </div>
-              <div className="p-4 sm:p-5 text-center border-l border-gray-100 flex items-center justify-center">
-                <span className="text-sm text-muted-foreground">{row.traditional}</span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function FAQSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
-  const { ref, isVisible } = useInView();
-
-  return (
-    <section ref={ref} className="relative py-20 lg:py-28 bg-muted/20 overflow-hidden" data-testid="section-re-faq">
-      <div className="relative max-w-3xl mx-auto px-6">
-        <div className="text-center mb-14">
-          <h2
-            className={`text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-[-0.03em] text-foreground tracking-tight mb-5 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
-            data-testid="text-faq-heading"
-          >
-            Real estate investor{" "}
-            <span className="text-primary italic">questions</span>
-          </h2>
-          <p className={`text-muted-foreground text-lg transition-all duration-700 delay-100 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-            Have more questions? Write us at{" "}
-            <a href="mailto:use@lesser.tax" className="text-primary font-medium hover:underline underline-offset-4 transition-colors" data-testid="link-email">use@lesser.tax</a>
-          </p>
-        </div>
-
-        <div className="space-y-3">
-          {faqs.map((faq, index) => {
-            const isOpen = openIndex === index;
-            return (
-              <div
-                key={index}
-                className={`group relative bg-white rounded-2xl border overflow-hidden transition-all duration-500 ease-out ${isOpen ? 'border-primary/20 shadow-[0_8px_30px_-6px_rgba(3,79,70,0.1)]' : 'border-gray-200 shadow-[0_2px_12px_-2px_rgba(0,0,0,0.04)] hover:border-primary/15 hover:shadow-[0_6px_24px_-4px_rgba(3,79,70,0.08)]'} ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'}`}
-                style={{ transitionDelay: `${200 + index * 80}ms` }}
-                data-testid={`card-faq-${index}`}
-              >
-                <div className={`absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-primary via-primary/60 to-transparent transition-opacity duration-500 ${isOpen ? 'opacity-100' : 'opacity-0 group-hover:opacity-40'}`} />
-                <h3 className="m-0 font-normal tracking-normal">
-                  <button
-                    className="w-full flex items-center gap-4 p-5 sm:p-6 text-left"
-                    onClick={() => setOpenIndex(isOpen ? null : index)}
-                    data-testid={`button-faq-${index}`}
-                  >
-                    <div className={`flex-shrink-0 w-9 h-9 rounded-xl flex items-center justify-center text-sm font-bold transition-all duration-300 ${isOpen ? 'bg-primary text-white scale-105' : 'bg-primary/8 text-primary group-hover:bg-primary/12'}`}>
-                      {String(index + 1).padStart(2, '0')}
-                    </div>
-                    <span className={`font-semibold pr-4 flex-1 transition-colors duration-300 ${isOpen ? 'text-primary' : 'text-foreground'}`} data-testid={`text-faq-question-${index}`}>
-                      {faq.question}
-                    </span>
-                    <div className={`flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center transition-all duration-300 ${isOpen ? 'bg-primary/10 rotate-180' : 'bg-muted/50 group-hover:bg-primary/5'}`}>
-                      <ChevronDown className={`w-4 h-4 transition-colors duration-300 ${isOpen ? 'text-primary' : 'text-muted-foreground'}`} />
-                    </div>
-                  </button>
-                </h3>
-                <div className={`overflow-hidden transition-all duration-400 ease-out ${isOpen ? 'max-h-96' : 'max-h-0'}`}>
-                  <div className="px-5 sm:px-6 pb-6 pl-[4.25rem] sm:pl-[4.75rem]">
-                    <div className="w-8 h-[1px] bg-primary/15 mb-4" />
-                    <p className="text-muted-foreground leading-relaxed" data-testid={`text-faq-answer-${index}`}>{faq.answer}</p>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function HowItWorksSection() {
-  const { ref, isVisible } = useInView();
-
-  return (
-    <section ref={ref} className="relative py-20 lg:py-28 bg-white overflow-hidden" data-testid="section-how-it-works">
-      <div className="relative max-w-7xl mx-auto px-6">
-        <div className="text-center mb-16">
-          <div className={`inline-flex items-center gap-2 bg-primary/5 border border-primary/10 rounded-full px-4 py-1.5 mb-5 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-            <Zap className="w-3.5 h-3.5 text-primary" />
-            <span className="text-xs font-semibold text-primary uppercase tracking-[0.15em]">How It Works</span>
-          </div>
-          <h2
-            className={`text-3xl sm:text-4xl lg:text-[52px] lg:leading-[1.1] font-extrabold tracking-[-0.03em] text-foreground tracking-tight mb-4 transition-all duration-700 delay-100 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
-            data-testid="text-how-it-works-heading"
-          >
-            Your tax return in{" "}
-            <span className="text-primary italic">three simple steps</span>
-          </h2>
-          <p className={`text-lg text-muted-foreground max-w-2xl mx-auto transition-all duration-700 delay-200 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-            No accountant meetings. No back-and-forth emails.
-          </p>
-        </div>
-
-        <div className="grid lg:grid-cols-3 gap-8 lg:gap-6">
-          {howItWorksSteps.map((step, index) => (
-            <div
-              key={index}
-              className={`group relative bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-[0_2px_12px_-2px_rgba(0,0,0,0.06)] transition-all duration-700 ease-out hover:shadow-[0_12px_40px_-8px_rgba(3,79,70,0.12)] hover:border-primary/30 hover:-translate-y-1.5 ${isVisible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-10 scale-[0.97]'}`}
-              style={{ transitionDelay: `${300 + index * 150}ms` }}
-              data-testid={`card-step-${index}`}
-            >
-              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-primary/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              <div className="p-7 lg:p-8">
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center text-sm font-bold shadow-lg shadow-primary/20">{String(index + 1).padStart(2, '0')}</div>
-                  <h3 className="text-xl font-extrabold tracking-[-0.03em] text-foreground" data-testid={`text-step-${index}-title`}>{step.title}</h3>
-                </div>
-                <p className="text-sm text-muted-foreground leading-relaxed" data-testid={`text-step-${index}-desc`}>{step.desc}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className={`text-center mt-12 transition-all duration-700 delay-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-          <a
-            href="https://lesser.tax/app/auth/sign-up"
-            className="inline-flex items-center gap-2 bg-primary text-white rounded-xl px-8 py-4 text-base font-semibold shadow-xl shadow-primary/20 transition-all duration-300 hover:shadow-lg hover:shadow-primary/25"
-            data-testid="button-how-it-works-cta"
-          >
-            Start Your Return
-            <ArrowRight className="w-4 h-4" />
-          </a>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function TestimonialsSection() {
-  const { ref, isVisible } = useInView();
-
-  return (
-    <section ref={ref} className="relative py-20 lg:py-28 bg-muted/20 overflow-hidden" data-testid="section-testimonials">
-      <div className="relative max-w-7xl mx-auto px-6">
-        <div className="text-center mb-14">
-          <div className={`inline-flex items-center gap-2 bg-primary/5 border border-primary/10 rounded-full px-4 py-1.5 mb-5 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-            <Users className="w-3.5 h-3.5 text-primary" />
-            <span className="text-xs font-semibold text-primary uppercase tracking-[0.15em]">Investor Reviews</span>
-          </div>
-          <h2
-            className={`text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-[-0.03em] text-foreground tracking-tight mb-4 transition-all duration-700 delay-100 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
-            data-testid="text-testimonials-heading"
-          >
-            What business owners <span className="text-primary italic">say</span>
-          </h2>
-        </div>
-
-        <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-12">
-          {testimonials.map((testimonial, index) => {
-            const baseDelay = 200 + index * 150;
-            return (
-              <div
-                key={testimonial.id}
-                className={`group relative bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-[0_2px_12px_-2px_rgba(0,0,0,0.06)] transition-all duration-700 ease-out hover:shadow-[0_12px_40px_-8px_rgba(3,79,70,0.12)] hover:border-primary/30 hover:-translate-y-1.5 ${isVisible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-10 scale-[0.97]'}`}
-                style={{ transitionDelay: `${baseDelay}ms` }}
-                data-testid={`card-testimonial-${testimonial.id}`}
-              >
-                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-primary/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                <div className="p-7">
-                  <div className="flex items-center gap-2 mb-4">
-                    <Shield className="w-4 h-4 text-emerald-600" />
-                    <span className="text-xs font-semibold text-emerald-600">Verified</span>
-                  </div>
-                  <div className="mb-4">
-                    <svg className="w-8 h-8 text-primary/15" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10H14.017zM0 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151C7.546 6.068 5.983 8.789 5.983 11H10v10H0z"/>
-                    </svg>
-                  </div>
-                  <blockquote className="text-foreground leading-relaxed mb-6 text-[15px]" data-testid={`text-quote-${testimonial.id}`}>
-                    "{testimonial.quote}"
-                  </blockquote>
-                  <div className="flex items-center gap-3 pt-5 border-t border-border/40">
-                    <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-                      <span className="text-sm font-bold text-primary">{testimonial.name.charAt(0)}</span>
-                    </div>
-                    <div>
-                      <p className="text-sm font-semibold text-foreground leading-tight">{testimonial.name}</p>
-                      <p className="text-xs text-muted-foreground">{testimonial.role}</p>
-                      <div className="flex items-center gap-1 mt-1">
-                        {[...Array(5)].map((_, i) => (
-                          <svg key={i} className="w-3.5 h-3.5 text-amber-400" fill="currentColor" viewBox="0 0 20 20">
-                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
-                          </svg>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
-          {[
-            { icon: Shield, title: "100% Accuracy Guarantee", subtitle: "Or we fix it free" },
-            { icon: Eye, title: "Review Before You Pay", subtitle: "See your complete return first" },
-            { icon: Users, title: "CPA-Reviewed", subtitle: "Tax pros verify every return" },
-          ].map((item, index) => (
-            <div
-              key={index}
-              className={`flex items-center gap-4 bg-white rounded-2xl border border-gray-200 p-6 shadow-[0_2px_12px_-2px_rgba(0,0,0,0.06)] transition-all duration-700 ease-out hover:shadow-[0_12px_40px_-8px_rgba(3,79,70,0.12)] hover:border-primary/30 hover:-translate-y-1 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
-              style={{ transitionDelay: `${500 + index * 150}ms` }}
-              data-testid={`card-trust-${index}`}
-            >
-              <div className="w-12 h-12 rounded-xl bg-primary/8 flex items-center justify-center flex-shrink-0">
-                <item.icon className="w-6 h-6 text-primary" />
-              </div>
-              <div>
-                <p className="font-bold text-foreground text-sm" data-testid={`text-trust-title-${index}`}>{item.title}</p>
-                <p className="text-xs text-muted-foreground mt-0.5">{item.subtitle}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function DeadlineSection() {
-  const { ref, isVisible } = useInView();
-
-  return (
-    <section ref={ref} className="relative py-16 lg:py-20 bg-white overflow-hidden" data-testid="section-deadline">
-      <div className="relative max-w-4xl mx-auto px-6">
-        <div className={`bg-gradient-to-br from-primary/[0.04] to-primary/[0.01] border border-primary/15 rounded-2xl p-8 sm:p-12 text-center transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <div className="w-14 h-14 mx-auto rounded-2xl bg-primary/10 flex items-center justify-center mb-5">
-            <CalendarClock className="w-7 h-7 text-primary" />
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.03em] text-foreground mb-4" data-testid="text-deadline-heading">
-            Don't miss your filing deadline
-          </h2>
-          <p className="text-muted-foreground mb-8 max-w-lg mx-auto">
-            Partnerships and LLCs: <span className="font-bold text-foreground">March 15</span>.
-            S-Corps and C-Corps: <span className="font-bold text-foreground">April 15</span>.
-            Start now to file on time.
-          </p>
-          <a
-            href="https://lesser.tax/app/auth/sign-up"
-            className="inline-flex items-center gap-2 bg-primary text-white rounded-xl px-8 py-4 text-base font-semibold shadow-xl shadow-primary/20 transition-all duration-300 hover:shadow-lg hover:shadow-primary/25"
-            data-testid="button-deadline-cta"
-          >
-            Start Your Return
-            <ArrowRight className="w-4 h-4" />
-          </a>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function CTASection() {
-  const { ref, isVisible } = useInView();
-
-  return (
-    <section ref={ref} className="relative py-24 lg:py-32 overflow-hidden" data-testid="section-re-cta">
-      <div className="absolute inset-0 bg-foreground" />
-      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-        <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(3,79,70,0.15) 0%, transparent 70%)' }} />
-        <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse 60% 60% at 80% 100%, rgba(3,79,70,0.08) 0%, transparent 60%)' }} />
-        <svg className="absolute inset-0 w-full h-full" style={{ opacity: 0.03 }}>
-          <defs>
-            <pattern id="re-cta-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" strokeWidth="0.5" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#re-cta-grid)" />
-        </svg>
-      </div>
-      <div className="absolute inset-x-0 top-0 h-px" style={{ background: 'linear-gradient(90deg, transparent, rgba(3,79,70,0.3) 50%, transparent)' }} />
-      <div className="relative max-w-3xl mx-auto px-6 text-center">
-        <h2
-          className={`text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-[-0.03em] text-white tracking-tight mb-6 transition-all duration-700 delay-100 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
-          data-testid="text-cta-heading"
+      <picture className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+        <source media="(max-width: 1023px)" srcSet={`${ASSETS}/hero-lines-960.webp`} />
+        {/* Chrome counts this as the largest paint, so it loads first. */}
+        <img src={`${ASSETS}/hero-lines.webp`} alt="" width={1920} height={1014} {...{ fetchpriority: "high" }} className="size-full object-cover opacity-[0.12]" />
+      </picture>
+      <div className="hero-fade-up flex max-w-[1680px] flex-col items-center text-center">
+        <h1 id="re-hero-heading" className={`${H1} text-[#1d2826] [text-wrap:balance]`} data-testid="text-re-hero-heading">
+          All Your <span className="text-[#28a291]">Rental LLC Tax Filing</span>
+        </h1>
+        <p className={`${BODY} mt-6 max-w-[800px] text-[#1d2826]`} data-testid="text-re-hero-subheading">
+          Own 5 rental LLCs? That's $500 total with Lesser, not the $7,500 your CPA charges. Same Form 1065s. Same K-1s. CPA-reviewed. 24-hour turnaround.
+        </p>
+        <a
+          href={SIGNUP_URL}
+          className="mt-[60px] inline-flex h-[52px] items-center gap-3 rounded-full bg-[#07695c] px-10 text-sm font-extrabold text-white transition-colors hover:bg-[#055247]"
+          data-testid="button-re-hero-cta"
         >
-          Stop paying per-entity CPA rates
-        </h2>
-        <p className={`text-lg text-white/50 mb-4 transition-all duration-700 delay-200 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`} data-testid="text-cta-sub">
-          $100 per LLC. Form 1065 + K-1s included. CPA-reviewed.
-        </p>
-        <p className={`text-sm text-white/30 mb-10 transition-all duration-700 delay-250 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-          No credit card required to start.
-        </p>
-        <div className={`flex flex-wrap justify-center gap-4 transition-all duration-700 delay-300 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-          <a
-            href="https://lesser.tax/app/auth/sign-up"
-            onClick={(e) => { createRipple(e); }}
-            className="group relative inline-flex items-center gap-2.5 px-8 py-4 text-base font-semibold text-foreground bg-white rounded-xl transition-all duration-300 hover:shadow-[0_8px_32px_rgba(255,255,255,0.25)] hover:scale-[1.03] active:scale-[0.98] overflow-hidden cta-btn-shimmer"
-            data-testid="button-cta-primary"
-          >
-            <span className="btn-magnetic-text relative z-10 flex items-center gap-2">
-              Start Your Return
-              <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </span>
-          </a>
-        </div>
-        <div className={`flex flex-wrap items-center justify-center gap-6 mt-10 transition-all duration-700 delay-400 ${isVisible ? 'opacity-100' : 'opacity-0'}`}>
-          {["Flat-fee pricing", "K-1s included", "CPA-reviewed"].map((item, i) => (
-            <div key={i} className="flex items-center gap-2">
-              <CheckCircle2 className="w-3.5 h-3.5 text-primary/70" />
-              <span className="text-xs text-white/40 font-medium">{item}</span>
-            </div>
-          ))}
-        </div>
+          Start your return
+          <ArrowRight className="size-4" aria-hidden="true" />
+        </a>
       </div>
     </section>
   );
 }
 
+function TaxTreatmentCard() {
+  return (
+    <figure
+      className="flex flex-col items-center rounded-[32px] bg-[#07695c] p-[clamp(20px,5.45vw,32px)] text-center text-white"
+      style={DOTS}
+      aria-label="How a rental property LLC is taxed, by number of owners"
+      data-testid="card-re-tax-treatment"
+    >
+      <span className="grid size-20 place-items-center rounded-full bg-white/10">
+        <Users className="size-8" aria-hidden="true" />
+      </span>
+      <p className="mt-8 text-xl font-extrabold leading-9">Rental Property LLC</p>
+      <p className={`mt-2 ${BODY}`}>Tax treatment depends on ownership</p>
+      <ArrowDown className="my-5 size-5" aria-hidden="true" />
+      <div className="grid w-full gap-8 sm:grid-cols-2">
+        {ownership.map(({ icon: Icon, title, subtitle, result }) => (
+          <div key={title} className="flex flex-col items-center rounded-[24px] bg-white/5 px-4 py-8 sm:py-[clamp(32px,2.6vw,50px)]">
+            <Icon className="size-8" aria-hidden="true" />
+            <p className="mt-8 text-xl font-extrabold leading-9">{title}</p>
+            <p className={`mt-2 ${BODY}`}>{subtitle}</p>
+            <ArrowDown className="my-5 size-5" aria-hidden="true" />
+            <p className="rounded-full bg-[#ffd979] px-5 py-1 text-sm font-extrabold leading-6 text-[#1d2826]">{result}</p>
+          </div>
+        ))}
+      </div>
+    </figure>
+  );
+}
+
+function TaxTreatmentSection() {
+  const { facts, sources } = QUICK_ANSWERS.realEstate;
+  const depreciation = facts.find((fact) => fact.label === "Depreciation");
+  return (
+    <section className={`${GUTTER} ${SECTION_PAD}`} aria-labelledby="re-taxed-heading" data-testid="section-re-tax-treatment">
+      <div className={`${COLUMN} flex flex-col gap-[60px]`}>
+        <div className="grid items-start gap-[60px] lg:grid-cols-[minmax(0,929fr)_minmax(0,751fr)] lg:gap-0">
+          <div className="flex flex-col gap-[clamp(40px,4.17vw,80px)] lg:pr-[clamp(32px,4.17vw,80px)]">
+            <div className="flex flex-col gap-5">
+              <h2 id="re-taxed-heading" className={`${H2} text-[#1d2826]`}>How are rental property LLCs taxed?</h2>
+              <p className={`${BODY} max-w-[720px]`} data-testid="text-re-quick-answer">
+                A single-member rental LLC is ignored for income tax by default, so the rent goes on the owner's Schedule E. A multi-member LLC files a{" "}
+                <a href="/business/partnerships" className={BODY_LINK}>partnership return (Form 1065)</a> with{" "}
+                <a href="/blog/form-8825-multi-member-rental-llc" className={BODY_LINK}>Form 8825</a> and gives each member a K-1. Residential rentals are depreciated over 27.5 years. Lesser Tax{" "}
+                <a href="/business" className={BODY_LINK}>files each LLC return</a> for{" "}
+                <strong className="font-extrabold text-[#28a291]">$100.</strong>
+              </p>
+            </div>
+            {depreciation && (
+              <dl className="flex flex-col gap-5">
+                <dt className="text-base font-semibold leading-6 text-[#778491]">{depreciation.label}</dt>
+                <dd className={BODY}>{depreciation.value}</dd>
+              </dl>
+            )}
+          </div>
+          <TaxTreatmentCard />
+        </div>
+        <OfficialSources sources={sources} />
+      </div>
+    </section>
+  );
+}
+
+function FeaturesSection() {
+  return (
+    <section className={`${GUTTER} pb-[120px] sm:pb-[clamp(72px,6.25vw,120px)]`} aria-labelledby="re-features-heading" data-testid="section-re-features">
+      <div className={`${COLUMN} flex flex-col gap-[60px]`}>
+        <SectionIntro id="re-features-heading" title="Built for multi-entity investors">
+          <p>File all your rental LLCs for $100 each.</p>
+        </SectionIntro>
+        <ul className="grid gap-8 sm:grid-cols-2 xl:grid-cols-3">
+          {features.map(({ icon: Icon, title, description }, index) => (
+            <li key={title} className={`${CARD} flex flex-col items-center gap-10 text-center`} data-testid={`card-re-feature-${index}`}>
+              <span className="grid size-20 shrink-0 place-items-center rounded-full bg-[#ecfffc] text-[#28a291]">
+                <Icon className="size-8" aria-hidden="true" />
+              </span>
+              <div className="flex flex-col gap-2">
+                <h3 className="text-xl font-extrabold leading-8 tracking-normal text-black">{title}</h3>
+                <p className={BODY}>{description}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
 
 export default function RePricingPage() {
   useEffect(() => {
@@ -675,20 +210,30 @@ export default function RePricingPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white">
-      <SharedNavbar variant="business" sourcePage="/business/realestate" />
-      <HeroSection />
-      <QuickAnswer {...QUICK_ANSWERS.realEstate} />
-      <MultiEntitySection />
-      <ComparisonSection />
-      <FAQSection />
-      <FaqJsonLd items={faqs} />
-      <RelatedGuides heading="Tax guides for real estate investors" guides={GUIDES.realEstate} />
-      <GoogleReviewsSection />
-      <HowItWorksSection />
-      <DeadlineSection />
-      <CTASection />
-      <SiteFooter />
+    <div className="business-page min-h-screen bg-white text-[#1d2826]">
+      <SharedNavbar
+        variant="business"
+        sourcePage="/business/realestate"
+        appearance="figma"
+        transparentTop
+        cta={{ label: "Get started", href: SIGNUP_URL }}
+        containerClassName={`mx-auto w-full max-w-[1920px] ${GUTTER}`}
+        mobilePanelClassName="mx-5 sm:mx-8"
+      />
+      <main>
+        <HeroSection />
+        <TaxTreatmentSection />
+        <FeaturesSection />
+        <LesserVsCpaSection rows={comparisonData} headingId="re-comparison-heading" testId="section-re-comparison" className={SECTION_PAD} />
+        <div className="pt-[60px]">
+          <ReviewsSection description="One portal. One dedicated team. Everything handled. From organizing your finances to filing your returns and planning ahead, your tax team keeps everything moving." />
+        </div>
+        <FaqSection items={faqs} testId="section-re-faq" />
+        <section className={`${GUTTER} pb-[120px] pt-[60px]`} aria-labelledby="re-deadline-heading" data-testid="section-re-deadline">
+          <FilingDeadlinePanel headingId="re-deadline-heading" buttonTestId="button-re-deadline-cta" buttonLabel="Start your return" />
+        </section>
+      </main>
+      <HomeFooter stackOnMobile />
     </div>
   );
 }

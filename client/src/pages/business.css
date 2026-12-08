@@ -3,10 +3,6 @@
   padding-block: 120px 50px;
 }
 
-.business-comparison {
-  overflow-wrap: anywhere;
-}
-
 @media (min-width: 1024px) {
   .business-hero {
     min-height: clamp(720px, 56.25vw, 1080px);
@@ -27,33 +23,6 @@
 }
 
 @media (max-width: 639px) {
-  .business-navbar-layout {
-    height: 84px;
-  }
-
-  .business-navbar-layout [data-testid="img-nav-logo"] img {
-    width: 80px;
-  }
-
-  .business-navbar-layout [data-testid="button-nav-cta"] {
-    height: 52px;
-  }
-
-  .business-navbar-layout [data-testid="button-nav-hamburger"] {
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    color: black;
-  }
-
-  .business-navbar-layout [data-testid="button-nav-hamburger"] > div {
-    width: 30px;
-  }
-
-  .business-navbar-layout [data-testid="button-nav-hamburger"] span {
-    height: 3px;
-  }
-
   .business-page h1 {
     font-size: clamp(40px, 13.64vw, 60px);
     line-height: 1.6667;

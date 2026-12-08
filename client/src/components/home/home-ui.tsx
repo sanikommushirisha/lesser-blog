@@ -68,10 +68,13 @@ export function SectionIntro({
 /** "Buttons" component: teal pill, 52px tall, arrow icon. */
 export function TalkToExpertButton({
   light = false,
+  label = "Talk to an expert",
   className = "",
   testId,
 }: {
   light?: boolean;
+  /** Button text; the design's default is "Talk to an expert". */
+  label?: string;
   className?: string;
   testId?: string;
 }) {
@@ -85,7 +88,7 @@ export function TalkToExpertButton({
           : "bg-[#07695c] text-white hover:bg-[#055247]"
       } ${className}`}
     >
-      Talk to an expert
+      {label}
       <img
         src={`${IMG}/${light ? "arrow-right-teal" : "arrow-right"}.svg`}
         alt=""
