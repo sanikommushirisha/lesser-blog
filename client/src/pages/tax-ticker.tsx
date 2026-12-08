@@ -4,7 +4,7 @@
 
 import { useState, type FormEvent } from "react";
 import { useLocation } from "wouter";
-import { ArrowRight, Search } from "lucide-react";
+import { ArrowRight, ChevronDown, Search } from "lucide-react";
 import SharedNavbar from "@/components/shared-navbar";
 import PageBackdrop from "@/components/page-backdrop";
 import { FaqSection } from "@/components/passport-forms-layout";
@@ -18,6 +18,11 @@ import { ANY_SYMBOL_SLUG, LISTED_ASSETS, TICKER_HUB, TICKER_NAME, assetLabel, sl
 type Stock = Extract<TickerAsset, { kind: "stock" }>;
 
 const POPULAR = ["NVDA", "TSLA", "ANT", "SPCX", "AAPL", "MSFT", "GOOGL", "AMZN", "META", "PLTR", "AMD", "COIN"];
+// The best-known names, shown first in each closed sector's preview.
+const FEATURED = [
+  "NVDA", "AAPL", "MSFT", "GOOGL", "META", "NFLX", "AMZN", "TSLA", "HD", "WMT", "COST", "PG", "XOM", "CVX", "COP",
+  "JPM", "V", "MA", "LLY", "UNH", "JNJ", "GE", "CAT", "BA", "LIN", "SHW", "NEM", "PLD", "AMT", "EQIX", "NEE", "SO", "DUK",
+];
 const TAPE = ["NASDAQ:NVDA", "NASDAQ:TSLA", "NASDAQ:ANT", "NASDAQ:SPCX", "NASDAQ:AAPL", "NASDAQ:MSFT", "NASDAQ:GOOGL", "NASDAQ:AMZN", "NASDAQ:META", "NASDAQ:PLTR"];
 
 const stocks = LISTED_ASSETS.filter((a): a is Stock => a.kind === "stock");
@@ -55,6 +60,58 @@ function Links({ items }: { items: TickerAsset[] }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+// One sector, closed by default: a row with the count and a few tickers. Open,
+// it lists every stock in the sector with a box to find one. The links are in
+// the HTML even when closed, so crawlers still reach every stock page.
+function SectorPicker({ sector, items }: { sector: string; items: Stock[] }) {
+  const [q, setQ] = useState("");
+  const id = `sector-${slugFor(sector.replace(/\s+/g, "-"))}`;
+  const v = q.trim().toLowerCase();
+  const shown = v ? items.filter((s) => s.symbol.toLowerCase().startsWith(v) || (s.name ?? "").toLowerCase().includes(v)) : items;
+  const rank = (s: Stock) => (FEATURED.includes(s.symbol) ? FEATURED.indexOf(s.symbol) : FEATURED.length);
+  const preview = [...items].sort((a, b) => rank(a) - rank(b)).slice(0, 3);
+  return (
+    <details className="group rounded-2xl border border-[#e0e8e5] bg-white shadow-[0_1px_3px_0_rgb(2_6_23/0.04),0_1px_2px_-1px_rgb(2_6_23/0.06)] transition-colors hover:border-primary/40 open:border-primary/40">
+      <summary className="grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 px-4 py-3.5 [&::-webkit-details-marker]:hidden">
+        <h3 id={id} className="m-0 text-base font-bold text-foreground">
+          {sector}
+        </h3>
+        <ChevronDown className="col-start-2 row-span-2 row-start-1 h-4 w-4 text-muted-foreground transition-transform duration-300 group-open:rotate-180" aria-hidden="true" />
+        <span className="truncate text-sm text-muted-foreground">
+          {items.length} stocks: {preview.map((s) => s.symbol).join(", ")} and more
+        </span>
+      </summary>
+      <div className="border-t border-[#eef3f1] px-4 pb-4 pt-3">
+        <div className="relative mb-3">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+          <input
+            type="search"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder={`Find a stock in ${sector}`}
+            aria-label={`Find a stock in ${sector}`}
+            autoComplete="off"
+            data-sector-filter=""
+            className="h-10 w-full rounded-xl border border-[#d5e0dc] bg-white pl-9 pr-3 text-base text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 md:text-sm"
+          />
+        </div>
+        <ul className="flex max-h-64 flex-wrap content-start gap-2 overflow-y-auto" aria-labelledby={id}>
+          {items.map((a) => (
+            <li key={a.slug} hidden={!shown.includes(a)} data-filter={`${a.symbol} ${a.name ?? ""}`.toLowerCase()}>
+              <a href={`${TICKER_HUB}/${a.slug}`} className="inline-block rounded-lg border border-[#d5e0dc] bg-white px-3 py-1.5 text-sm font-semibold text-foreground hover:border-primary/50">
+                {assetLabel(a)}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-2 text-sm text-muted-foreground" hidden={shown.length > 0} data-filter-empty="">
+          Not in {sector}. Search any US stock in the box at the top.
+        </p>
+      </div>
+    </details>
   );
 }
 
@@ -155,20 +212,15 @@ export default function TaxTickerPage() {
 
             <h2 className="mb-1 mt-10 text-2xl font-extrabold tracking-[-0.03em] text-foreground">US stocks by sector</h2>
             <p className="mb-4 text-sm text-muted-foreground">
-              The S&amp;P 500 and other popular US-listed stocks. Not here? Search it above. Have RSUs? Use the{" "}
+              The S&amp;P 500 and other popular US-listed stocks. Open a sector to see its stocks. Not here? Search it above. Have RSUs? Use the{" "}
               <a href="/tools/rsu-calculator" className="font-semibold text-primary hover:underline">
                 RSU tax calculator
               </a>
               .
             </p>
-            <div className="space-y-6">
+            <div className="grid items-start gap-3 md:grid-cols-2">
               {sectors.map((sector) => (
-                <section key={sector} aria-labelledby={`sector-${slugFor(sector.replace(/\s+/g, "-"))}`}>
-                  <h3 id={`sector-${slugFor(sector.replace(/\s+/g, "-"))}`} className="mb-2 text-base font-bold text-foreground">
-                    {sector}
-                  </h3>
-                  <Links items={stocks.filter((s) => (s.sector ?? "Other") === sector)} />
-                </section>
+                <SectorPicker key={sector} sector={sector} items={stocks.filter((s) => (s.sector ?? "Other") === sector)} />
               ))}
             </div>
 
