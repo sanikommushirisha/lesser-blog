@@ -72,7 +72,6 @@ const POPULAR_PICKS: { label: string; href: string }[] = [
   { label: "India ITR Filing", href: "/marketplace" },
   { label: "Rental LLCs", href: "/business/realestate" },
   { label: "Partnerships & K-1s", href: "/business/partnerships" },
-  { label: "March 15 Deadline", href: "/business/deadline" },
   { label: "Passport Renewal", href: "/marketplace" },
 ];
 

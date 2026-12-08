@@ -23,7 +23,6 @@ export const ROUTES: { path: string; load: Loader }[] = [
   { path: "/nris", load: () => import("@/pages/nris") },
   { path: "/business", load: () => import("@/pages/business") },
   { path: "/business/partnerships", load: () => import("@/pages/partnerships") },
-  { path: "/business/deadline", load: () => import("@/pages/deadline") },
   { path: "/business/realestate", load: () => import("@/pages/re-pricing") },
   { path: "/tools", load: () => import("@/pages/tools-hub") },
   { path: "/tools/tax-estimator", load: () => import("@/pages/tax-estimator") },

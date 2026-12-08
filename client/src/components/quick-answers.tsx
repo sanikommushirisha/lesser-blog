@@ -97,20 +97,6 @@ export const QUICK_ANSWERS = {
     ],
     sources: [IRS.f1065, IRS.f1120s, IRS.f7004],
   },
-  deadline: {
-    id: "quick-answer",
-    question: "What is the March 15 business tax deadline?",
-    answer:
-      "March 15 is the due date for calendar-year partnership returns (Form 1065, with partner K-1s) and S corporation returns (Form 1120-S). Miss it without filing Form 7004 and the IRS charges a penalty for each partner or shareholder for every month the return is late. Lesser Tax can file within 24 hours for a flat $100.",
-    factsCaption: "Tax year 2026 returns (calendar year)",
-    facts: [
-      { label: "Due date", value: "March 15, 2027 for Form 1065 and Form 1120-S." },
-      { label: "Extension", value: "File Form 7004 by March 15, 2027 to move the filing deadline to September 15, 2027." },
-      { label: "Late penalty", value: "Charged per partner or shareholder, per month late, for up to 12 months." },
-      { label: "C corporations", value: "Form 1120 is due April 15, 2027." },
-    ],
-    sources: [IRS.f1065, IRS.f1120s, IRS.f7004],
-  },
   partnerships: {
     id: "quick-answer",
     question: "Who has to file Form 1065, and what are K-1s?",

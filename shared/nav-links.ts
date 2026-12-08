@@ -17,7 +17,6 @@ export const NAV_GROUPS = [
       { name: "Business Tax Filing", description: "Form 1120, 1065, 1120-S", href: "/business" },
       { name: "Partnerships", description: "Form 1065 + K-1s for RE investors", href: "/business/partnerships" },
       { name: "Real Estate", description: "$100/entity for rental LLCs", href: "/business/realestate" },
-      { name: "March 15 Deadline", description: "File in 24 hrs before the deadline", href: "/business/deadline" },
     ],
   },
   {

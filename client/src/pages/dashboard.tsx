@@ -365,7 +365,6 @@ const MARKETPLACE: {
     items: [
       { name: "Partnerships: Form 1065 + K-1s", href: "/business/partnerships" },
       { name: "Real Estate LLCs: $100/entity", href: "/business/realestate" },
-      { name: "March 15 Deadline: file in 24 hours", href: "/business/deadline" },
     ],
     cta: { label: "Explore Business", href: "/business" },
   },

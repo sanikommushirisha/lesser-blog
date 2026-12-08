@@ -268,6 +268,8 @@ export function serveStatic(app: Express) {
   // The two service pages were removed: their links (search results, old posts) go to the NRI services page.
   app.get(["/services/passport-renewal", "/services/india-tax-filing"], (_req: Request, res: Response) => res.redirect(301, "/marketplace"));
   app.get("/services/business-tax", (_req: Request, res: Response) => res.redirect(301, "/business"));
+  // The March 15 deadline page was removed: its links go to the business page.
+  app.get(["/business/deadline", "/business/deadline/"], (_req: Request, res: Response) => res.redirect(301, "/business"));
   app.use(express.static(distPath, staticOptions()));
 
   // Redirect old post links at the site root after giving static files priority.

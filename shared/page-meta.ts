@@ -391,21 +391,6 @@ export const PAGE_META: Record<string, PageMeta> = {
       breadcrumbs(["Business tax filing", "/business"], ["Partnerships", "/business/partnerships"]),
     ],
   }),
-  "/business/deadline": page("/business/deadline", {
-    title: `March 15 Business Tax Deadline: File in 24 Hrs | ${BRAND}`,
-    description:
-      "Up against the March 15 deadline? File your business tax return in 24 hours for $100: Form 1120, 1065 or 1120-S. CPA-reviewed, no waitlist, no rush fees.",
-    jsonLd: [
-      service({
-        name: "Fast business tax filing before March 15",
-        serviceType: "Business tax preparation",
-        path: "/business/deadline",
-        description: "Form 1120, 1065 or 1120-S filed within 24 hours, reviewed by a CPA, at a $100 flat fee.",
-        price: "100",
-      }),
-      breadcrumbs(["Business tax filing", "/business"], ["March 15 deadline", "/business/deadline"]),
-    ],
-  }),
   "/business/realestate": page("/business/realestate", {
     title: `Real Estate LLC Tax Filing: $100 Per Entity | ${BRAND}`,
     description:
