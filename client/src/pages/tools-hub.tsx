@@ -33,6 +33,12 @@ export const TOOLS: { id: string; path: string; name: string; blurb: string }[] 
     name: "401(k) Calculator",
     blurb: "Project your balance, see tax saved and room under the limit, compare Roth and traditional, and compare options if you move back to India.",
   },
+  {
+    id: "tax-ticker",
+    path: "/tax-ticker",
+    name: "Stock Tax Ticker",
+    blurb: "Any US stock, a tender offer before an IPO, or Kalshi and Polymarket winnings: the live price and the tax if you sell today or wait a year.",
+  },
 ];
 
 const HUB_FAQ: [string, string][] = [
