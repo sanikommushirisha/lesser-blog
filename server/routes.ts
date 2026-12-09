@@ -5,6 +5,8 @@ import { insertSignupSchema, insertBusinessSignupSchema } from "@shared/schema";
 import { appendSignupToSheet, appendBusinessSignupToSheet } from "./google-sheets";
 import { registerNewsletterRoutes } from "./newsletter";
 import { registerNewsletterSignupRoutes } from "./newsletters";
+import { registerTickerQuoteRoutes } from "./ticker-quote";
+import { registerTickerPopularRoutes } from "./ticker-popular";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -13,6 +15,8 @@ export async function registerRoutes(
 
   registerNewsletterRoutes(app);
   registerNewsletterSignupRoutes(app);
+  registerTickerQuoteRoutes(app);
+  registerTickerPopularRoutes(app);
 
   // /get-started has never been a route on this site, so older blog and
   // campaign links to it 404'd. Send them to the app's sign-up instead.

@@ -71,8 +71,13 @@ export function TalkToExpertButton({
   label = "Talk to an expert",
   className = "",
   testId,
+  href = SIGNUP_URL,
+  onClick,
 }: {
   light?: boolean;
+  /** Where the button goes; the sign-up screen unless a page passes its own (for example with UTM tags). */
+  href?: string;
+  onClick?: () => void;
   /** Button text; the design's default is "Talk to an expert". */
   label?: string;
   className?: string;
@@ -80,7 +85,8 @@ export function TalkToExpertButton({
 }) {
   return (
     <a
-      href={SIGNUP_URL}
+      href={href}
+      onClick={onClick}
       data-testid={testId}
       className={`inline-flex h-[52px] items-center justify-center gap-2 rounded-[99px] px-10 text-[14px] font-extrabold leading-6 transition-colors ${
         light
