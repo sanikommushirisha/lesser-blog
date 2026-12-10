@@ -77,7 +77,7 @@ function ExactTaxCta({ asset, inputs }: { asset: TickerAsset; inputs: object }) 
         href={`${signUpUrl(TOOL_ID)}&utm_content=${asset.slug}`}
         onClick={() => saveForSignUp(asset, inputs)}
         testId="cta-exact-tax"
-        className="mt-5 w-full px-5"
+        className="mt-[calc(20*var(--fx))] w-full px-[calc(20*var(--fx))]"
       />
     </MintCard>
   );
@@ -137,8 +137,8 @@ function SaleCalculator({ asset }: { asset: Exclude<TickerAsset, { kind: "predic
   const err = (k: keyof SaleInput) => (errors[k] && (f[k] !== "" || left.has(k)) ? errors[k] : null);
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-start">
-      <div className="space-y-6">
+    <div className="grid gap-[calc(24*var(--fx))] lg:grid-cols-[minmax(0,1fr)_calc(400*var(--fx))] lg:items-start">
+      <div className="space-y-[calc(24*var(--fx))]">
         {listed && (
           <Panel title={`${name} price today`}>
             <PriceChart symbol={asset.symbol} />
@@ -198,7 +198,7 @@ function SaleCalculator({ asset }: { asset: Exclude<TickerAsset, { kind: "predic
         </Panel>
       </div>
 
-      <aside className="space-y-4 lg:sticky lg:top-24" aria-live="polite" aria-label={`Tax if you sell ${name}`}>
+      <aside className="space-y-4 lg:sticky lg:top-[max(68px,calc(96*var(--fx)))]" aria-live="polite" aria-label={`Tax if you sell ${name}`}>
         {quote?.status === "unknown" && asset.kind === "stock" && (
           <Notice tone="warn" title={`${asset.symbol} not found`}>
             We could not find a stock with the symbol {asset.symbol}. Check the symbol in the address, or type the price yourself.
@@ -270,7 +270,7 @@ function WinningsCalculator({ asset }: { asset: Extract<TickerAsset, { kind: "pr
   const r = error ? null : winningsTax(profit);
   useToolEvents(TOOL_ID, profit, !error && Number(profit) > 0);
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-start">
+    <div className="grid gap-[calc(24*var(--fx))] lg:grid-cols-[minmax(0,1fr)_calc(400*var(--fx))] lg:items-start">
       <Panel title={`Your ${asset.name} results`}>
         <NumberField
           id="profit"
@@ -292,7 +292,7 @@ function WinningsCalculator({ asset }: { asset: Extract<TickerAsset, { kind: "pr
           up for your trades.
         </p>
       </Panel>
-      <aside className="space-y-4 lg:sticky lg:top-24" aria-live="polite" aria-label={`Tax on ${asset.name} winnings`}>
+      <aside className="space-y-4 lg:sticky lg:top-[max(68px,calc(96*var(--fx)))]" aria-live="polite" aria-label={`Tax on ${asset.name} winnings`}>
         {!edited && <Notice title="Showing a sample profit">Replace it with yours to see your own tax.</Notice>}
         {r ? (
           <ResultCard
@@ -326,11 +326,11 @@ function MoreLinks({ asset }: { asset: TickerAsset }) {
   const others = LISTED_ASSETS.filter((x) => x.kind === asset.kind && x.slug !== asset.slug && asset.kind !== "stock");
   const list = peers.length ? peers : others;
   return (
-    <section className="pt-12" aria-labelledby="more-tickers">
+    <section className="pt-[calc(48*var(--fx))]" aria-labelledby="more-tickers">
       <h2 id="more-tickers" className={`${TK_H2} mb-3`}>
         {peers.length && asset.kind === "stock" ? `Other ${asset.sector} stocks` : asset.kind === "private" ? "Other companies before their IPO" : asset.kind === "prediction" ? "Other prediction markets" : "Check another stock"}
       </h2>
-      <p className={`mb-5 max-w-[880px] text-[15px] font-medium leading-6 ${TK_MUTED}`}>
+      <p className={`mb-[calc(20*var(--fx))] max-w-[calc(880*var(--fx))] text-[15px] font-medium leading-6 ${TK_MUTED}`}>
         Or search any US stock in the <a href={TICKER_HUB} className={TK_LINK}>{TICKER_NAME}</a>. For
         RSUs, the <a href="/tools/rsu-calculator" className={TK_LINK}>RSU tax calculator</a> shows the
         tax at vest, and the <a href="/tools/tax-estimator" className={TK_LINK}>tax estimator</a> adds

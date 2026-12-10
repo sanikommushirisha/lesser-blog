@@ -12,18 +12,18 @@ function Card({ lesser }: { lesser: boolean }) {
   const items = lesser ? LESSER : TRADITIONAL;
   return (
     <div
-      className={`flex flex-1 flex-col overflow-hidden rounded-[20px] ${lesser ? "bg-[#07695c]" : "bg-[#25312f]"}`}
+      className={`flex flex-1 flex-col overflow-hidden rounded-[calc(20*var(--fx))] ${lesser ? "bg-[#07695c]" : "bg-[#25312f]"}`}
       data-testid={lesser ? "card-comparison-lesser" : "card-comparison-traditional"}
     >
-      <div className="flex flex-col gap-8 p-8">
+      <div className="flex flex-col gap-[calc(32*var(--fx))] p-[calc(32*var(--fx))]">
         <h3
-          className={`w-fit rounded-[99px] bg-white px-2 py-1 text-center text-[14px] font-extrabold leading-6 sm:min-w-[155px] ${
+          className={`w-fit rounded-[calc(99*var(--fx))] bg-white px-2 py-1 text-center text-[14px] font-extrabold leading-6 sm:min-w-[calc(155*var(--fx))] ${
             lesser ? "text-[#07695c]" : "text-[#778491]"
           }`}
         >
           {lesser ? "The lesser way" : "Traditional CPA"}
         </h3>
-        <ul className="flex flex-col gap-8">
+        <ul className="flex flex-col gap-[calc(32*var(--fx))]">
           {items.map((t) => (
             <li key={t} className="flex items-center gap-2 text-[16px] font-semibold leading-8 text-white">
               <img
@@ -38,7 +38,7 @@ function Card({ lesser }: { lesser: boolean }) {
           ))}
         </ul>
       </div>
-      <div className="mt-auto flex items-center justify-between gap-4 border-t-[3px] border-dashed border-white p-8">
+      <div className="mt-auto flex items-center justify-between gap-4 border-t-[3px] border-dashed border-white p-[calc(32*var(--fx))]">
         <p className="text-[14px] font-extrabold leading-6 text-white">TAX STRATEGY</p>
         <p
           className={`${H3_48} ${
@@ -60,7 +60,7 @@ export function ComparisonSection() {
       aria-labelledby="comparison-heading"
       data-testid="section-comparison"
     >
-      <div className="mx-auto flex w-full max-w-[1680px] flex-col items-center gap-[60px]">
+      <div className="mx-auto flex w-full flex-col items-center gap-[calc(60*var(--fx))]">
         <SectionIntro
           id="comparison-heading"
           titleClassName="text-white"
@@ -75,7 +75,7 @@ export function ComparisonSection() {
           </p>
         </SectionIntro>
         {/* Phones show the Lesser card first, as in the phone frame. */}
-        <div className="flex w-full max-w-[1058px] flex-col-reverse gap-10 md:flex-row">
+        <div className="flex w-full max-w-[calc(1058*var(--fx))] flex-col-reverse gap-[calc(40*var(--fx))] md:flex-row">
           <Card lesser={false} />
           <Card lesser />
         </div>

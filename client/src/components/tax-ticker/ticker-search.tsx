@@ -160,7 +160,7 @@ export default function TickerSearch() {
             }}
             onFocus={() => setOpen(true)}
             onKeyDown={onKey}
-            className={`${TK_FIELD} pl-10 ${q ? "pr-11" : ""} ${error ? TK_FIELD_ERROR : ""}`}
+            className={`${TK_FIELD} pl-[calc(40*var(--fx))] ${q ? "pr-[calc(44*var(--fx))]" : ""} ${error ? TK_FIELD_ERROR : ""}`}
           />
           {q && (
             <button
@@ -182,15 +182,15 @@ export default function TickerSearch() {
 
           {(expanded || noMatch) && (
             <div
-              className="absolute left-0 right-0 top-[calc(100%+8px)] z-30 overflow-hidden rounded-[20px] border border-[#eee] bg-white shadow-[4px_8px_40px_rgba(0,0,0,0.14)]"
+              className="absolute left-0 right-0 top-[calc(100%+8px)] z-30 overflow-hidden rounded-[calc(20*var(--fx))] border border-[#eee] bg-white shadow-[4px_8px_40px_rgba(0,0,0,0.14)]"
               data-testid="ticker-dropdown"
             >
               {expanded ? (
                 <>
-                  <p className="px-5 pb-1 pt-3.5 text-[12px] font-extrabold uppercase leading-5 tracking-[0.04em] text-[#6b7280]">
+                  <p className="px-[calc(20*var(--fx))] pb-1 pt-3.5 text-[12px] font-extrabold uppercase leading-5 tracking-[0.04em] text-[#6b7280]">
                     {query ? "Matches" : "Popular"}
                   </p>
-                  <ul id={listId} role="listbox" aria-label="Matching stocks, companies and markets" className="max-h-[340px] overflow-y-auto px-2 pb-2">
+                  <ul id={listId} role="listbox" aria-label="Matching stocks, companies and markets" className="max-h-[calc(340*var(--fx))] overflow-y-auto px-2 pb-2">
                     {options.map((o, i) => (
                       <li
                         key={o.slug}
@@ -202,7 +202,7 @@ export default function TickerSearch() {
                         onMouseDown={(e) => e.preventDefault()}
                         onMouseEnter={() => setActive(i)}
                         onClick={() => go(o.slug)}
-                        className={`flex cursor-pointer items-center justify-between gap-3 rounded-[14px] px-3 py-2.5 ${i === active ? "bg-[#ecfffc]" : ""}`}
+                        className={`flex cursor-pointer items-center justify-between gap-3 rounded-[calc(14*var(--fx))] px-3 py-2.5 ${i === active ? "bg-[#ecfffc]" : ""}`}
                       >
                         <span className="min-w-0">
                           <span className="block truncate text-[15px] font-extrabold leading-6 text-[#1d2826]">
@@ -215,7 +215,7 @@ export default function TickerSearch() {
                           )}
                         </span>
                         <span
-                          className={`shrink-0 rounded-[99px] border px-2.5 py-0.5 text-[11px] font-bold leading-5 ${
+                          className={`shrink-0 rounded-[calc(99*var(--fx))] border px-2.5 py-0.5 text-[11px] font-bold leading-5 ${
                             o.tag === "Before IPO" || o.tag === "Prediction market" || o.tag === "Ticker"
                               ? "border-[#07695c]/25 bg-[#dfffed] text-[#07695c]"
                               : "border-[#eee] bg-[#fafafa] text-[#6b7280]"
@@ -226,13 +226,13 @@ export default function TickerSearch() {
                       </li>
                     ))}
                   </ul>
-                  <p className="hidden border-t border-[#eee] bg-[#fafafa] px-5 py-2 text-[12px] font-medium text-[#6b7280] sm:block">
+                  <p className="hidden border-t border-[#eee] bg-[#fafafa] px-[calc(20*var(--fx))] py-2 text-[12px] font-medium text-[#6b7280] sm:block">
                     <kbd className="font-sans font-bold">↑</kbd> <kbd className="font-sans font-bold">↓</kbd> to move, <kbd className="font-sans font-bold">Enter</kbd> to open,{" "}
                     <kbd className="font-sans font-bold">Esc</kbd> to close
                   </p>
                 </>
               ) : (
-                <p className="px-5 py-4 text-[14px] font-medium leading-6 text-[#6b7280]" data-testid="ticker-no-match">
+                <p className="px-[calc(20*var(--fx))] py-4 text-[14px] font-medium leading-6 text-[#6b7280]" data-testid="ticker-no-match">
                   No stock, company or market matches that. Try a ticker symbol, like TSLA.
                 </p>
               )}
@@ -242,7 +242,7 @@ export default function TickerSearch() {
         <button
           type="submit"
           data-testid="button-ticker-search"
-          className="inline-flex h-[52px] shrink-0 items-center gap-2 rounded-[99px] bg-[#07695c] px-7 text-[14px] font-extrabold leading-6 text-white transition-colors hover:bg-[#055247]"
+          className="inline-flex h-[calc(52*var(--fx))] shrink-0 items-center gap-2 rounded-[calc(99*var(--fx))] bg-[#07695c] px-[calc(28*var(--fx))] text-[14px] font-extrabold leading-6 text-white transition-colors hover:bg-[#055247]"
         >
           See tax <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </button>

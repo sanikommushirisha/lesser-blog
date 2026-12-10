@@ -36,14 +36,14 @@ export function StepsSection() {
   return (
     <section
       id="how-it-works"
-      className={`bg-white py-[60px] ${GUTTER}`}
+      className={`bg-white py-[calc(60*var(--fx))] ${GUTTER}`}
       aria-labelledby="steps-heading"
       data-testid="section-how-it-works"
     >
-      <div className={`${COLUMN} flex flex-col gap-[60px]`}>
+      <div className={`${COLUMN} flex flex-col gap-[calc(60*var(--fx))]`}>
         <SectionIntro
           id="steps-heading"
-          className="mx-auto max-w-[1240px]"
+          className="mx-auto max-w-[calc(1240*var(--fx))]"
           title="Modern tech + human experts, so you file with confidence"
         >
           <p className="text-[#1d2826]">
@@ -51,21 +51,21 @@ export function StepsSection() {
           </p>
         </SectionIntro>
 
-        <ol className="flex flex-col gap-[60px]">
+        <ol className="flex flex-col gap-[calc(60*var(--fx))]">
           {STEPS.map((s, i) => {
             const imageFirst = i === 1;
             return (
               <li
                 key={s.title}
-                className={`flex flex-col gap-8 lg:items-center lg:gap-[clamp(48px,6.25vw,120px)] ${
+                className={`flex flex-col gap-[calc(32*var(--fx))] lg:items-center lg:gap-[clamp(48px,6.25vw,120px)] ${
                   imageFirst ? "lg:flex-row-reverse" : "lg:flex-row"
                 }`}
                 data-testid={`step-${i + 1}`}
               >
-                <div className="flex flex-col gap-8 lg:w-[32%] lg:max-w-[540px] lg:shrink-0">
+                <div className="flex flex-col gap-[calc(32*var(--fx))] lg:w-[32%] lg:max-w-[calc(540*var(--fx))] lg:shrink-0">
                   <span
                     aria-hidden="true"
-                    className="flex size-[60px] items-center justify-center rounded-[99px] bg-[#f6f6f6] text-[16px] font-extrabold leading-7 text-[#778491]"
+                    className="flex size-[calc(60*var(--fx))] items-center justify-center rounded-[calc(99*var(--fx))] bg-[#f6f6f6] text-[16px] font-extrabold leading-7 text-[#778491]"
                   >
                     {i + 1}
                   </span>
@@ -76,7 +76,7 @@ export function StepsSection() {
                 </div>
 
                 <div
-                  className="order-first flex h-[300px] flex-1 items-center justify-center overflow-hidden rounded-[20px] bg-[#dfffed] bg-[length:270px_135px] bg-repeat px-6 py-6 sm:h-[460px] lg:order-none lg:h-[clamp(460px,34.4vw,660px)] lg:px-[clamp(40px,6.25vw,120px)] lg:py-[60px]"
+                  className="order-first flex h-[calc(300*var(--fx))] flex-1 items-center justify-center overflow-hidden rounded-[calc(20*var(--fx))] bg-[#dfffed] bg-[length:270px_135px] bg-repeat px-[calc(24*var(--fx))] py-[calc(24*var(--fx))] sm:h-[calc(460*var(--fx))] lg:order-none lg:h-[clamp(460px,34.4vw,660px)] lg:px-[clamp(40px,6.25vw,120px)] lg:py-[calc(60*var(--fx))]"
                   style={{ backgroundImage: `url(${IMG}/step-pattern.webp)`, backgroundPosition: "-30px -204px" }}
                 >
                   <img

@@ -50,17 +50,17 @@ export function TaxTeamSection({
   padding: string;
 }) {
   return (
-    <section id="team" className={`${GUTTER} ${padding} scroll-mt-24`} aria-labelledby={headingId} data-testid={testId}>
+    <section id="team" className={`${GUTTER} ${padding} scroll-mt-[max(68px,calc(96*var(--fx)))]`} aria-labelledby={headingId} data-testid={testId}>
       <div className={`${COLUMN} flex flex-col gap-[clamp(32px,3.125vw,60px)]`}>
         <SectionIntro id={headingId} title={<>Built by <span className="text-[#28a291]">cross-border tax</span> professionals.</>}>
           <p>Our team understands both U.S. and Indian compliance frameworks.</p>
         </SectionIntro>
-        <ul className="grid gap-8 sm:grid-cols-2 xl:grid-cols-4">
+        <ul className="grid gap-[calc(32*var(--fx))] sm:grid-cols-2 xl:grid-cols-4">
           {teamMembers.map(({ id, image, name, credential, experience, specialty }) => (
-            <li key={id} className={`overflow-hidden rounded-[20px] bg-white shadow-[4px_4px_30px_rgba(0,0,0,0.08)]`}>
+            <li key={id} className={`overflow-hidden rounded-[calc(20*var(--fx))] bg-white shadow-[4px_4px_30px_rgba(0,0,0,0.08)]`}>
               <img src={image} alt="" loading="lazy" className="aspect-[5/4] w-full object-cover object-[50%_30%] grayscale" />
-              <div className="flex flex-col gap-4 p-8">
-                <h3 className={`${DISPLAY} text-[32px] leading-tight text-[#1d2826]`}>{name}</h3>
+              <div className="flex flex-col gap-4 p-[calc(32*var(--fx))]">
+                <h3 className={`${DISPLAY} text-[length:max(19px,calc(32*var(--fx)))] leading-tight text-[#1d2826]`}>{name}</h3>
                 <ul className="space-y-3 text-sm font-bold leading-6">
                   <li className="flex items-start gap-3"><UserRound className="mt-1 size-4 shrink-0 text-[#28a291]" aria-hidden="true" />{credential}</li>
                   <li className="flex items-start gap-3"><CheckCircle2 className="mt-1 size-4 shrink-0 text-[#28a291]" aria-hidden="true" />{experience}</li>

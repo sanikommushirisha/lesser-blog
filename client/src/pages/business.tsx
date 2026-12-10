@@ -24,11 +24,11 @@ import { QUICK_ANSWERS } from "@/components/quick-answers";
 import "./business.css";
 
 const ASSETS = "/images/business";
-const BODY = "text-lg font-medium leading-9";
-const SECTION_PAD = "py-[120px] sm:py-[clamp(72px,6.25vw,120px)]";
-const GAP = "gap-[60px]";
-const CARD = "rounded-[24px] border border-[#eee] p-[clamp(24px,7.27vw,32px)] shadow-[4px_4px_30px_rgba(0,0,0,0.045)]";
-const ICON = "grid size-[80px] shrink-0 place-items-center rounded-[20px]";
+const BODY = "text-lg lg:text-[length:max(16px,calc(18*var(--fx)))] font-medium leading-9";
+const SECTION_PAD = "py-[calc(120*var(--fx))] sm:py-[clamp(72px,6.25vw,120px)]";
+const GAP = "gap-[calc(60*var(--fx))]";
+const CARD = "rounded-[calc(24*var(--fx))] border border-[#eee] p-[clamp(24px,7.27vw,32px)] shadow-[4px_4px_30px_rgba(0,0,0,0.045)]";
+const ICON = "grid size-[calc(80*var(--fx))] shrink-0 place-items-center rounded-[calc(20*var(--fx))]";
 const ACCENT = "text-[#28a291]";
 
 const benefits = ["48hr turnaround", "Review before you pay", "CPA-reviewed"];
@@ -168,11 +168,11 @@ const faqs = [
 
 function HeroSection() {
   return (
-    <section className="business-hero mx-auto grid w-full max-w-[1920px] items-center" aria-labelledby="business-hero-heading" data-testid="section-business-hero">
-      <div className="flex flex-col items-center gap-8 px-5 text-center sm:px-8 lg:items-start lg:pl-12 lg:pr-0 lg:text-left 2xl:pl-[120px]">
+    <section className="business-hero mx-auto grid w-full items-center" aria-labelledby="business-hero-heading" data-testid="section-business-hero">
+      <div className="flex flex-col items-center gap-[calc(32*var(--fx))] px-[calc(20*var(--fx))] text-center sm:px-[calc(32*var(--fx))] lg:items-start lg:pl-[calc(120*var(--fx))] lg:pr-0 lg:text-left">
         <ul className="hidden flex-wrap gap-3 lg:flex">
           {benefits.map((benefit, index) => (
-            <li key={benefit} className="inline-flex items-center gap-2 rounded-full px-5 py-1 text-sm font-extrabold leading-6 text-[#167c6e]" data-testid={`text-hero-benefit-${index}`}>
+            <li key={benefit} className="inline-flex items-center gap-2 rounded-full px-[calc(20*var(--fx))] py-1 text-sm font-extrabold leading-6 text-[#167c6e]" data-testid={`text-hero-benefit-${index}`}>
               <img src={`${IMG}/check-decagram.svg`} alt="" width={16} height={16} />
               {benefit}
             </li>
@@ -181,15 +181,15 @@ function HeroSection() {
         <h1 id="business-hero-heading" className={`${H1} text-[#1d2826]`} data-testid="text-business-hero-heading">
           File Your Business Taxes
         </h1>
-        <p className={`${BODY} max-w-[690px]`} data-testid="text-business-hero-subheading">
+        <p className={`${BODY} max-w-[calc(690*var(--fx))]`} data-testid="text-business-hero-subheading">
           Form 1120, 1065, or 1120-S: upload your documents and let our team handle the rest. Every return is CPA-reviewed for accuracy.
         </p>
-        <a href={SIGNUP_URL} className="mt-7 inline-flex h-[52px] items-center gap-3 rounded-full bg-[#07695c] px-10 text-sm font-extrabold text-white transition-colors hover:bg-[#055247]" data-testid="button-hero-cta">
+        <a href={SIGNUP_URL} className="mt-[calc(28*var(--fx))] inline-flex h-[calc(52*var(--fx))] items-center gap-3 rounded-full bg-[#07695c] px-[calc(40*var(--fx))] text-sm font-extrabold text-white transition-colors hover:bg-[#055247]" data-testid="button-hero-cta">
           Join them
           <ArrowRight className="size-4" aria-hidden="true" />
         </a>
       </div>
-      <picture className="block w-full px-5 sm:px-8 lg:px-0">
+      <picture className="block w-full px-[calc(20*var(--fx))] sm:px-[calc(32*var(--fx))] lg:px-0">
         <source media="(max-width: 1023px)" srcSet={`${ASSETS}/receipt-mobile.webp`} />
         <img
           src={`${ASSETS}/receipt.webp`}
@@ -197,7 +197,7 @@ function HeroSection() {
           width={763}
           height={652}
           {...{ fetchpriority: "high" }}
-          className="business-receipt mx-auto block h-auto w-full max-w-[560px] lg:max-w-none"
+          className="business-receipt mx-auto block h-auto w-full max-w-[calc(560*var(--fx))] lg:max-w-none"
           data-testid="text-hero-price-highlight"
         />
       </picture>
@@ -207,7 +207,7 @@ function HeroSection() {
 
 function FormTypesSection() {
   return (
-    <section className={`${GUTTER} pb-[120px] lg:pb-[130px]`} aria-labelledby="business-forms-heading" data-testid="section-form-types">
+    <section className={`${GUTTER} pb-[calc(120*var(--fx))] lg:pb-[calc(130*var(--fx))]`} aria-labelledby="business-forms-heading" data-testid="section-form-types">
       <div className={`${COLUMN} flex flex-col ${GAP}`}>
         <SectionIntro id="business-forms-heading" title="Business Tax Returns">
           <p className={BODY}>
@@ -215,17 +215,17 @@ function FormTypesSection() {
             <strong className="text-[#167c6e]">$100 per entity.</strong>
           </p>
         </SectionIntro>
-        <div className="grid gap-8 lg:grid-cols-3">
+        <div className="grid gap-[calc(32*var(--fx))] lg:grid-cols-3">
           {formTypes.map(({ form, entity, description }, index) => {
             const featured = index === 1;
             return (
-              <article key={form} className={`${CARD} flex flex-col gap-8 min-[1280px]:min-h-[276px] ${featured ? "border-transparent bg-[#07695c] text-white" : "bg-white text-[#1d2826]"}`} data-testid={`card-form-${index}`}>
+              <article key={form} className={`${CARD} flex flex-col gap-[calc(32*var(--fx))] min-[calc(1280*var(--fx))]:min-h-[calc(276*var(--fx))] ${featured ? "border-transparent bg-[#07695c] text-white" : "bg-white text-[#1d2826]"}`} data-testid={`card-form-${index}`}>
                 <span className={`${ICON} ${featured ? "bg-white/10" : "bg-[#ecfffc]"}`}>
                   <img src="/images/nris/file-check.svg" alt="" width={32} height={32} className={featured ? "brightness-0 invert" : ""} />
                 </span>
                 <div className="flex flex-col gap-2">
                   <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                    <h3 className={`${DISPLAY} text-[32px] leading-[1.6] ${featured ? "text-white" : "text-black"}`} data-testid={`text-form-name-${index}`}>{form}</h3>
+                    <h3 className={`${DISPLAY} text-[length:max(19px,calc(32*var(--fx)))] leading-[1.6] ${featured ? "text-white" : "text-black"}`} data-testid={`text-form-name-${index}`}>{form}</h3>
                     <span className={`rounded-full px-4 py-1 text-sm font-extrabold leading-6 ${featured ? "bg-white/15 text-white" : "bg-[#ecfffc] text-[#167c6e]"}`}>{entity}</span>
                   </div>
                   <p className={BODY}>{description}</p>
@@ -235,7 +235,7 @@ function FormTypesSection() {
           })}
         </div>
         <aside className={`${CARD} bg-[#fafafa]`} aria-labelledby="business-llc-heading">
-          <h3 id="business-llc-heading" className="flex items-center gap-2 text-xl font-extrabold tracking-normal text-[#1d2826]">
+          <h3 id="business-llc-heading" className="flex items-center gap-2 text-xl lg:text-[length:max(16px,calc(20*var(--fx)))] font-extrabold tracking-normal text-[#1d2826]">
             <Info className="size-5 shrink-0" aria-hidden="true" />
             What about single-member LLCs?
           </h3>
@@ -251,22 +251,22 @@ function FormTypesSection() {
 
 function TrustSignalsSection() {
   return (
-    <section className={`${GUTTER} ${SECTION_PAD} flex items-center bg-[#07695c] text-white 2xl:min-h-[844px]`} aria-label="Business filing guarantees" data-testid="section-trust-signals">
+    <section className={`${GUTTER} ${SECTION_PAD} flex items-center bg-[#07695c] text-white 2xl:min-h-[calc(844*var(--fx))]`} aria-label="Business filing guarantees" data-testid="section-trust-signals">
       <div className={`${COLUMN} flex flex-col gap-[clamp(64px,8.33vw,160px)]`}>
-        <ul className="grid gap-[clamp(64px,5.2vw,100px)] text-center sm:grid-cols-3 sm:gap-8">
+        <ul className="grid gap-[clamp(64px,5.2vw,100px)] text-center sm:grid-cols-3 sm:gap-[calc(32*var(--fx))]">
           {trustSignals.map(({ icon: Icon, title, subtitle }, index) => (
             <li key={title} className="flex flex-col items-center" data-testid={`card-trust-${index}`}>
-              <span className="mb-8 grid size-20 place-items-center rounded-full bg-white/10">
-                <Icon className="size-8" aria-hidden="true" />
+              <span className="mb-[calc(32*var(--fx))] grid size-[calc(80*var(--fx))] place-items-center rounded-full bg-white/10">
+                <Icon className="size-[calc(32*var(--fx))]" aria-hidden="true" />
               </span>
-              <p className="text-xl font-extrabold leading-9" data-testid={`text-trust-title-${index}`}>{title}</p>
+              <p className="text-xl lg:text-[length:max(16px,calc(20*var(--fx)))] font-extrabold leading-9" data-testid={`text-trust-title-${index}`}>{title}</p>
               <p className={`mt-2 ${BODY}`}>{subtitle}</p>
             </li>
           ))}
         </ul>
-        <dl className="grid gap-12 rounded-[20px] bg-black/10 p-8 text-center sm:grid-cols-3 sm:gap-0">
+        <dl className="grid gap-[calc(48*var(--fx))] rounded-[calc(20*var(--fx))] bg-black/10 p-[calc(32*var(--fx))] text-center sm:grid-cols-3 sm:gap-0">
           {trustStats.map(({ value, label }, index) => (
-            <div key={label} className="flex flex-col-reverse items-center gap-5 sm:border-r sm:border-white/10 sm:last:border-none" data-testid={`text-stat-${index}`}>
+            <div key={label} className="flex flex-col-reverse items-center gap-[calc(20*var(--fx))] sm:border-r sm:border-white/10 sm:last:border-none" data-testid={`text-stat-${index}`}>
               <dt className={BODY}>{label}</dt>
               <dd className={`${H2} text-white`}>{value}</dd>
             </div>
@@ -284,15 +284,15 @@ function FeaturesSection() {
         <SectionIntro id="business-features-heading" title="Everything included for $100">
           <p className={BODY}>Complete business tax filing with no hidden fees.</p>
         </SectionIntro>
-        <div className="grid gap-8 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-[calc(32*var(--fx))] sm:grid-cols-2 xl:grid-cols-3">
           {features.map(({ icon: Icon, title, description, badges }) => (
-            <article key={title} className={`${CARD} flex flex-col justify-between gap-8 !rounded-[20px] bg-white xl:min-h-[422px]`}>
-              <div className="flex flex-col gap-8">
+            <article key={title} className={`${CARD} flex flex-col justify-between gap-[calc(32*var(--fx))] !rounded-[calc(20*var(--fx))] bg-white xl:min-h-[calc(422*var(--fx))]`}>
+              <div className="flex flex-col gap-[calc(32*var(--fx))]">
                 <span className={`${ICON} bg-[#ecfffc] text-[#28a291]`}>
-                  {Icon ? <Icon className="size-8" aria-hidden="true" /> : <img src="/images/nris/file-check.svg" alt="" width={32} height={32} />}
+                  {Icon ? <Icon className="size-[calc(32*var(--fx))]" aria-hidden="true" /> : <img src="/images/nris/file-check.svg" alt="" width={32} height={32} />}
                 </span>
                 <div className="flex flex-col gap-2">
-                  <h3 className="text-xl font-extrabold tracking-normal text-black">{title}</h3>
+                  <h3 className="text-xl lg:text-[length:max(16px,calc(20*var(--fx)))] font-extrabold tracking-normal text-black">{title}</h3>
                   <p className={BODY}>{description}</p>
                 </div>
               </div>
@@ -315,24 +315,24 @@ function FitSection() {
     { title: "Not a fit", description: "If any of these apply, Lesser may not be for you.", items: notFit, good: false },
   ];
   return (
-    <section className={`${GUTTER} pb-[120px]`} aria-labelledby="business-fit-heading" data-testid="section-fit">
+    <section className={`${GUTTER} pb-[calc(120*var(--fx))]`} aria-labelledby="business-fit-heading" data-testid="section-fit">
       <div className={`${COLUMN} flex flex-col ${GAP}`}>
         <SectionIntro id="business-fit-heading" title="Is this right for you?" />
-        <div className="grid gap-8 lg:grid-cols-2">
+        <div className="grid gap-[calc(32*var(--fx))] lg:grid-cols-2">
           {options.map(({ title, description, items, good }) => (
-            <article key={title} className={`overflow-hidden rounded-[32px] border shadow-[4px_4px_30px_rgba(0,0,0,0.045)] xl:min-h-[520px] ${good ? "border-transparent bg-[#07695c] text-white" : "border-[#eee] bg-white text-[#1d2826]"}`}>
-              <div className={`flex items-center gap-5 border-b-2 border-dashed p-8 ${good ? "border-white/60" : "border-[#eee]"}`}>
+            <article key={title} className={`overflow-hidden rounded-[calc(32*var(--fx))] border shadow-[4px_4px_30px_rgba(0,0,0,0.045)] xl:min-h-[calc(520*var(--fx))] ${good ? "border-transparent bg-[#07695c] text-white" : "border-[#eee] bg-white text-[#1d2826]"}`}>
+              <div className={`flex items-center gap-[calc(20*var(--fx))] border-b-2 border-dashed p-[calc(32*var(--fx))] ${good ? "border-white/60" : "border-[#eee]"}`}>
                 {good ? (
-                  <CheckCircle2 className="size-9 shrink-0 fill-white text-[#07695c]" aria-hidden="true" />
+                  <CheckCircle2 className="size-[calc(36*var(--fx))] shrink-0 fill-white text-[#07695c]" aria-hidden="true" />
                 ) : (
-                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#ef4444] text-white"><X className="size-5" aria-hidden="true" /></span>
+                  <span className="grid size-[calc(32*var(--fx))] shrink-0 place-items-center rounded-full bg-[#ef4444] text-white"><X className="size-5" aria-hidden="true" /></span>
                 )}
                 <div>
-                  <h3 className={`${DISPLAY} text-[32px] leading-[1.8] ${good ? "text-white" : "text-[#1d2826]"}`}>{title}</h3>
+                  <h3 className={`${DISPLAY} text-[length:max(19px,calc(32*var(--fx)))] leading-[1.8] ${good ? "text-white" : "text-[#1d2826]"}`}>{title}</h3>
                   <p className={BODY}>{description}</p>
                 </div>
               </div>
-              <ol className="flex list-decimal flex-col gap-8 py-8 pl-14 pr-8 text-base font-semibold leading-8">
+              <ol className="flex list-decimal flex-col gap-[calc(32*var(--fx))] py-[calc(32*var(--fx))] pl-[calc(56*var(--fx))] pr-[calc(32*var(--fx))] text-base font-semibold leading-8">
                 {items.map((item) => <li key={item}>{item}</li>)}
               </ol>
             </article>
@@ -345,7 +345,7 @@ function FitSection() {
 
 function HowItWorksSection() {
   return (
-    <section className={`${GUTTER} pb-[60px]`} aria-labelledby="business-steps-heading" data-testid="section-how-it-works">
+    <section className={`${GUTTER} pb-[calc(60*var(--fx))]`} aria-labelledby="business-steps-heading" data-testid="section-how-it-works">
       <div className={`${COLUMN} flex flex-col ${GAP}`}>
         <SectionIntro id="business-steps-heading" title={<>Clear guidance. <span className={ACCENT}>No surprises.</span></>}>
           <p className={BODY}>From document upload to year-round compliance, we handle every step.</p>
@@ -354,8 +354,8 @@ function HowItWorksSection() {
           {howItWorksSteps.map(({ title, desc, illustrationAlt }, index) => {
             const imageFirst = index === 1;
             return (
-              <li key={title} className={`grid items-center gap-8 lg:gap-[clamp(48px,6.25vw,120px)] ${imageFirst ? "lg:grid-cols-[minmax(0,17fr)_minmax(0,9fr)]" : "lg:grid-cols-[minmax(0,9fr)_minmax(0,17fr)]"}`}>
-                <div className={`flex flex-col gap-8 ${imageFirst ? "lg:col-start-2 lg:row-start-1" : ""}`}>
+              <li key={title} className={`grid items-center gap-[calc(32*var(--fx))] lg:gap-[clamp(48px,6.25vw,120px)] ${imageFirst ? "lg:grid-cols-[minmax(0,17fr)_minmax(0,9fr)]" : "lg:grid-cols-[minmax(0,9fr)_minmax(0,17fr)]"}`}>
+                <div className={`flex flex-col gap-[calc(32*var(--fx))] ${imageFirst ? "lg:col-start-2 lg:row-start-1" : ""}`}>
                   <span aria-hidden="true" className="hidden size-[clamp(44px,3.125vw,60px)] place-items-center rounded-full bg-[#f6f6f6] text-base font-extrabold text-[#687783] lg:grid">{index + 1}</span>
                   <div className="flex flex-col gap-2">
                     <h3 className={`${H3_48} text-[#1d2826]`}>{title}</h3>
@@ -370,7 +370,7 @@ function HowItWorksSection() {
                     width={1020}
                     height={660}
                     loading="lazy"
-                    className="aspect-[4/3] w-full rounded-[20px] object-cover lg:aspect-[17/11]"
+                    className="aspect-[4/3] w-full rounded-[calc(20*var(--fx))] object-cover lg:aspect-[17/11]"
                   />
                 </picture>
               </li>
@@ -394,8 +394,8 @@ export default function BusinessPage() {
         sourcePage="/business"
         appearance="figma"
         cta={{ label: "Get started", href: SIGNUP_URL }}
-        containerClassName={`mx-auto w-full max-w-[1920px] ${GUTTER}`}
-        mobilePanelClassName="mx-5 sm:mx-8"
+        containerClassName={`mx-auto w-full ${GUTTER}`}
+        mobilePanelClassName="mx-[calc(20*var(--fx))] sm:mx-[calc(32*var(--fx))]"
       />
       <main>
         <HeroSection />
@@ -408,7 +408,7 @@ export default function BusinessPage() {
         <HowItWorksSection />
         <ReviewsSection description="One portal. One dedicated team. Everything handled. From organizing your finances to filing your returns and planning ahead, your tax team keeps everything moving." />
         <FaqSection items={faqs} testId="section-business-faq" />
-        <section className={`${GUTTER} pb-[120px] pt-[60px]`} aria-labelledby="business-deadline-heading" data-testid="section-deadline">
+        <section className={`${GUTTER} pb-[calc(120*var(--fx))] pt-[calc(60*var(--fx))]`} aria-labelledby="business-deadline-heading" data-testid="section-deadline">
           <FilingDeadlinePanel headingId="business-deadline-heading" buttonTestId="button-deadline-cta" />
         </section>
       </main>

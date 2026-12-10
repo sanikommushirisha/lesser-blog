@@ -74,9 +74,9 @@ function SectorPicker({ sector, items }: { sector: string; items: Stock[] }) {
   const rank = (s: Stock) => (FEATURED.includes(s.symbol) ? FEATURED.indexOf(s.symbol) : FEATURED.length);
   const preview = [...items].sort((a, b) => rank(a) - rank(b)).slice(0, 3);
   return (
-    <details className="group rounded-[20px] border border-[#eee] bg-white shadow-[4px_4px_30px_rgba(0,0,0,0.04)] transition-colors hover:border-[#07695c]/45 open:border-[#07695c]/45">
-      <summary className="grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 rounded-[20px] px-5 py-4 [&::-webkit-details-marker]:hidden">
-        <h3 id={id} className="m-0 font-display text-[22px] font-bold leading-[1.3] text-[#1d2826]">
+    <details className="group rounded-[calc(20*var(--fx))] border border-[#eee] bg-white shadow-[4px_4px_30px_rgba(0,0,0,0.04)] transition-colors hover:border-[#07695c]/45 open:border-[#07695c]/45">
+      <summary className="grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 rounded-[calc(20*var(--fx))] px-[calc(20*var(--fx))] py-4 [&::-webkit-details-marker]:hidden">
+        <h3 id={id} className="m-0 font-display text-[length:max(16px,calc(22*var(--fx)))] font-bold leading-[1.3] text-[#1d2826]">
           {sector}
         </h3>
         <ChevronDown className="col-start-2 row-span-2 row-start-1 h-4 w-4 text-[#6b7280] transition-transform duration-300 group-open:rotate-180" aria-hidden="true" />
@@ -84,7 +84,7 @@ function SectorPicker({ sector, items }: { sector: string; items: Stock[] }) {
           {items.length} stocks: {preview.map((s) => s.symbol).join(", ")} and more
         </span>
       </summary>
-      <div className="border-t border-[#eee] px-5 pb-5 pt-4">
+      <div className="border-t border-[#eee] px-[calc(20*var(--fx))] pb-[calc(20*var(--fx))] pt-4">
         <div className="relative mb-3">
           <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6b7280]" aria-hidden="true" />
           <input
@@ -95,10 +95,10 @@ function SectorPicker({ sector, items }: { sector: string; items: Stock[] }) {
             aria-label={`Find a stock in ${sector}`}
             autoComplete="off"
             data-sector-filter=""
-            className={`${TK_FIELD} h-11 pl-10`}
+            className={`${TK_FIELD} h-[calc(44*var(--fx))] pl-[calc(40*var(--fx))]`}
           />
         </div>
-        <ul className="flex max-h-64 flex-wrap content-start gap-2 overflow-y-auto" aria-labelledby={id}>
+        <ul className="flex max-h-[calc(256*var(--fx))] flex-wrap content-start gap-2 overflow-y-auto" aria-labelledby={id}>
           {items.map((a) => (
             <li key={a.slug} hidden={!shown.includes(a)} data-filter={`${a.symbol} ${a.name ?? ""}`.toLowerCase()}>
               <a href={`${TICKER_HUB}/${a.slug}`} className={TK_CHIP}>
@@ -131,33 +131,33 @@ export default function TaxTickerPage() {
   const popular = [...viewed, ...fixed.filter((x) => !viewed.includes(x))].slice(0, POPULAR.length);
   return (
     <TickerShell path={TICKER_HUB}>
-      <main className="pt-[calc(84px+24px)] lg:pt-[calc(100px+36px)]">
+      <main className="pt-[calc(84px+24px)] lg:pt-[calc(max(64px,calc(100*var(--fx)))+calc(36*var(--fx)))]">
         <section className={`pb-[clamp(40px,4vw,60px)] ${GUTTER}`}>
           <div className={COLUMN}>
             <Crumbs trail={[{ name: "Free tax tools", href: "/tools" }]} current={TICKER_NAME} />
             <TickerTitle>Stock Tax Ticker: The Tax If You Sell Today</TickerTitle>
-            <p className={`${TK_LEAD} mb-8 max-w-[880px]`}>
+            <p className={`${TK_LEAD} mb-[calc(32*var(--fx))] max-w-[calc(880*var(--fx))]`}>
               Pick any US stock, a company before its IPO or a prediction market. See the live price and the federal tax if you
               sell today, compared with waiting until your shares count as long-term. Free, from Lesser Tax.
             </p>
             <TickerSearch />
-            <div className="mt-8">
+            <div className="mt-[calc(32*var(--fx))]">
               <TickerTape symbols={TAPE} />
             </div>
 
-            <h2 className={`${TK_H2} mb-4 mt-12`}>Most searched stocks</h2>
+            <h2 className={`${TK_H2} mb-4 mt-[calc(48*var(--fx))]`}>Most searched stocks</h2>
             <Links items={popular} />
 
-            <h2 className={`${TK_H2} mb-2 mt-12`}>Before the IPO: tender offers</h2>
+            <h2 className={`${TK_H2} mb-2 mt-[calc(48*var(--fx))]`}>Before the IPO: tender offers</h2>
             <p className={`mb-4 text-[15px] font-medium leading-6 ${TK_MUTED}`}>Selling private company shares in a tender offer or secondary sale.</p>
             <Links items={privates} />
 
-            <h2 className={`${TK_H2} mb-2 mt-12`}>Prediction markets</h2>
+            <h2 className={`${TK_H2} mb-2 mt-[calc(48*var(--fx))]`}>Prediction markets</h2>
             <p className={`mb-4 text-[15px] font-medium leading-6 ${TK_MUTED}`}>Tax on your winnings from event contracts.</p>
             <Links items={markets} />
 
-            <h2 className={`${TK_H2} mb-2 mt-12`}>US stocks by sector</h2>
-            <p className={`mb-5 max-w-[880px] text-[15px] font-medium leading-6 ${TK_MUTED}`}>
+            <h2 className={`${TK_H2} mb-2 mt-[calc(48*var(--fx))]`}>US stocks by sector</h2>
+            <p className={`mb-[calc(20*var(--fx))] max-w-[calc(880*var(--fx))] text-[15px] font-medium leading-6 ${TK_MUTED}`}>
               The S&amp;P 500 and other popular US-listed stocks. Open a sector to see its stocks. Not here? Search it above. Have RSUs? Use the{" "}
               <a href="/tools/rsu-calculator" className={TK_LINK}>
                 RSU tax calculator
@@ -170,7 +170,7 @@ export default function TaxTickerPage() {
               ))}
             </div>
 
-            <div className="mt-8">
+            <div className="mt-[calc(32*var(--fx))]">
               <ToolDisclaimer />
             </div>
           </div>
@@ -178,7 +178,7 @@ export default function TaxTickerPage() {
 
         <FaqSection items={HUB_FAQ.map(([question, answer]) => ({ question, answer }))} testId="section-faq" />
 
-        <section className={`pb-6 ${GUTTER}`}>
+        <section className={`pb-[calc(24*var(--fx))] ${GUTTER}`}>
           <div className={COLUMN}>
             <BookCallCta
               toolId="tax-ticker"

@@ -31,11 +31,11 @@ const RESULTS = [
   },
 ];
 
-/** Figma "Frame 36" (247:497859): left-aligned intro, a gold stat card, a row of result cards that scrolls sideways. */
+/** Figma "Frame 36" (247:497859): left-aligned intro, a teal stat card, a row of result cards that scrolls sideways. */
 export function SavingsSection() {
   return (
     <section
-      className={`relative overflow-hidden bg-white py-[60px] ${GUTTER}`}
+      className={`relative overflow-hidden bg-white py-[calc(60*var(--fx))] ${GUTTER}`}
       aria-labelledby="savings-heading"
       data-testid="section-savings"
     >
@@ -45,10 +45,10 @@ export function SavingsSection() {
         aria-hidden="true"
         width={402}
         height={402}
-        className="pointer-events-none absolute right-[-95px] top-[-46px] hidden size-[402px] lg:block"
+        className="pointer-events-none absolute right-[calc(-95*var(--fx))] top-[calc(-46*var(--fx))] hidden size-[calc(402*var(--fx))] lg:block"
       />
-      <div className={`${COLUMN} relative flex flex-col gap-[60px]`}>
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
+      <div className={`${COLUMN} relative flex flex-col gap-[calc(60*var(--fx))]`}>
+        <div className="flex flex-col gap-[calc(32*var(--fx))] lg:flex-row lg:items-start lg:justify-between">
           <SectionIntro
             id="savings-heading"
             align="left"
@@ -59,36 +59,36 @@ export function SavingsSection() {
               </>
             }
           >
-            <p className="max-w-[988px] text-[#1d2826]">
+            <p className="max-w-[calc(988*var(--fx))] text-[#1d2826]">
               Lesser combines tax expertise from Big Four and elite firms with a fully integrated, AI-powered
               platform. The result: precise returns, proactive planning, and complete visibility. We handle the
               complexity so you don&apos;t have to.
             </p>
           </SectionIntro>
-          <div className="w-fit shrink-0 rounded-[12px] bg-[#ffd979] px-5 py-3 text-[#493a15] shadow-[0_17px_18px_rgba(20,48,33,0.14)] lg:mr-[38px] lg:mt-[166px]">
+          <div className="w-fit shrink-0 rounded-[calc(12*var(--fx))] bg-[#07695c] px-[calc(20*var(--fx))] py-3 text-white shadow-[0_17px_18px_rgba(20,48,33,0.14)] lg:mr-[calc(38*var(--fx))] lg:mt-[calc(166*var(--fx))]">
             <p className="text-[12px] font-extrabold leading-5">Tax savings for 5 of the clients below</p>
             <p className={AMOUNT_48}>$233,200</p>
           </div>
         </div>
       </div>
 
-      <div className={`${COLUMN} relative mt-[60px]`}>
+      <div className={`${COLUMN} relative mt-[calc(60*var(--fx))]`}>
       <ul
-        className="-mx-5 flex snap-x gap-10 overflow-x-auto px-5 pb-4 [scrollbar-width:thin] sm:mx-0 sm:px-0"
+        className="-mx-[calc(20*var(--fx))] flex snap-x gap-[calc(40*var(--fx))] overflow-x-auto px-[calc(20*var(--fx))] pb-4 [scrollbar-width:thin] sm:mx-0 sm:px-0"
         aria-label="Client results"
       >
         {RESULTS.map((r, i) => (
           <li
             key={i}
-            className="flex w-[348px] shrink-0 snap-start flex-col overflow-hidden rounded-[20px] border border-[#eee] bg-[#fafafa] lg:w-[420px]"
+            className="flex w-[calc(348*var(--fx))] shrink-0 snap-start flex-col overflow-hidden rounded-[calc(20*var(--fx))] border border-[#eee] bg-[#fafafa] lg:w-[calc(420*var(--fx))]"
           >
-            <p className="flex items-baseline gap-2 border-b-2 border-dashed border-[#eee] p-8 text-[#059669]">
+            <p className="flex items-baseline gap-2 border-b-2 border-dashed border-[#eee] p-[calc(32*var(--fx))] text-[#059669]">
               <span className={AMOUNT_48}>{r.amount}</span>
               <span className="text-[14px] font-extrabold leading-6">/{r.label}</span>
             </p>
-            <div className="flex flex-col gap-8 p-8">
+            <div className="flex flex-col gap-[calc(32*var(--fx))] p-[calc(32*var(--fx))]">
               <p className="text-[14px] font-semibold leading-6 text-[#778491]">Strategies applied</p>
-              <ul className="flex flex-col gap-8">
+              <ul className="flex flex-col gap-[calc(32*var(--fx))]">
                 {r.items.map((t) => (
                   <li key={t} className="flex items-center gap-3 text-[16px] font-semibold leading-8 text-[#1d2826]">
                     <img src={`${IMG}/check-decagram.svg`} alt="" width={24} height={24} className="size-6 shrink-0" />

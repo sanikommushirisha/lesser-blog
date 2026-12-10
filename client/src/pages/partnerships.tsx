@@ -15,10 +15,10 @@ import "./business.css";
  * home, business and real estate pages.
  */
 
-const BODY = "text-lg font-medium leading-9";
-const SECTION_PAD = "py-[120px] sm:py-[clamp(72px,6.25vw,120px)]";
-const CARD = "rounded-[24px] border border-[#eee] bg-white p-[clamp(24px,7.27vw,32px)] shadow-[4px_4px_30px_rgba(0,0,0,0.045)]";
-const ICON = "grid size-20 shrink-0 place-items-center rounded-[20px]";
+const BODY = "text-lg lg:text-[length:max(16px,calc(18*var(--fx)))] font-medium leading-9";
+const SECTION_PAD = "py-[calc(120*var(--fx))] sm:py-[clamp(72px,6.25vw,120px)]";
+const CARD = "rounded-[calc(24*var(--fx))] border border-[#eee] bg-white p-[clamp(24px,7.27vw,32px)] shadow-[4px_4px_30px_rgba(0,0,0,0.045)]";
+const ICON = "grid size-[calc(80*var(--fx))] shrink-0 place-items-center rounded-[calc(20*var(--fx))]";
 const ACCENT = "text-[#28a291]";
 const BODY_LINK = "underline decoration-[#28a291]/40 decoration-1 underline-offset-4 transition-colors hover:text-[#07695c]";
 /** The footer's dot texture, on the teal cards. */
@@ -63,7 +63,7 @@ function Receipt() {
       viewBox="0 0 764 656"
       role="img"
       aria-labelledby="partnership-receipt-title"
-      className="block h-auto w-[135%] max-w-none -ml-[33%] font-sans sm:mx-auto sm:w-full sm:max-w-[560px] lg:max-w-none"
+      className="block h-auto w-[135%] max-w-none -ml-[33%] font-sans sm:mx-auto sm:w-full sm:max-w-[calc(560*var(--fx))] lg:max-w-none"
       data-testid="img-partnership-receipt"
     >
       <title id="partnership-receipt-title">
@@ -127,19 +127,19 @@ function Receipt() {
 
 function HeroSection() {
   return (
-    <section className="business-hero mx-auto grid w-full max-w-[1920px] items-center" aria-labelledby="partnerships-hero-heading" data-testid="section-partnerships-hero">
-      <div className="hero-fade-up flex flex-col items-center gap-8 px-5 text-center sm:px-8 lg:items-start lg:pl-12 lg:pr-0 lg:text-left 2xl:pl-[120px]">
+    <section className="business-hero mx-auto grid w-full items-center" aria-labelledby="partnerships-hero-heading" data-testid="section-partnerships-hero">
+      <div className="hero-fade-up flex flex-col items-center gap-[calc(32*var(--fx))] px-[calc(20*var(--fx))] text-center sm:px-[calc(32*var(--fx))] lg:items-start lg:pl-[calc(120*var(--fx))] lg:pr-0 lg:text-left">
         <h1 id="partnerships-hero-heading" className={`${H1} text-[#1d2826]`} data-testid="text-partnerships-hero-heading">
           Partnership Tax Filing
         </h1>
-        <p className={`${BODY} max-w-[810px]`} data-testid="text-partnerships-hero-subheading">
+        <p className={`${BODY} max-w-[calc(810*var(--fx))]`} data-testid="text-partnerships-hero-subheading">
           Thousands of real estate investors already file their partnership returns with Lesser. Form 1065 + K-1s, CPA-reviewed,{" "}
           <strong className={`font-extrabold ${ACCENT}`}>$100 per entity.</strong> Join them.
         </p>
-        <TalkToExpertButton className="mt-7" testId="button-partnerships-hero-cta" />
+        <TalkToExpertButton className="mt-[calc(28*var(--fx))]" testId="button-partnerships-hero-cta" />
       </div>
       {/* On phones the receipt is zoomed onto the paper so its lines stay readable. */}
-      <div className="w-full overflow-hidden px-5 sm:px-8 lg:overflow-visible lg:px-0">
+      <div className="w-full overflow-hidden px-[calc(20*var(--fx))] sm:px-[calc(32*var(--fx))] lg:overflow-visible lg:px-0">
         <Receipt />
       </div>
     </section>
@@ -149,24 +149,24 @@ function HeroSection() {
 /* ------------------------------------------------- who files Form 1065 */
 
 function Arrow() {
-  return <ArrowDown className="my-5 size-5" aria-hidden="true" />;
+  return <ArrowDown className="my-[calc(20*var(--fx))] size-5" aria-hidden="true" />;
 }
 
 function K1Card() {
   return (
     <figure
-      className="flex flex-col items-center rounded-[32px] bg-[#07695c] p-[clamp(20px,5.45vw,32px)] text-center text-white"
+      className="flex flex-col items-center rounded-[calc(32*var(--fx))] bg-[#07695c] p-[clamp(20px,5.45vw,32px)] text-center text-white"
       style={DOTS}
       aria-label="How Form 1065 and Schedule K-1s flow from a partnership to its partners"
       data-testid="card-partnerships-k1-flow"
     >
-      <span className="grid size-20 place-items-center rounded-full bg-white/10">
-        <Users className="size-8" aria-hidden="true" />
+      <span className="grid size-[calc(80*var(--fx))] place-items-center rounded-full bg-white/10">
+        <Users className="size-[calc(32*var(--fx))]" aria-hidden="true" />
       </span>
-      <p className="mt-8 text-xl font-extrabold leading-9">Partnership/Multi-member LLC</p>
+      <p className="mt-[calc(32*var(--fx))] text-xl lg:text-[length:max(16px,calc(20*var(--fx)))] font-extrabold leading-9">Partnership/Multi-member LLC</p>
       <p className={`mt-2 ${BODY}`}>Files form 1065 with the IRS</p>
       <Arrow />
-      <p className="inline-flex items-center gap-2 rounded-full bg-[#ffd979] px-5 py-1 text-sm font-extrabold leading-6 text-[#1d2826]">
+      <p className="inline-flex items-center gap-2 rounded-full bg-[#ffd979] px-[calc(20*var(--fx))] py-1 text-sm font-extrabold leading-6 text-[#1d2826]">
         <FileCheck className="size-4" aria-hidden="true" />
         Generates Schedule K-1s
       </p>
@@ -177,13 +177,13 @@ function K1Card() {
             <span className="grid size-[clamp(56px,4.17vw,80px)] place-items-center rounded-full bg-white/10">
               <User className="size-[clamp(24px,1.67vw,32px)]" aria-hidden="true" />
             </span>
-            <p className="mt-[clamp(20px,2.08vw,40px)] text-base font-extrabold leading-8 sm:text-xl sm:leading-9">Partner {n}</p>
-            <p className="mt-2 text-sm font-medium leading-6 sm:text-lg sm:leading-9">Receives K-1</p>
+            <p className="mt-[clamp(20px,2.08vw,40px)] text-base font-extrabold leading-8 sm:text-xl lg:text-[length:max(16px,calc(20*var(--fx)))] sm:leading-9">Partner {n}</p>
+            <p className="mt-2 text-sm font-medium leading-6 sm:text-lg lg:text-[length:max(16px,calc(18*var(--fx)))] sm:leading-9">Receives K-1</p>
           </li>
         ))}
       </ul>
       <Arrow />
-      <p className="text-lg font-extrabold leading-8">Reports their share on individual tax returns</p>
+      <p className="text-lg lg:text-[length:max(16px,calc(18*var(--fx)))] font-extrabold leading-8">Reports their share on individual tax returns</p>
     </figure>
   );
 }
@@ -199,19 +199,19 @@ function Form1065Section() {
   const shown = facts.filter((fact) => fact.label !== "Lesser Tax price");
   return (
     <section className={`${GUTTER} ${SECTION_PAD}`} aria-labelledby="partnerships-1065-heading" data-testid="section-partnerships-form-1065">
-      <div className={`${COLUMN} flex flex-col gap-[60px]`}>
-        <div className="grid items-start gap-[60px] lg:grid-cols-[minmax(0,929fr)_minmax(0,751fr)] lg:gap-0">
+      <div className={`${COLUMN} flex flex-col gap-[calc(60*var(--fx))]`}>
+        <div className="grid items-start gap-[calc(60*var(--fx))] lg:grid-cols-[minmax(0,929fr)_minmax(0,751fr)] lg:gap-0">
           <div className="flex flex-col gap-[clamp(40px,4.17vw,80px)] lg:pr-[clamp(32px,4.17vw,80px)]">
-            <div className="flex flex-col gap-5">
+            <div className="flex flex-col gap-[calc(20*var(--fx))]">
               <h2 id="partnerships-1065-heading" className={`${H2} text-[#1d2826]`}>Who has to file Form 1065, and what are K-1s?</h2>
               <p className={BODY} data-testid="text-partnerships-quick-answer">
                 Every partnership, including a <a href="/business/realestate" className={BODY_LINK}>multi-member LLC</a> taxed as a partnership, files Form 1065 for every year it has income, deductions or credits. The return issues a Schedule K-1 to each partner showing their share of income, deductions and credits, which partners report on their own returns. Lesser Tax prepares Form 1065 and all K-1s for{" "}
                 <strong className={`font-extrabold ${ACCENT}`}>$100 per entity,</strong> CPA-reviewed.
               </p>
             </div>
-            <dl className="grid gap-8 sm:grid-cols-3">
+            <dl className="grid gap-[calc(32*var(--fx))] sm:grid-cols-3">
               {shown.map(({ label, value }) => (
-                <div key={label} className="flex flex-col gap-5">
+                <div key={label} className="flex flex-col gap-[calc(20*var(--fx))]">
                   <dt className="text-base font-semibold leading-6 text-[#778491]">{label}</dt>
                   <dd className={BODY}>{factValues[label] ?? value}</dd>
                 </div>
@@ -261,7 +261,7 @@ function StatusBadge({ state }: { state: (typeof reviewSteps)[number]["state"] }
 
 function ReviewProgressCard() {
   return (
-    <figure className="flex w-full flex-col gap-8" aria-label="Example of a partnership return moving through CPA review, step 2 of 3" data-testid="card-partnerships-review-progress">
+    <figure className="flex w-full flex-col gap-[calc(32*var(--fx))]" aria-label="Example of a partnership return moving through CPA review, step 2 of 3" data-testid="card-partnerships-review-progress">
       <div className="flex flex-col gap-3">
         <div className="flex items-end justify-between text-base">
           <span className="font-medium text-[#778491]">Progress</span>
@@ -276,18 +276,18 @@ function ReviewProgressCard() {
       <ol className="flex flex-col">
         {reviewSteps.map(({ title, detail, state }, index) => (
           <li key={title} className="flex flex-col">
-            {index > 0 && <span className="ml-[clamp(36px,3.1vw,46px)] h-10 border-l-2 border-dotted border-[#28a291]" aria-hidden="true" />}
-            <div className={`flex flex-wrap items-center gap-x-5 gap-y-3 rounded-[20px] px-[clamp(16px,2.6vw,36px)] py-6 sm:flex-nowrap ${state === "active" ? "border border-[#eee] bg-[#fafafa]" : ""}`}>
+            {index > 0 && <span className="ml-[clamp(36px,3.1vw,46px)] h-[calc(40*var(--fx))] border-l-2 border-dotted border-[#28a291]" aria-hidden="true" />}
+            <div className={`flex flex-wrap items-center gap-x-[calc(20*var(--fx))] gap-y-3 rounded-[calc(20*var(--fx))] px-[clamp(16px,2.6vw,36px)] py-[calc(24*var(--fx))] sm:flex-nowrap ${state === "active" ? "border border-[#eee] bg-[#fafafa]" : ""}`}>
               {state === "active" ? (
                 <span className="grid size-7 shrink-0 place-items-center rounded-full border-[5px] border-[#28a291] bg-white" aria-hidden="true" />
               ) : (
                 <CheckCircle2 className="size-7 shrink-0 fill-[#28a291] text-white" aria-hidden="true" />
               )}
               <div className="min-w-0 flex-1 basis-[calc(100%-3rem)] sm:basis-0">
-                <p className="text-lg font-extrabold leading-8 text-[#1d2826]">{title}</p>
+                <p className="text-lg lg:text-[length:max(16px,calc(18*var(--fx)))] font-extrabold leading-8 text-[#1d2826]">{title}</p>
                 <p className="text-base font-medium leading-7 text-[#778491]">{detail}</p>
               </div>
-              <span className="ml-12 sm:ml-0">
+              <span className="ml-[calc(48*var(--fx))] sm:ml-0">
                 <StatusBadge state={state} />
               </span>
             </div>
@@ -300,9 +300,9 @@ function ReviewProgressCard() {
 
 function CheckList({ className = "" }: { className?: string }) {
   return (
-    <ul className={`flex flex-col gap-8 ${className}`}>
+    <ul className={`flex flex-col gap-[calc(32*var(--fx))] ${className}`}>
       {reviewPoints.map((point) => (
-        <li key={point} className="flex items-center gap-3 text-lg font-bold leading-8 text-[#1d2826]">
+        <li key={point} className="flex items-center gap-3 text-lg lg:text-[length:max(16px,calc(18*var(--fx)))] font-bold leading-8 text-[#1d2826]">
           <CheckCircle2 className="size-6 shrink-0 fill-[#28a291] text-white" aria-hidden="true" />
           {point}
         </li>
@@ -314,7 +314,7 @@ function CheckList({ className = "" }: { className?: string }) {
 function ReviewSection() {
   return (
     <section className={`${GUTTER} ${SECTION_PAD}`} aria-labelledby="partnerships-review-heading" data-testid="section-partnerships-review">
-      <div className={`${COLUMN} grid items-start gap-[60px] lg:grid-cols-[minmax(0,7fr)_minmax(0,8fr)] lg:gap-[clamp(40px,4.17vw,80px)]`}>
+      <div className={`${COLUMN} grid items-start gap-[calc(60*var(--fx))] lg:grid-cols-[minmax(0,7fr)_minmax(0,8fr)] lg:gap-[clamp(40px,4.17vw,80px)]`}>
         <div className="flex flex-col gap-[clamp(40px,4.17vw,80px)]">
           <SectionIntro id="partnerships-review-heading" align="left" title={<>Every return reviewed by <span className={ACCENT}>tax professionals.</span></>}>
             <p>Technology does the heavy lifting. Experienced tax professionals provide the oversight every return deserves.</p>
@@ -331,10 +331,10 @@ function ReviewSection() {
 
 function FeaturesSection() {
   return (
-    <section className={`${GUTTER} pb-[120px] sm:pb-[clamp(72px,6.25vw,120px)]`} aria-labelledby="partnerships-features-heading" data-testid="section-partnerships-features">
-      <div className={`${COLUMN} flex flex-col gap-[60px]`}>
+    <section className={`${GUTTER} pb-[calc(120*var(--fx))] sm:pb-[clamp(72px,6.25vw,120px)]`} aria-labelledby="partnerships-features-heading" data-testid="section-partnerships-features">
+      <div className={`${COLUMN} flex flex-col gap-[calc(60*var(--fx))]`}>
         <SectionIntro id="partnerships-features-heading" title="Trusted by Clients on Google" />
-        <ul className="grid gap-8 lg:grid-cols-3">
+        <ul className="grid gap-[calc(32*var(--fx))] lg:grid-cols-3">
           {features.map(({ icon: Icon, title, description }, index) => {
             const featured = index === 1;
             return (
@@ -344,10 +344,10 @@ function FeaturesSection() {
                 data-testid={`card-partnerships-feature-${index}`}
               >
                 <span className={`${ICON} ${featured ? "bg-white/10 text-white" : "bg-[#ecfffc] text-[#28a291]"}`}>
-                  <Icon className="size-8" aria-hidden="true" />
+                  <Icon className="size-[calc(32*var(--fx))]" aria-hidden="true" />
                 </span>
                 <div className="flex flex-col gap-3">
-                  <h3 className={`${DISPLAY} text-[32px] leading-[1.6] ${featured ? "text-white" : "text-black"}`}>{title}</h3>
+                  <h3 className={`${DISPLAY} text-[length:max(19px,calc(32*var(--fx)))] leading-[1.6] ${featured ? "text-white" : "text-black"}`}>{title}</h3>
                   <p className={BODY}>{description}</p>
                 </div>
               </li>
@@ -365,10 +365,10 @@ function StatCard({ icon: Icon, value, label }: { icon: typeof Banknote; value: 
   return (
     <div className={`${CARD} flex flex-1 flex-col justify-between gap-[clamp(40px,4.17vw,60px)]`}>
       <span className={`${ICON} bg-[#ecfffc] text-[#28a291]`}>
-        <Icon className="size-8" aria-hidden="true" />
+        <Icon className="size-[calc(32*var(--fx))]" aria-hidden="true" />
       </span>
       <div className="flex flex-col gap-3">
-        <p className={`${DISPLAY} text-[60px] leading-[1.2] text-black`}>{value}</p>
+        <p className={`${DISPLAY} text-[length:max(36px,calc(60*var(--fx)))] leading-[1.2] text-black`}>{value}</p>
         <p className={`${BODY} text-[#1d2826]`}>{label}</p>
       </div>
     </div>
@@ -377,41 +377,41 @@ function StatCard({ icon: Icon, value, label }: { icon: typeof Banknote; value: 
 
 function StatsSection() {
   return (
-    <section className={`${GUTTER} pb-[120px] sm:pb-[clamp(72px,6.25vw,120px)]`} aria-labelledby="partnerships-stats-heading" data-testid="section-partnerships-stats">
-      <div className={`${COLUMN} flex flex-col items-center gap-[60px]`}>
+    <section className={`${GUTTER} pb-[calc(120*var(--fx))] sm:pb-[clamp(72px,6.25vw,120px)]`} aria-labelledby="partnerships-stats-heading" data-testid="section-partnerships-stats">
+      <div className={`${COLUMN} flex flex-col items-center gap-[calc(60*var(--fx))]`}>
         <SectionIntro id="partnerships-stats-heading" title={<>Over <span className={ACCENT}>10,000 businesses</span> <br className="max-lg:hidden" />have filed with Lesser</>}>
           <p>From rental property LLCs to investment partnerships, real estate investors trust us to handle their tax returns accurately and affordably.</p>
         </SectionIntro>
-        <ul className="-mt-2 flex flex-col items-start gap-x-12 gap-y-5 sm:flex-row sm:flex-wrap sm:justify-center">
+        <ul className="-mt-2 flex flex-col items-start gap-x-[calc(48*var(--fx))] gap-y-[calc(20*var(--fx))] sm:flex-row sm:flex-wrap sm:justify-center">
           {reviewPoints.map((point) => (
-            <li key={point} className="flex items-center gap-3 text-lg font-bold leading-8 text-[#1d2826]">
+            <li key={point} className="flex items-center gap-3 text-lg lg:text-[length:max(16px,calc(18*var(--fx)))] font-bold leading-8 text-[#1d2826]">
               <CheckCircle2 className="size-6 shrink-0 fill-[#28a291] text-white" aria-hidden="true" />
               {point}
             </li>
           ))}
         </ul>
-        <div className="grid w-full max-w-[1043px] gap-8 md:grid-cols-2">
-          <div className="flex min-h-[clamp(480px,33.2vw,638px)] flex-col justify-between gap-10 rounded-[24px] bg-[#07695c] p-8 text-white">
+        <div className="grid w-full max-w-[calc(1043*var(--fx))] gap-[calc(32*var(--fx))] md:grid-cols-2">
+          <div className="flex min-h-[clamp(480px,33.2vw,638px)] flex-col justify-between gap-[calc(40*var(--fx))] rounded-[calc(24*var(--fx))] bg-[#07695c] p-[calc(32*var(--fx))] text-white">
             <span className={`${ICON} bg-white/10`}>
-              <FileCheck className="size-8" aria-hidden="true" />
+              <FileCheck className="size-[calc(32*var(--fx))]" aria-hidden="true" />
             </span>
             <div className="flex flex-col gap-[clamp(32px,3.1vw,60px)]">
-              <div className="flex h-[211px] items-end gap-[14px]" aria-hidden="true">
+              <div className="flex h-[calc(211*var(--fx))] items-end gap-[calc(14*var(--fx))]" aria-hidden="true">
                 {bars.map((height, index) => (
                   <span
                     key={index}
-                    className={`flex-1 rounded-[12px] ${index === bars.length - 1 ? "bg-[#28a291]" : "bg-white/10"}`}
+                    className={`flex-1 rounded-[calc(12*var(--fx))] ${index === bars.length - 1 ? "bg-[#28a291]" : "bg-white/10"}`}
                     style={{ height }}
                   />
                 ))}
               </div>
               <div className="flex flex-col gap-3">
-                <p className={`${DISPLAY} text-[60px] leading-[1.2]`}>10000+</p>
+                <p className={`${DISPLAY} text-[length:max(36px,calc(60*var(--fx)))] leading-[1.2]`}>10000+</p>
                 <p className={BODY}>Returns filed</p>
               </div>
             </div>
           </div>
-          <div className="flex flex-col gap-8">
+          <div className="flex flex-col gap-[calc(32*var(--fx))]">
             <StatCard icon={Banknote} value="$100" label="per entity" />
             <StatCard icon={AlarmClockCheck} value="24 hrs" label="Avg turnaround" />
           </div>
@@ -435,7 +435,7 @@ export default function PartnershipsPage() {
         <ReviewSection />
         <FeaturesSection />
         <StatsSection />
-        <section className={`${GUTTER} pb-[120px] pt-[60px]`} aria-labelledby="partnerships-deadline-heading" data-testid="section-partnerships-deadline">
+        <section className={`${GUTTER} pb-[calc(120*var(--fx))] pt-[calc(60*var(--fx))]`} aria-labelledby="partnerships-deadline-heading" data-testid="section-partnerships-deadline">
           <FilingDeadlinePanel headingId="partnerships-deadline-heading" buttonTestId="button-partnerships-deadline-cta" buttonLabel="Start your return" />
         </section>
       </main>

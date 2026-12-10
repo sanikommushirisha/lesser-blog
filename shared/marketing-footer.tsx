@@ -35,10 +35,10 @@ export function MarketingFooter({
     LinkedIn: images.linkedin,
   };
   return (
-    <footer className={`bg-[#1d2826] ${stackOnMobile ? "py-[120px] sm:py-[clamp(60px,6.25vw,120px)]" : "py-[clamp(60px,6.25vw,120px)]"} ${gutterClassName}`} data-testid="section-footer">
-      <div className="mx-auto flex w-full max-w-[1680px] flex-col gap-[clamp(48px,4.2vw,80px)]">
+    <footer className={`bg-[#1d2826] ${stackOnMobile ? "py-[calc(120*var(--fx))] sm:py-[clamp(60px,6.25vw,120px)]" : "py-[clamp(60px,6.25vw,120px)]"} ${gutterClassName}`} data-testid="section-footer">
+      <div className="mx-auto flex w-full flex-col gap-[clamp(48px,4.2vw,80px)]">
         <div
-          className={`relative flex flex-col items-center justify-center gap-5 overflow-hidden rounded-[32px] bg-[#07695c] px-8 text-center ${stackOnMobile ? "py-[120px] sm:py-[clamp(60px,6.25vw,120px)]" : "py-[clamp(60px,6.25vw,120px)]"}`}
+          className={`relative flex flex-col items-center justify-center gap-[calc(20*var(--fx))] overflow-hidden rounded-[calc(32*var(--fx))] bg-[#07695c] px-[calc(32*var(--fx))] text-center ${stackOnMobile ? "py-[calc(120*var(--fx))] sm:py-[clamp(60px,6.25vw,120px)]" : "py-[clamp(60px,6.25vw,120px)]"}`}
           style={{
             backgroundImage: "radial-gradient(rgba(255,255,255,0.04) 2px, transparent 2px)",
             backgroundSize: "8px 8px",
@@ -51,14 +51,14 @@ export function MarketingFooter({
             height={1280}
             loading="lazy"
             aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-1/2 h-[1280px] w-[1360px] max-w-none -translate-x-1/2 -translate-y-1/2"
+            className="pointer-events-none absolute left-1/2 top-1/2 h-[calc(1280*var(--fx))] w-[calc(1360*var(--fx))] max-w-none -translate-x-1/2 -translate-y-1/2"
           />
           <p className={`relative ${titleClassName} text-white ${stackOnMobile ? "sm:[text-wrap:balance]" : "[text-wrap:balance]"}`}>
             {FOOTER_CONTACT.tagline}
           </p>
           <a
             href={FOOTER_CTA.href}
-            className="relative inline-flex h-[52px] items-center gap-2 rounded-[99px] bg-white px-10 text-[14px] font-extrabold leading-6 text-[#07695c] transition-colors hover:bg-white/90"
+            className="relative inline-flex h-[max(40px,calc(52*var(--fx)))] items-center gap-2 rounded-[calc(99*var(--fx))] bg-white px-[calc(40*var(--fx))] text-[14px] font-extrabold leading-6 text-[#07695c] transition-colors hover:bg-white/90"
             data-testid="button-footer-cta"
           >
             {FOOTER_CTA.label}
@@ -66,9 +66,9 @@ export function MarketingFooter({
           </a>
         </div>
 
-        <div className={`grid gap-x-8 gap-y-12 lg:grid-cols-4 ${stackOnMobile ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-2"}`}>
+        <div className={`grid gap-x-[calc(32*var(--fx))] gap-y-[calc(48*var(--fx))] lg:grid-cols-4 ${stackOnMobile ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-2"}`}>
           {FOOTER_COLUMNS.map((col) => (
-            <nav key={col.heading} aria-label={col.heading} className="flex flex-col gap-5">
+            <nav key={col.heading} aria-label={col.heading} className="flex flex-col gap-[calc(20*var(--fx))]">
               <p className={HEADING}>{col.heading}</p>
               <ul className="flex flex-col gap-4">
                 {col.links.map((l) => (
@@ -83,20 +83,20 @@ export function MarketingFooter({
           ))}
         </div>
 
-        <address className="grid grid-cols-1 gap-x-8 gap-y-8 not-italic sm:grid-cols-2 lg:grid-cols-4">
-          <div className="flex flex-col gap-5">
+        <address className="grid grid-cols-1 gap-x-[calc(32*var(--fx))] gap-y-[calc(32*var(--fx))] not-italic sm:grid-cols-2 lg:grid-cols-4">
+          <div className="flex flex-col gap-[calc(20*var(--fx))]">
             <p className={HEADING}>Address</p>
             <p className="text-[14px] font-medium leading-6 text-white">
               {FOOTER_CONTACT.company} {FOOTER_CONTACT.address}
             </p>
           </div>
-          <div className="flex flex-col gap-5">
+          <div className="flex flex-col gap-[calc(20*var(--fx))]">
             <p className={HEADING}>Email</p>
             <a href={`mailto:${FOOTER_CONTACT.email}`} className={`${LINK} text-[14px] leading-6`} data-testid="link-footer-email">
               {FOOTER_CONTACT.email}
             </a>
           </div>
-          <div className="flex flex-col gap-5">
+          <div className="flex flex-col gap-[calc(20*var(--fx))]">
             <p className={HEADING}>Whatsapp</p>
             <a
               href={FOOTER_CONTACT.whatsappHref}
@@ -107,7 +107,7 @@ export function MarketingFooter({
               {whatsappNumber(FOOTER_CONTACT.whatsappHref)}
             </a>
           </div>
-          <div className="flex flex-col gap-5">
+          <div className="flex flex-col gap-[calc(20*var(--fx))]">
             <p className={HEADING}>Follow us</p>
             <div className="flex items-center gap-4">
               {FOOTER_SOCIALS.map((s) => (
@@ -140,7 +140,7 @@ export function MarketingFooter({
             width={170}
             height={40}
             loading="lazy"
-            className="h-10 w-auto"
+            className="h-[calc(40*var(--fx))] w-auto"
             data-testid="img-footer-logo"
           />
         </a>

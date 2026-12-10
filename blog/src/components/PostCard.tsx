@@ -21,7 +21,7 @@ const FEATURED_TITLE =
 function TopicChip({ post }: { post: PostListItem }) {
   if (!post.category) return null
   return (
-    <span className="rounded-full bg-[#ecfffc] px-4 py-1 text-xs font-extrabold text-[#167c6e] lg:px-5 lg:text-sm lg:leading-6">
+    <span className="rounded-full bg-[#ecfffc] px-4 py-1 text-xs font-extrabold text-[#167c6e] lg:px-[calc(20*var(--fx))] lg:text-sm lg:leading-6">
       {post.category.title}
     </span>
   )
@@ -49,8 +49,8 @@ export function PostCard({ post, hidden = false }: { post: PostListItem; hidden?
 
   return (
     <li hidden={hidden}>
-      <Link to={`/${post.slug}`} className={`group flex h-full flex-col rounded-[20px] ${focusRing}`}>
-        <div className="relative overflow-hidden rounded-[20px]">
+      <Link to={`/${post.slug}`} className={`group flex h-full flex-col rounded-[calc(20*var(--fx))] ${focusRing}`}>
+        <div className="relative overflow-hidden rounded-[calc(20*var(--fx))]">
           {cover ? (
             <img
               src={cover}
@@ -92,9 +92,9 @@ export function FeaturedPostCard({ post }: { post: PostListItem }) {
   return (
     <Link
       to={`/${post.slug}`}
-      className={`group grid gap-[clamp(26px,3.125vw,60px)] rounded-[20px] lg:grid-cols-2 lg:items-center ${focusRing}`}
+      className={`group grid gap-[clamp(26px,3.125vw,60px)] rounded-[calc(20*var(--fx))] lg:grid-cols-2 lg:items-center ${focusRing}`}
     >
-      <div className="relative overflow-hidden rounded-[20px]">
+      <div className="relative overflow-hidden rounded-[calc(20*var(--fx))]">
         {cover ? (
           <img
             src={cover}
@@ -108,7 +108,7 @@ export function FeaturedPostCard({ post }: { post: PostListItem }) {
           <div className="aspect-[4/3] w-full bg-secondary lg:aspect-[810/754]" aria-hidden="true" />
         )}
       </div>
-      <div className="flex max-w-[754px] flex-col gap-[clamp(16px,1.667vw,32px)]">
+      <div className="flex max-w-[calc(754*var(--fx))] flex-col gap-[clamp(16px,1.667vw,32px)]">
         <MetaRow post={post} />
         <h2 className={`!text-black transition-colors group-hover:!text-primary ${FEATURED_TITLE}`}>{post.title}</h2>
         {post.excerpt && (

@@ -22,11 +22,11 @@ export function LesserVsCpaSection({
 }) {
   return (
     <section className={`${GUTTER} bg-[#1d2826] text-white ${className}`} aria-labelledby={headingId} data-testid={testId}>
-      <div className={`${COLUMN} flex flex-col items-center gap-[60px]`}>
+      <div className={`${COLUMN} flex flex-col items-center gap-[calc(60*var(--fx))]`}>
         <SectionIntro id={headingId} titleClassName="text-white" title={<><span className="text-[#00ffdd]">Lesser</span> vs Traditional CPA</>}>
-          <p className="text-lg font-medium leading-9">See why thousands of businesses are switching.</p>
+          <p className="text-lg lg:text-[length:max(16px,calc(18*var(--fx)))] font-medium leading-9">See why thousands of businesses are switching.</p>
         </SectionIntro>
-        <div className="w-full max-w-[1110px] overflow-hidden rounded-[20px] bg-[#25312f]">
+        <div className="w-full max-w-[calc(1110*var(--fx))] overflow-hidden rounded-[calc(20*var(--fx))] bg-[#25312f]">
           <table className="w-full table-fixed border-collapse text-center">
             <colgroup>
               <col className="w-[34%] sm:w-[27%] md:w-[24%]" />
@@ -34,7 +34,7 @@ export function LesserVsCpaSection({
               <col />
             </colgroup>
             <thead>
-              <tr className="h-[72px] border-b border-white/10">
+              <tr className="h-[calc(72*var(--fx))] border-b border-white/10">
                 <th scope="col"><span className="sr-only">Feature</span></th>
                 <th scope="col" className="bg-[#07695c] px-2">
                   <img src={`${IMG}/lesser-logo-white.webp`} alt="Lesser" width={86} height={20} loading="lazy" className="mx-auto h-auto" />

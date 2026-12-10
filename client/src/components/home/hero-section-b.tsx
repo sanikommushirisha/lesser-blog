@@ -20,18 +20,18 @@ export function HeroSectionB() {
   return (
     <>
       <section
-        className={`relative overflow-hidden bg-white pb-12 pt-[120px] lg:pb-[21.04%] lg:pt-[12.5%] ${GUTTER}`}
+        className={`relative overflow-hidden bg-white pb-[calc(48*var(--fx))] pt-[calc(120*var(--fx))] lg:pb-[21.04%] lg:pt-[12.5%] ${GUTTER}`}
         data-testid="section-hero-b"
       >
         <HeroBackground />
-        <div className="relative mx-auto flex w-full max-w-[1680px] flex-col items-center gap-[clamp(20px,1.67vw,32px)] text-center">
+        <div className="relative mx-auto flex w-full flex-col items-center gap-[clamp(20px,1.67vw,32px)] text-center">
           <p
             role="heading"
             aria-level={1}
-            className={`hero-fade-up ${H1} max-w-[1260px] text-[#1d2826]`}
+            className={`hero-fade-up ${H1} max-w-[calc(1260*var(--fx))] text-[#1d2826]`}
             data-testid="text-hero-heading-b"
           >
-            Tax Filing and Planning for <span className="text-[#28a291] sm:block">NRIs in the US</span>
+            Tax Filing and Planning for <span className="text-[#28a291] sm:block">business owners</span>
           </p>
           <p
             className="hero-fade-up text-[16px] font-bold leading-8 text-[#1d2826]"
@@ -49,7 +49,7 @@ export function HeroSectionB() {
       {/* Figma "Frame 140" (445:131092): 1680 x 768 screenshot in a 10px translucent frame, bottom faded by "Layer Blur". */}
       <div className={`relative z-10 overflow-hidden lg:-mt-[15.625%] ${GUTTER}`} data-testid="hero-dashboard">
         <div className={`${COLUMN} relative`}>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[12px] border-4 border-black/10 sm:aspect-[1680/768] sm:rounded-[20px] sm:border-[10px]">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[calc(12*var(--fx))] border-4 border-black/10 sm:aspect-[1680/768] sm:rounded-[calc(20*var(--fx))] sm:border-[10px]">
             <img
               src={`${IMG}/hero-dashboard.webp`}
               alt="The Lesser client portal home screen: a CPA match in progress, a three-step checklist and four tax services"

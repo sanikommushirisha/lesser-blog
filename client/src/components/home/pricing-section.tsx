@@ -36,7 +36,7 @@ const PLANS = [
   {
     name: "Private Client",
     price: 999,
-    subtitle: "NRI individuals in the US who need proactive strategy",
+    subtitle: "Founders, investors & business owners who need proactive strategy",
     features: [
       "Everything in premium",
       "Quarterly CPA Strategy Calls",
@@ -53,11 +53,11 @@ export function PricingSection() {
   return (
     <section
       id="pricing"
-      className={`bg-white pb-[60px] pt-[clamp(80px,6.25vw,120px)] ${GUTTER}`}
+      className={`bg-white pb-[calc(60*var(--fx))] pt-[clamp(80px,6.25vw,120px)] ${GUTTER}`}
       aria-labelledby="pricing-heading"
       data-testid="section-pricing"
     >
-      <div className={`${COLUMN} flex flex-col gap-[60px]`}>
+      <div className={`${COLUMN} flex flex-col gap-[calc(60*var(--fx))]`}>
         <SectionIntro
           id="pricing-heading"
           titleClassName="text-black"
@@ -73,24 +73,24 @@ export function PricingSection() {
           </p>
         </SectionIntro>
 
-        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-3">
+        <div className="grid grid-cols-1 items-start gap-[calc(40*var(--fx))] lg:grid-cols-3">
           {PLANS.map((p) => {
             const teal = !!p.featured;
             return (
               <div
                 key={p.name}
-                className={`flex flex-col gap-8 rounded-[20px] p-8 ${
+                className={`flex flex-col gap-[calc(32*var(--fx))] rounded-[calc(20*var(--fx))] p-[calc(32*var(--fx))] ${
                   teal
                     ? "bg-[#07695c] text-white shadow-[4px_4px_30px_rgba(0,0,0,0.2)]"
-                    : "border border-[#eee] bg-white text-[#1d2826] shadow-[4px_4px_30px_rgba(0,0,0,0.05)] lg:mt-[60px]"
+                    : "border border-[#eee] bg-white text-[#1d2826] shadow-[4px_4px_30px_rgba(0,0,0,0.05)] lg:mt-[calc(60*var(--fx))]"
                 }`}
                 data-testid={`card-plan-${p.price}`}
               >
-                <div className="flex flex-col gap-5">
+                <div className="flex flex-col gap-[calc(20*var(--fx))]">
                   <div className="flex items-center justify-between gap-3">
                     <h3 className={`${H3_32} ${teal ? "text-white" : "text-[#1d2826]"}`}>{p.name}</h3>
                     {teal && (
-                      <span className="shrink-0 rounded-[99px] bg-[#ffd979] px-5 py-1 text-[14px] font-extrabold leading-6 text-[#1d2826]">
+                      <span className="shrink-0 rounded-[calc(99*var(--fx))] bg-[#ffd979] px-[calc(20*var(--fx))] py-1 text-[14px] font-extrabold leading-6 text-[#1d2826]">
                         Most popular
                       </span>
                     )}
@@ -103,9 +103,9 @@ export function PricingSection() {
                   <span className={PRICE_60}>
                     ${p.price}
                   </span>
-                  <span className="text-[20px] font-semibold leading-9">/yr</span>
+                  <span className="text-[length:max(16px,calc(20*var(--fx)))] font-semibold leading-9">/yr</span>
                 </p>
-                <ul className="flex flex-col gap-8">
+                <ul className="flex flex-col gap-[calc(32*var(--fx))]">
                   {p.features.map((f) => (
                     <li key={f} className="flex items-center gap-2 text-[16px] font-semibold leading-8">
                       <img

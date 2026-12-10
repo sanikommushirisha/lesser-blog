@@ -54,11 +54,11 @@ export function HeroBackground() {
         aria-hidden="true"
         width={1920}
         height={1315}
-        className="pointer-events-none absolute left-1/2 top-[-235px] h-[1315px] w-[1920px] max-w-none -translate-x-1/2 max-sm:ml-[70px] lg:hidden"
+        className="pointer-events-none absolute left-1/2 top-[calc(-235*var(--fx))] h-[calc(1315*var(--fx))] w-[calc(1920*var(--fx))] max-w-none -translate-x-1/2 max-sm:ml-[calc(70*var(--fx))] lg:hidden"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-0 hidden aspect-[1920/1080] w-full max-w-[1920px] -translate-x-1/2 overflow-hidden lg:block"
+        className="pointer-events-none absolute left-1/2 top-0 hidden aspect-[1920/1080] w-full -translate-x-1/2 overflow-hidden lg:block"
         style={canvas}
         data-testid="hero-stripes"
       >

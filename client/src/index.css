@@ -2,6 +2,17 @@
 @tailwind components;
 @tailwind utilities;
 
+/* "Figma pixel". The redesigned pages are drawn at 1920px wide, with sizes in
+   Figma pixels. From 1024px up one Figma pixel is 1/1920 of the screen width
+   (no upper limit, so there is no maximum width and the side margins stay the
+   same share of the screen on every size), so a laptop or a large monitor shows
+   the same picture as the 1920 frame, only smaller or larger. Below 1024px it stays 1px: phones and tablets are unchanged.
+   Use it as calc(N * var(--fx)); text gets a floor so it stays readable. */
+:root { --fx: 1px; }
+@media (min-width: 1024px) {
+  :root { --fx: max(0.5px, calc(100vw / 1920)); }
+}
+
 /* Parafina Trial Bold S: the display face of the Figma home page (every
    title and price). The file is a Latin subset converted from the OTF the
    design team supplied. It has no "$", "%" or straight apostrophe, so those
@@ -18,6 +29,7 @@
    HSL triples below are exact conversions of the brand hexes (verified by
    round-tripping back to hex), NOT the approximations printed in the
    theme-transfer guide. See docs/THEME.md for the two corrections. */
+
 :root {
   --button-outline: rgba(0,0,0, .10);
   --badge-outline: rgba(0,0,0, .05);

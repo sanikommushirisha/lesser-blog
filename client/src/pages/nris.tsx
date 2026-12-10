@@ -193,7 +193,7 @@ const audiences = [
 function HeroSection() {
   return (
     <section className={GUTTER} aria-labelledby="nri-hero-heading" data-testid="section-nri-hero">
-      <div className={`${COLUMN} nris-hero grid items-center gap-10 pb-16 pt-28 lg:gap-0 lg:py-20`}>
+      <div className={`${COLUMN} nris-hero grid items-center gap-[calc(40*var(--fx))] pb-[calc(64*var(--fx))] pt-[calc(112*var(--fx))] lg:gap-0 lg:py-[calc(80*var(--fx))]`}>
         <div className="flex flex-col items-start gap-[clamp(28px,3.125vw,60px)]">
           <div className="flex flex-col gap-[clamp(16px,1.67vw,32px)]">
             <h1 id="nri-hero-heading" className={`${TITLE} text-[clamp(40px,4.17vw,80px)] leading-[1.3]`}>
@@ -215,7 +215,7 @@ function HeroSection() {
           width={1359}
           height={1158}
           {...{ fetchpriority: "high" }}
-          className="mx-auto h-auto w-full max-w-[819px]"
+          className="mx-auto h-auto w-full max-w-[calc(819*var(--fx))]"
         />
       </div>
     </section>
@@ -226,16 +226,16 @@ function TaxFilingSection() {
   const { id, question, answer, facts, factsCaption, sources } = QUICK_ANSWERS.nri;
 
   return (
-    <section className={`${GUTTER} pb-[60px]`} aria-labelledby={`${id}-heading`} data-testid={`section-${id}`}>
+    <section className={`${GUTTER} pb-[calc(60*var(--fx))]`} aria-labelledby={`${id}-heading`} data-testid={`section-${id}`}>
       <div className={`${COLUMN} flex flex-col gap-[clamp(32px,3.125vw,60px)]`}>
-        <div className="mx-auto flex max-w-[1504px] flex-col items-center gap-5 text-center">
-          <h2 id={`${id}-heading`} className={`${H2} max-w-[1114px] text-[#1d2826]`}>{question}</h2>
+        <div className="mx-auto flex max-w-[calc(1504*var(--fx))] flex-col items-center gap-[calc(20*var(--fx))] text-center">
+          <h2 id={`${id}-heading`} className={`${H2} max-w-[calc(1114*var(--fx))] text-[#1d2826]`}>{question}</h2>
           <p className={BODY}>{answer}</p>
         </div>
-        <dl aria-label={factsCaption} className="grid gap-px overflow-hidden rounded-[24px] bg-[#eeeeee] sm:grid-cols-2 xl:grid-cols-4">
+        <dl aria-label={factsCaption} className="grid gap-px overflow-hidden rounded-[calc(24*var(--fx))] bg-[#eeeeee] sm:grid-cols-2 xl:grid-cols-4">
           {facts.map(({ label, value }) => (
             <div key={label} className="bg-[#f6f6f6] p-[clamp(20px,1.67vw,32px)]">
-              <dt className={`flex items-center gap-3 ${DISPLAY} text-[clamp(24px,1.67vw,32px)] leading-tight text-[#167c6e] xl:min-h-16`}>
+              <dt className={`flex items-center gap-3 ${DISPLAY} text-[clamp(24px,1.67vw,32px)] leading-tight text-[#167c6e] xl:min-h-[calc(64*var(--fx))]`}>
                 <img src={`${ASSETS}/file-check.svg`} alt="" width={32} height={32} className="shrink-0" />
                 {label}
               </dt>
@@ -243,8 +243,8 @@ function TaxFilingSection() {
             </div>
           ))}
         </dl>
-        <div className="flex flex-wrap items-baseline justify-between gap-x-5 gap-y-2 text-sm leading-7">
-          <p className="flex flex-wrap items-center gap-x-5 gap-y-2 font-semibold">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-[calc(20*var(--fx))] gap-y-2 text-sm leading-7">
+          <p className="flex flex-wrap items-center gap-x-[calc(20*var(--fx))] gap-y-2 font-semibold">
             <span className="font-extrabold">Official sources:</span>
             {sources.map(({ label, href }) => (
               <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-[#2066a4] hover:underline">
@@ -265,7 +265,7 @@ function BridgeSection() {
     <section className={`${GUTTER} py-[clamp(48px,3.125vw,60px)]`} aria-labelledby="nri-bridge-heading" data-testid="section-why-nris">
       <div className={`${COLUMN} grid items-center gap-[clamp(32px,8.44vw,162px)] lg:grid-cols-[minmax(0,866fr)_minmax(0,652fr)]`}>
         <div className="flex flex-col items-start gap-[clamp(16px,1.67vw,32px)]">
-          <p className="inline-flex items-center gap-2 rounded-full bg-[#ecfffc] px-5 py-1 text-sm font-bold text-[#167c6e]">
+          <p className="inline-flex items-center gap-2 rounded-full bg-[#ecfffc] px-[calc(20*var(--fx))] py-1 text-sm font-bold text-[#167c6e]">
             <Zap className="size-4 fill-current" aria-hidden="true" />
             Why NRIs Need Specialized Help
           </p>
@@ -281,28 +281,28 @@ function BridgeSection() {
           </ul>
         </div>
 
-        <div className="nris-bridge flex flex-col gap-8 rounded-[32px] p-[clamp(22px,1.67vw,32px)] text-white">
+        <div className="nris-bridge flex flex-col gap-[calc(32*var(--fx))] rounded-[calc(32*var(--fx))] p-[clamp(22px,1.67vw,32px)] text-white">
           <p className="text-sm font-bold text-[#02e1c3]">The lesser bridge</p>
           <div className="relative flex h-[clamp(135px,10vw,192px)] items-end justify-between" aria-hidden="true">
-            <svg className="absolute inset-x-0 bottom-6 h-[80%] w-full px-5" viewBox="0 0 520 115" preserveAspectRatio="none" fill="none">
+            <svg className="absolute inset-x-0 bottom-[calc(24*var(--fx))] h-[80%] w-full px-[calc(20*var(--fx))]" viewBox="0 0 520 115" preserveAspectRatio="none" fill="none">
               <path d="M8 109 Q260 -94 512 109" stroke="#ffd979" strokeWidth="3" strokeDasharray="6 6" />
             </svg>
-            <span className="absolute left-1/2 top-0 -translate-x-1/2 rounded-full bg-[#ffd979] px-5 py-1 text-sm font-extrabold text-[#1d2826]">Lesser</span>
-            <span className="relative grid size-12 place-items-center rounded-[20px] bg-white text-sm font-extrabold text-[#1d2826] sm:size-[60px]">US</span>
-            <span className="relative grid size-12 place-items-center rounded-[20px] bg-white text-sm font-extrabold text-[#1d2826] sm:size-[60px]">IN</span>
+            <span className="absolute left-1/2 top-0 -translate-x-1/2 rounded-full bg-[#ffd979] px-[calc(20*var(--fx))] py-1 text-sm font-extrabold text-[#1d2826]">Lesser</span>
+            <span className="relative grid size-[calc(48*var(--fx))] place-items-center rounded-[calc(20*var(--fx))] bg-white text-sm font-extrabold text-[#1d2826] sm:size-[calc(60*var(--fx))]">US</span>
+            <span className="relative grid size-[calc(48*var(--fx))] place-items-center rounded-[calc(20*var(--fx))] bg-white text-sm font-extrabold text-[#1d2826] sm:size-[calc(60*var(--fx))]">IN</span>
           </div>
           <dl className="grid grid-cols-2 gap-4">
-            <div className="rounded-[20px] bg-white/5 p-[clamp(12px,1.15vw,22px)]">
+            <div className="rounded-[calc(20*var(--fx))] bg-white/5 p-[clamp(12px,1.15vw,22px)]">
               <dt className="font-extrabold">U.S. Tax Law</dt>
               <dd className="mt-2 text-sm font-semibold">IRS compliance &amp; filing</dd>
             </div>
-            <div className="rounded-[20px] bg-white/5 p-[clamp(12px,1.15vw,22px)]">
+            <div className="rounded-[calc(20*var(--fx))] bg-white/5 p-[clamp(12px,1.15vw,22px)]">
               <dt className="font-extrabold">Indian Tax Law</dt>
               <dd className="mt-2 text-sm font-semibold">Cross-border structures</dd>
             </div>
           </dl>
           <div className="flex flex-col gap-4">
-            <h3 className={`${DISPLAY} text-[32px] leading-tight text-white`}>We bridge both worlds.</h3>
+            <h3 className={`${DISPLAY} text-[length:max(19px,calc(32*var(--fx)))] leading-tight text-white`}>We bridge both worlds.</h3>
             <p className="text-base font-medium leading-8">
               Most U.S. CPAs don't understand Indian tax structures. Most Indian CAs don't understand U.S. reporting.
             </p>
@@ -320,15 +320,15 @@ function CoverageSection() {
         <SectionIntro id="nri-coverage-heading" title="Comprehensive NRI tax coverage.">
           <p>From FBAR to RNOR, we handle the most complex NRI tax situations with precision.</p>
         </SectionIntro>
-        <div className="grid gap-8 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-[calc(32*var(--fx))] sm:grid-cols-2 xl:grid-cols-3">
           {keyAreas.map(({ id, icon: Icon, title, description, highlight }) => (
-            <article key={id} className={`flex flex-col justify-between gap-10 rounded-[20px] bg-white p-8 ${CARD_SHADOW} xl:min-h-[clamp(360px,25.21vw,484px)]`}>
+            <article key={id} className={`flex flex-col justify-between gap-[calc(40*var(--fx))] rounded-[calc(20*var(--fx))] bg-white p-[calc(32*var(--fx))] ${CARD_SHADOW} xl:min-h-[clamp(360px,25.21vw,484px)]`}>
               <div className="flex flex-col gap-[clamp(24px,3.125vw,60px)]">
-                <div className="grid size-[clamp(56px,4.17vw,80px)] place-items-center rounded-[20px] bg-[#ecfffc] text-[#28a291]">
-                  <Icon className="size-8" aria-hidden="true" />
+                <div className="grid size-[clamp(56px,4.17vw,80px)] place-items-center rounded-[calc(20*var(--fx))] bg-[#ecfffc] text-[#28a291]">
+                  <Icon className="size-[calc(32*var(--fx))]" aria-hidden="true" />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <h3 className="text-xl font-extrabold tracking-normal text-[#1d2826]">{title}</h3>
+                  <h3 className="text-xl lg:text-[length:max(16px,calc(20*var(--fx)))] font-extrabold tracking-normal text-[#1d2826]">{title}</h3>
                   <p className="text-base font-medium leading-8">{description}</p>
                 </div>
               </div>
@@ -373,7 +373,7 @@ function AudienceSection() {
 
 function StepsSection() {
   return (
-    <section className={`${GUTTER} pt-[clamp(60px,6.25vw,120px)] pb-[60px]`} aria-labelledby="nri-steps-heading" data-testid="section-how-it-works">
+    <section className={`${GUTTER} pt-[clamp(60px,6.25vw,120px)] pb-[calc(60*var(--fx))]`} aria-labelledby="nri-steps-heading" data-testid="section-how-it-works">
       <div className={`${COLUMN} flex flex-col gap-[clamp(32px,3.125vw,60px)]`}>
         <SectionIntro id="nri-steps-heading" title={<>Clear guidance. <span className={ACCENT}>No surprises.</span></>}>
           <p>From document upload to year-round compliance, we handle every step.</p>
@@ -381,7 +381,7 @@ function StepsSection() {
         <ol className="flex flex-col gap-[clamp(44px,3.125vw,60px)]">
           {howItWorksSteps.map(({ title, desc }, index) => (
             <li key={title} className={`grid items-center gap-[clamp(22px,6.25vw,120px)] ${index % 2 === 0 ? "lg:grid-cols-[minmax(0,9fr)_minmax(0,17fr)]" : "lg:grid-cols-[minmax(0,17fr)_minmax(0,9fr)]"}`}>
-              <div className={`flex flex-col items-start gap-5 ${index % 2 === 1 ? "lg:col-start-2 lg:row-start-1" : ""}`}>
+              <div className={`flex flex-col items-start gap-[calc(20*var(--fx))] ${index % 2 === 1 ? "lg:col-start-2 lg:row-start-1" : ""}`}>
                 <span aria-hidden="true" className="grid size-[clamp(42px,3.125vw,60px)] place-items-center rounded-full bg-[#f6f6f6] text-sm font-bold text-[#727c79]">{index + 1}</span>
                 <div className="flex flex-col gap-2">
                   <h3 className={`${TITLE} text-[clamp(32px,2.5vw,48px)] leading-[1.55]`}>{title}</h3>
@@ -401,24 +401,24 @@ function StepsSection() {
 
 function PricingSection() {
   return (
-    <section id="pricing" className={`${GUTTER} ${PAD} scroll-mt-24`} aria-labelledby="nri-pricing-heading" data-testid="section-nri-pricing">
+    <section id="pricing" className={`${GUTTER} ${PAD} scroll-mt-[max(68px,calc(96*var(--fx)))]`} aria-labelledby="nri-pricing-heading" data-testid="section-nri-pricing">
       <div className={`${COLUMN} flex flex-col items-center gap-[clamp(36px,3.125vw,60px)]`}>
         <SectionIntro id="nri-pricing-heading" title={<>Everything included. <span className={ACCENT}>One flat fee.</span></>}>
           <p>Annual tax preparation and filing, year-round planning, and equity advisory, all included in your personalized plan. No hourly billing. No surprise charges.</p>
         </SectionIntro>
-        <div className="grid w-full items-start gap-8 lg:grid-cols-3 xl:gap-10">
+        <div className="grid w-full items-start gap-[calc(32*var(--fx))] lg:grid-cols-3 xl:gap-[calc(40*var(--fx))]">
           {plans.map(({ id, name, price, period, subtitle, featured, features }) => (
-            <article key={id} data-testid={`card-plan-${id}`} className={`flex flex-col gap-6 rounded-[20px] border p-[clamp(24px,1.67vw,32px)] ${featured ? "border-transparent bg-[#07695c] text-white shadow-[4px_4px_30px_rgba(0,0,0,0.2)]" : `border-[#eeeeee] bg-white lg:mt-[60px] ${CARD_SHADOW}`}`}>
+            <article key={id} data-testid={`card-plan-${id}`} className={`flex flex-col gap-[calc(24*var(--fx))] rounded-[calc(20*var(--fx))] border p-[clamp(24px,1.67vw,32px)] ${featured ? "border-transparent bg-[#07695c] text-white shadow-[4px_4px_30px_rgba(0,0,0,0.2)]" : `border-[#eeeeee] bg-white lg:mt-[calc(60*var(--fx))] ${CARD_SHADOW}`}`}>
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h3 className={`${DISPLAY} text-[32px] leading-tight ${featured ? "text-white" : "text-[#1d2826]"}`}>{id === "private" ? name : `${name} package`}</h3>
+                <h3 className={`${DISPLAY} text-[length:max(19px,calc(32*var(--fx)))] leading-tight ${featured ? "text-white" : "text-[#1d2826]"}`}>{id === "private" ? name : `${name} package`}</h3>
                 {featured && <span className="rounded-full bg-[#ffd979] px-4 py-1 text-sm font-extrabold text-[#1d2826]">Most popular</span>}
               </div>
               <p className={`text-base font-semibold leading-8 ${featured ? "text-white" : "text-[#53605f]"}`}>{subtitle}</p>
               <p className="flex items-center gap-2">
                 <span className={PRICE_60} data-testid={`text-plan-price-${id}`}>${price}</span>
-                <span className="text-xl font-semibold">{period}</span>
+                <span className="text-xl lg:text-[length:max(16px,calc(20*var(--fx)))] font-semibold">{period}</span>
               </p>
-              <ul className="flex flex-col gap-5 text-base font-semibold leading-8">
+              <ul className="flex flex-col gap-[calc(20*var(--fx))] text-base font-semibold leading-8">
                 {(id === "essential" ? features : [id === "premium" ? "Everything in essential" : "Everything in premium", ...features]).map((feature) => (
                   <li key={feature} className="flex items-start gap-3">
                     <img src={`${IMG}/${featured ? "check-circle-on-teal" : "check-circle-green"}.svg`} alt="" width={24} height={24} className="mt-1 shrink-0" />
@@ -426,7 +426,7 @@ function PricingSection() {
                   </li>
                 ))}
               </ul>
-              <a href={SIGNUP_URL} data-testid={`button-plan-${id}`} className={`flex min-h-[48px] items-center justify-center rounded-full border px-5 text-sm font-extrabold transition-colors ${featured ? "border-white bg-white text-[#07695c] hover:bg-[#e7fff7]" : "border-[#07695c] text-[#07695c] hover:bg-[#ecfffc]"}`}>
+              <a href={SIGNUP_URL} data-testid={`button-plan-${id}`} className={`flex min-h-[calc(48*var(--fx))] items-center justify-center rounded-full border px-[calc(20*var(--fx))] text-sm font-extrabold transition-colors ${featured ? "border-white bg-white text-[#07695c] hover:bg-[#e7fff7]" : "border-[#07695c] text-[#07695c] hover:bg-[#ecfffc]"}`}>
                 Get Started <span className="sr-only">with {name}</span>
               </a>
             </article>
@@ -443,7 +443,7 @@ function FAQSection() {
 
   return (
     <section className={`${GUTTER} py-[clamp(56px,5vw,96px)]`} aria-labelledby="nri-faq-heading" data-testid="section-nri-faq">
-      <div className="mx-auto flex max-w-4xl flex-col gap-10">
+      <div className="mx-auto flex max-w-4xl flex-col gap-[calc(40*var(--fx))]">
         <SectionIntro id="nri-faq-heading" title="Frequently Asked Questions">
           <p>Have more questions? Write us at <a href="mailto:use@lesser.tax" className="font-bold text-[#07695c] hover:underline">use@lesser.tax</a>.</p>
         </SectionIntro>
@@ -452,11 +452,11 @@ function FAQSection() {
             const isOpen = openIndex === index;
             const panelId = `nri-faq-answer-${index}`;
             return (
-              <div key={question} className="overflow-hidden rounded-[20px] border border-[#eeeeee] bg-white" data-testid={`card-faq-${index}`}>
+              <div key={question} className="overflow-hidden rounded-[calc(20*var(--fx))] border border-[#eeeeee] bg-white" data-testid={`card-faq-${index}`}>
                 <h3 className="tracking-normal">
                   <button
                     type="button"
-                    className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left text-base font-bold text-[#1d2826] hover:bg-[#f6f6f6] focus-visible:outline-offset-[-4px] sm:px-7"
+                    className="flex w-full items-center justify-between gap-4 px-[calc(20*var(--fx))] py-[calc(20*var(--fx))] text-left text-base font-bold text-[#1d2826] hover:bg-[#f6f6f6] focus-visible:outline-offset-[-4px] sm:px-[calc(28*var(--fx))]"
                     onClick={() => setOpenIndex(isOpen ? null : index)}
                     aria-expanded={isOpen}
                     aria-controls={panelId}
@@ -466,7 +466,7 @@ function FAQSection() {
                     <ChevronDown className={`size-5 shrink-0 text-[#07695c] ${isOpen ? "rotate-180" : ""}`} aria-hidden="true" />
                   </button>
                 </h3>
-                <div id={panelId} hidden={!isOpen} className="px-5 pb-5 text-base font-medium leading-8 sm:px-7">
+                <div id={panelId} hidden={!isOpen} className="px-[calc(20*var(--fx))] pb-[calc(20*var(--fx))] text-base font-medium leading-8 sm:px-[calc(28*var(--fx))]">
                   <p data-testid={`text-faq-answer-${index}`}>{answer}</p>
                 </div>
               </div>
@@ -490,8 +490,8 @@ export default function NrisPage() {
         sourcePage="/nris"
         appearance="figma"
         cta={{ label: "Get started", href: SIGNUP_URL }}
-        containerClassName={`mx-auto w-full max-w-[1920px] ${GUTTER}`}
-        mobilePanelClassName="mx-5 sm:mx-8"
+        containerClassName={`mx-auto w-full ${GUTTER}`}
+        mobilePanelClassName="mx-[calc(20*var(--fx))] sm:mx-[calc(32*var(--fx))]"
       />
       <main>
         <HeroSection />

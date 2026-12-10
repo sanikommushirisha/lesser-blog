@@ -69,7 +69,7 @@ const useHydrated = () =>
   )
 
 const pillButton =
-  'inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
+  'inline-flex items-center gap-2 rounded-full border px-[calc(20*var(--fx))] py-2.5 text-sm font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
 const INK = 'text-[#1d2826]'
 
 export function BlogList() {
@@ -158,10 +158,10 @@ export function BlogList() {
         {posts?.length ? <script type="application/ld+json">{JSON.stringify(blogJsonLd(posts))}</script> : null}
       </Helmet>
 
-      <section className="blog-archive-container pb-[clamp(32px,3.125vw,60px)] pt-12 sm:pt-16 lg:pt-[clamp(64px,7.292vw,140px)]">
+      <section className="blog-archive-container pb-[clamp(32px,3.125vw,60px)] pt-[calc(48*var(--fx))] sm:pt-[calc(64*var(--fx))] lg:pt-[clamp(64px,7.292vw,140px)]">
         <p className="text-sm font-extrabold leading-6 text-[#167c6e]">The {BRAND} blog</p>
         <h1
-          className="font-parafina mt-[clamp(16px,1.667vw,32px)] max-w-[1100px] text-[clamp(36px,4.167vw,80px)] leading-[1.2] !text-[#1d2826] lg:leading-[1.5]"
+          className="font-parafina mt-[clamp(16px,1.667vw,32px)] max-w-[calc(1100*var(--fx))] text-[clamp(36px,4.167vw,80px)] leading-[1.2] !text-[#1d2826] lg:leading-[1.5]"
         >
           Tax and passport guides <br className="hidden lg:block" />
           for Indians in the U.S.
@@ -171,12 +171,12 @@ export function BlogList() {
           business taxes for founders, from the tax team at {BRAND}.
         </p>
 
-        <div className="mt-[clamp(32px,3.125vw,60px)] flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
+        <div className="mt-[clamp(32px,3.125vw,60px)] flex flex-col gap-[calc(20*var(--fx))] lg:flex-row lg:items-center lg:justify-between lg:gap-[calc(32*var(--fx))]">
           {topics.length > 0 ? (
             <div
               role="group"
               aria-label="Filter by topic"
-              className="-mx-5 flex gap-2 overflow-x-auto px-5 py-1 [scrollbar-width:none] sm:-mx-8 sm:px-8 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0 lg:py-0"
+              className="-mx-[calc(20*var(--fx))] flex gap-2 overflow-x-auto px-[calc(20*var(--fx))] py-1 [scrollbar-width:none] sm:-mx-[calc(32*var(--fx))] sm:px-[calc(32*var(--fx))] lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0 lg:py-0"
             >
               {[{ slug: '', title: 'All guides' }, ...topics].map((t) => {
                 const active = (topic?.slug ?? '') === t.slug
@@ -186,7 +186,7 @@ export function BlogList() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => pickTopic(t.slug)}
-                    className={`inline-flex h-11 shrink-0 items-center rounded-full px-5 text-sm font-bold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:h-14 lg:px-[clamp(20px,1.667vw,32px)] lg:text-base ${
+                    className={`inline-flex h-[calc(44*var(--fx))] shrink-0 items-center rounded-full px-[calc(20*var(--fx))] text-sm font-bold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:h-[calc(56*var(--fx))] lg:px-[clamp(20px,1.667vw,32px)] lg:text-base ${
                       active ? 'bg-[#07695c] text-white' : 'bg-[#ecfffc] text-[#07695c] hover:bg-[#d9f5ef]'
                     }`}
                   >
@@ -199,7 +199,7 @@ export function BlogList() {
             <span />
           )}
 
-          <form role="search" className="relative w-full shrink-0 lg:w-[240px]" onSubmit={(e) => e.preventDefault()}>
+          <form role="search" className="relative w-full shrink-0 lg:w-[calc(240*var(--fx))]" onSubmit={(e) => e.preventDefault()}>
             <label htmlFor="blog-search" className="sr-only">
               Search the guides
             </label>
@@ -212,13 +212,13 @@ export function BlogList() {
               placeholder="Search"
               autoComplete="off"
               enterKeyHint="search"
-              className="h-12 w-full border-b border-[#e5e7eb] bg-transparent pr-9 pl-11 text-sm font-semibold text-[#1d2826] outline-none transition-colors placeholder:text-[#61717d] focus:border-[#07695c] lg:h-[53px] lg:text-base [&::-webkit-search-cancel-button]:hidden"
+              className="h-[calc(48*var(--fx))] w-full border-b border-[#e5e7eb] bg-transparent pr-[calc(36*var(--fx))] pl-[calc(44*var(--fx))] text-sm font-semibold text-[#1d2826] outline-none transition-colors placeholder:text-[#61717d] focus:border-[#07695c] lg:h-[calc(53*var(--fx))] lg:text-base [&::-webkit-search-cancel-button]:hidden"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setFilter({ q: '' }, { replace: true })}
-                className="absolute right-0 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-[#6b7280] hover:bg-muted hover:text-foreground"
+                className="absolute right-0 top-1/2 flex h-[calc(32*var(--fx))] w-[calc(32*var(--fx))] -translate-y-1/2 items-center justify-center rounded-full text-[#6b7280] hover:bg-muted hover:text-foreground"
                 aria-label="Clear search"
               >
                 <CloseIcon className="h-4 w-4" />
@@ -244,7 +244,7 @@ export function BlogList() {
         </h2>
 
         {filtering && (
-          <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+          <div className="mb-[calc(32*var(--fx))] flex flex-wrap items-center justify-between gap-4">
             <p className={`text-base font-bold ${INK}`}>{countLine}</p>
             <button
               type="button"
@@ -265,14 +265,14 @@ export function BlogList() {
 
         <section aria-label="Guides">
           {filtering && resultCount === 0 ? (
-            <div className="rounded-3xl border border-dashed border-[#d5dcd9] px-6 py-14 text-center">
+            <div className="rounded-3xl border border-dashed border-[#d5dcd9] px-[calc(24*var(--fx))] py-[calc(56*var(--fx))] text-center">
               <p className={`text-lg font-semibold ${INK}`}>
                 No guides match &ldquo;{query.trim()}&rdquo;{topic ? ` in ${topic.title}` : ''}.
               </p>
               <p className="mx-auto mt-2 max-w-md text-muted-foreground">
                 Try a shorter word or another topic, or ask our tax team about your situation.
               </p>
-              <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <div className="mt-[calc(24*var(--fx))] flex flex-wrap justify-center gap-3">
                 <button
                   type="button"
                   onClick={() => setFilter({ q: '', topic: '' }, { replace: false })}
@@ -304,7 +304,7 @@ export function BlogList() {
               <button
                 type="button"
                 onClick={() => setExtra({ key: filterKey, count: shown })}
-                className={`${pillButton} border-[#0a5c4f] bg-white px-7 py-3 text-[#0a5c4f] hover:bg-[#e3f7f0]`}
+                className={`${pillButton} border-[#0a5c4f] bg-white px-[calc(28*var(--fx))] py-3 text-[#0a5c4f] hover:bg-[#e3f7f0]`}
               >
                 Show more guides <span className="text-[#6b7280]">({grid.length - shown})</span>
                 <ArrowDownIcon className="h-4 w-4" />
@@ -315,7 +315,7 @@ export function BlogList() {
 
         <section
           aria-labelledby="blog-cta-heading"
-          className="relative isolate mt-[clamp(60px,7.292vw,140px)] flex flex-col items-center justify-center overflow-hidden rounded-[32px] bg-[#25312f] px-[clamp(24px,6.25vw,120px)] py-16 text-center text-white lg:min-h-[clamp(480px,38.23vw,734px)]"
+          className="relative isolate mt-[clamp(60px,7.292vw,140px)] flex flex-col items-center justify-center overflow-hidden rounded-[calc(32*var(--fx))] bg-[#25312f] px-[clamp(24px,6.25vw,120px)] py-[calc(64*var(--fx))] text-center text-white lg:min-h-[clamp(480px,38.23vw,734px)]"
         >
           <img
             src={contours}
@@ -329,20 +329,20 @@ export function BlogList() {
           <h2 id="blog-cta-heading" className="font-parafina text-[clamp(34px,4.167vw,80px)] leading-[1.2] !text-white [text-wrap:balance] lg:leading-[1.5]">
             Have a question a guide can&rsquo;t answer?
           </h2>
-          <p className="mt-5 self-start text-base font-medium leading-8 sm:text-lg sm:leading-9 lg:text-left">
+          <p className="mt-[calc(20*var(--fx))] self-start text-base font-medium leading-8 sm:text-lg sm:leading-9 lg:text-left">
             A Big Four-trained CPA can look at your own situation: NRI income, FBAR, RSUs, your India tax return or your
             Indian passport renewal.
           </p>
-          <div className="mt-[clamp(32px,3.125vw,60px)] flex flex-wrap justify-center gap-5">
+          <div className="mt-[clamp(32px,3.125vw,60px)] flex flex-wrap justify-center gap-[calc(20*var(--fx))]">
             <a
               href={SIGN_UP}
-              className="inline-flex h-[52px] items-center gap-2 rounded-full bg-white px-8 text-sm font-extrabold text-[#07695c] transition-colors hover:bg-[#ecfffc] lg:px-10"
+              className="inline-flex h-[calc(52*var(--fx))] items-center gap-2 rounded-full bg-white px-[calc(32*var(--fx))] text-sm font-extrabold text-[#07695c] transition-colors hover:bg-[#ecfffc] lg:px-[calc(40*var(--fx))]"
             >
               Get started <span aria-hidden="true">&rarr;</span>
             </a>
             <a
               href="/nris"
-              className="inline-flex h-[52px] items-center gap-2 rounded-full border border-white px-8 text-sm font-extrabold text-white transition-colors hover:bg-white/10 lg:px-10"
+              className="inline-flex h-[calc(52*var(--fx))] items-center gap-2 rounded-full border border-white px-[calc(32*var(--fx))] text-sm font-extrabold text-white transition-colors hover:bg-white/10 lg:px-[calc(40*var(--fx))]"
             >
               See NRI tax services <span aria-hidden="true">&rarr;</span>
             </a>

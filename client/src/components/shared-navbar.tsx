@@ -47,7 +47,7 @@ export default function SharedNavbar({
   cta,
   // The Figma bar, lined up with the Figma pages' gutters (home-ui GUTTER),
   // is the site's navbar; "default" is the older pill bar.
-  containerClassName = "mx-auto w-full max-w-[1920px] px-5 sm:px-8 lg:px-12 2xl:px-[120px]",
+  containerClassName = "mx-auto w-full px-5 sm:px-8 lg:px-[calc(120*var(--fx))]",
   mobilePanelClassName = "mx-5 sm:mx-8",
   appearance = "figma",
   transparentTop = false,
@@ -115,10 +115,10 @@ export default function SharedNavbar({
           aria-hidden="true"
         />
 
-        <div className={`${containerClassName} flex items-center justify-between gap-4 ${figma ? "h-[84px] lg:h-[100px]" : "h-16"} ${minimal || figma ? "" : "lg:grid lg:grid-cols-[1fr_auto_1fr]"}`}>
+        <div className={`${containerClassName} flex items-center justify-between gap-4 ${figma ? "h-[84px] lg:h-[max(64px,calc(100*var(--fx)))]" : "h-16"} ${minimal || figma ? "" : "lg:grid lg:grid-cols-[1fr_auto_1fr]"}`}>
           <a href="/" className="flex-shrink-0 group lg:justify-self-start" data-testid="img-nav-logo">
             {figma ? (
-              <img src={overDarkHero ? "/images/home-v2/lesser-logo-white.webp" : "/images/lesser-logo.webp"} alt="Lesser Tax" width={512} height={121} className={`h-auto w-[80px] lg:w-[120px]`} />
+              <img src={overDarkHero ? "/images/home-v2/lesser-logo-white.webp" : "/images/lesser-logo.webp"} alt="Lesser Tax" width={512} height={121} className={`h-auto w-[80px] lg:w-[max(96px,calc(120*var(--fx)))]`} />
             ) : (
               <img src={lesserLogo} alt="Lesser Tax" width={237} height={103} className="w-auto h-[52px]" />
             )}
@@ -211,7 +211,7 @@ export default function SharedNavbar({
               {...(cta?.external ? { target: "_blank", rel: "noopener" } : {})}
               {...(cta?.registerLink ? { "data-reg-link": "" } : {})}
               onClick={(e) => { createRipple(e); }}
-              className={`${minimal || figma ? "inline-flex" : "hidden sm:inline-flex"} items-center gap-2 text-sm rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-primary/25 hover:scale-[1.03] active:scale-[0.98] no-default-hover-elevate relative overflow-hidden ${figma ? "h-[52px] px-5 font-extrabold lg:px-10" : "bg-primary px-5 py-2 font-semibold"} ${overDarkHero ? "bg-white text-[#07695c] hover:bg-white/90" : figma ? "bg-black text-white hover:bg-[#25312f]" : "text-white"}`}
+              className={`${minimal || figma ? "inline-flex" : "hidden sm:inline-flex"} items-center gap-2 text-sm rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-primary/25 hover:scale-[1.03] active:scale-[0.98] no-default-hover-elevate relative overflow-hidden ${figma ? "h-[52px] px-5 font-extrabold lg:h-[max(40px,calc(52*var(--fx)))] lg:px-[max(24px,calc(40*var(--fx)))]" : "bg-primary px-5 py-2 font-semibold"} ${overDarkHero ? "bg-white text-[#07695c] hover:bg-white/90" : figma ? "bg-black text-white hover:bg-[#25312f]" : "text-white"}`}
               data-testid="button-nav-cta"
             >
               <span className="btn-magnetic-text relative z-10 flex items-center gap-1.5">

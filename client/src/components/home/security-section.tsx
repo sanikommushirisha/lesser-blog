@@ -18,29 +18,29 @@ const FEATURES = [
 export function SecuritySection() {
   return (
     <section
-      className={`bg-white py-[60px] ${GUTTER}`}
+      className={`bg-white py-[calc(60*var(--fx))] ${GUTTER}`}
       aria-labelledby="security-heading"
       data-testid="section-security"
     >
-      <div className={`${COLUMN} flex flex-col gap-[60px]`}>
+      <div className={`${COLUMN} flex flex-col gap-[calc(60*var(--fx))]`}>
         <SectionIntro id="security-heading" titleClassName="text-black" title="Security built for how you work.">
-          <p className="mx-auto max-w-[1340px] text-black">
+          <p className="mx-auto max-w-[calc(1340*var(--fx))] text-black">
             We protect your data with the same enterprise-grade security standards you expect from modern software.
             Bank-level encryption and secure infrastructure throughout, so you never have to wonder if your
             information is safe.
           </p>
         </SectionIntro>
-        <div className="grid grid-cols-1 gap-x-10 gap-y-16 pt-7 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-x-[calc(40*var(--fx))] gap-y-[calc(64*var(--fx))] lg:grid-cols-3">
           {FEATURES.map((f) => (
             <div
               key={f.title}
-              className="relative flex flex-col items-center gap-5 rounded-[20px] border border-[#eee] bg-white px-8 pb-8 pt-16 text-center text-[#1d2826] shadow-[0_4px_10px_rgba(0,0,0,0.03)]"
+              className="relative flex flex-col items-center gap-[calc(20*var(--fx))] rounded-[calc(20*var(--fx))] border border-[#eee] bg-[#fafafa] px-[calc(32*var(--fx))] pb-[calc(32*var(--fx))] pt-[calc(64*var(--fx))] text-center text-[#1d2826] shadow-[0_4px_10px_rgba(0,0,0,0.03)]"
             >
-              <span className="absolute left-1/2 top-[-27px] flex size-20 -translate-x-1/2 items-center justify-center rounded-[99px] bg-[#07695c]">
-                <img src={`${IMG}/${f.icon}`} alt="" width={32} height={32} className="size-8" />
+              <span className="absolute left-1/2 top-[calc(-27*var(--fx))] flex size-[calc(80*var(--fx))] -translate-x-1/2 items-center justify-center rounded-[calc(99*var(--fx))] bg-[#07695c]">
+                <img src={`${IMG}/${f.icon}`} alt="" width={32} height={32} className="size-[calc(32*var(--fx))]" />
               </span>
               <h3 className={H3_32}>{f.title}</h3>
-              <p className="mx-auto max-w-[400px] text-[16px] font-medium leading-[30px] sm:text-[18px] sm:leading-9">
+              <p className="mx-auto max-w-[calc(400*var(--fx))] text-[16px] font-medium leading-[max(20px,calc(30*var(--fx)))] sm:text-[length:max(16px,calc(18*var(--fx)))] sm:leading-9">
                 {f.body}
               </p>
             </div>

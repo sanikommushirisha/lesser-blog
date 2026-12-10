@@ -88,14 +88,14 @@ export function Nav({ archive = false }: { archive?: boolean }) {
 
   return (
     <header className={`sticky top-0 z-50 ${archive ? 'bg-white' : 'border-b border-black/5 bg-white/90 shadow-[0_1px_3px_rgba(0,0,0,0.06),0_4px_12px_rgba(0,0,0,0.03)] backdrop-blur-xl backdrop-saturate-[1.8]'}`}>
-      <nav aria-label="Main" className={`flex items-center justify-between gap-4 ${archive ? 'blog-archive-container h-[84px] lg:h-[100px]' : 'mx-auto h-16 max-w-7xl px-6'}`}>
+      <nav aria-label="Main" className={`flex items-center justify-between gap-4 ${archive ? 'blog-archive-container h-[84px] lg:h-[max(64px,calc(100*var(--fx)))]' : 'mx-auto h-16 max-w-7xl px-6'}`}>
         <a href="/" className="flex-shrink-0" aria-label="Lesser Tax home">
           <img
             src={archive ? archiveLogo : `${import.meta.env.BASE_URL}logo.png`}
             alt="Lesser Tax"
             width={archive ? 512 : 237}
             height={archive ? 121 : 103}
-            className={archive ? 'h-auto w-[80px] lg:w-[120px]' : 'h-[52px] w-auto'}
+            className={archive ? 'h-auto w-[80px] lg:w-[max(96px,calc(120*var(--fx)))]' : 'h-[52px] w-auto'}
           />
         </a>
 
@@ -178,7 +178,7 @@ export function Nav({ archive = false }: { archive?: boolean }) {
           <a
             href={SIGN_UP}
             className={`items-center gap-2 rounded-full text-sm whitespace-nowrap text-white transition-colors ${archive
-              ? 'inline-flex h-[52px] bg-black px-5 font-extrabold hover:bg-[#25312f] lg:h-[52px] lg:px-10'
+              ? 'inline-flex h-[52px] bg-black px-5 font-extrabold hover:bg-[#25312f] lg:h-[max(40px,calc(52*var(--fx)))] lg:px-[max(24px,calc(40*var(--fx)))]'
               : 'hidden bg-primary px-5 py-2 font-semibold transition-all duration-300 hover:scale-[1.03] hover:shadow-lg hover:shadow-primary/25 active:scale-[0.98] sm:inline-flex'}`}
           >
             {archive ? 'Get started' : 'Get Started'}

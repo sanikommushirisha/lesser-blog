@@ -45,24 +45,24 @@ export function FaqSection({
 } = {}) {
   const [open, setOpen] = useState<number | null>(null);
   return (
-    <section id="faq" className={`bg-white py-[60px] ${GUTTER}`} aria-labelledby="faq-heading" data-testid={testId}>
-      <div className={`${COLUMN} flex flex-col gap-[60px] lg:flex-row`}>
-        <div className="flex flex-1 flex-col gap-5 text-[#1d2826]">
+    <section id="faq" className={`bg-white py-[calc(60*var(--fx))] ${GUTTER}`} aria-labelledby="faq-heading" data-testid={testId}>
+      <div className={`${COLUMN} flex flex-col gap-[calc(60*var(--fx))] lg:flex-row`}>
+        <div className="flex flex-1 flex-col gap-[calc(20*var(--fx))] text-[#1d2826]">
           <h2 id="faq-heading" className={H2}>
             Frequently Asked Questions
           </h2>
-          <p className="text-[16px] font-medium leading-[30px] sm:text-[18px] sm:leading-9">
+          <p className="text-[16px] font-medium leading-[max(20px,calc(30*var(--fx)))] sm:text-[length:max(16px,calc(18*var(--fx)))] sm:leading-9">
             Have more questions? Write us at{" "}
             <a href="mailto:use@lesser.tax" className="hover:underline" data-testid="link-email">
               use@lesser.tax
             </a>
           </p>
         </div>
-        <div className="w-full lg:w-[47%] lg:max-w-[790px] lg:shrink-0">
+        <div className="w-full lg:w-[47%] lg:max-w-[calc(790*var(--fx))] lg:shrink-0">
           {items.map((f, i) => {
             const isOpen = open === i;
             return (
-              <div key={f.question} className="border-b border-[#eee] py-5" data-testid={`card-faq-${i}`}>
+              <div key={f.question} className="border-b border-[#eee] py-[calc(20*var(--fx))]" data-testid={`card-faq-${i}`}>
                 <h3>
                   <button
                     type="button"
@@ -73,7 +73,7 @@ export function FaqSection({
                     data-testid={`button-faq-${i}`}
                   >
                     {f.question}
-                    <span className="flex size-9 shrink-0 items-center justify-center rounded-[99px] border border-[#eee]">
+                    <span className="flex size-[calc(36*var(--fx))] shrink-0 items-center justify-center rounded-[calc(99*var(--fx))] border border-[#eee]">
                       <img
                         src={`${IMG}/faq-close.svg`}
                         alt=""
@@ -88,7 +88,7 @@ export function FaqSection({
                   id={`faq-answer-${i}`}
                   className={`grid transition-[grid-template-rows] duration-300 ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
                 >
-                  <p className="overflow-hidden pr-12 text-[16px] font-medium leading-8 text-[#1d2826]/80">
+                  <p className="overflow-hidden pr-[calc(48*var(--fx))] text-[16px] font-medium leading-8 text-[#1d2826]/80">
                     <span className="block pt-3">{f.answer}</span>
                   </p>
                 </div>

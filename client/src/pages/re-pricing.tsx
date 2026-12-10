@@ -30,9 +30,9 @@ import "./business.css";
  */
 
 const ASSETS = "/images/realestate";
-const BODY = "text-lg font-medium leading-9";
-const SECTION_PAD = "py-[120px] sm:py-[clamp(72px,6.25vw,120px)]";
-const CARD = "rounded-[24px] border border-[#eee] bg-white p-[clamp(24px,7.27vw,32px)] shadow-[4px_4px_30px_rgba(0,0,0,0.045)]";
+const BODY = "text-lg lg:text-[length:max(16px,calc(18*var(--fx)))] font-medium leading-9";
+const SECTION_PAD = "py-[calc(120*var(--fx))] sm:py-[clamp(72px,6.25vw,120px)]";
+const CARD = "rounded-[calc(24*var(--fx))] border border-[#eee] bg-white p-[clamp(24px,7.27vw,32px)] shadow-[4px_4px_30px_rgba(0,0,0,0.045)]";
 const BODY_LINK = "underline decoration-[#28a291]/40 decoration-1 underline-offset-4 transition-colors hover:text-[#07695c]";
 /** The footer's dot texture, on the teal cards. */
 const DOTS = { backgroundImage: "radial-gradient(rgba(255,255,255,0.04) 2px, transparent 2px)", backgroundSize: "8px 8px" };
@@ -88,7 +88,7 @@ const faqs = [
 function HeroSection() {
   return (
     <section
-      className="relative isolate flex min-h-[clamp(640px,56.25vw,1080px)] items-center justify-center overflow-hidden px-5 pb-20 pt-[140px] sm:px-8 lg:pb-0 lg:pt-[100px]"
+      className="relative isolate flex min-h-[clamp(640px,56.25vw,1080px)] items-center justify-center overflow-hidden px-[calc(20*var(--fx))] pb-[calc(80*var(--fx))] pt-[calc(140*var(--fx))] sm:px-[calc(32*var(--fx))] lg:pb-0 lg:pt-[calc(100*var(--fx))]"
       aria-labelledby="re-hero-heading"
       data-testid="section-re-hero"
     >
@@ -97,16 +97,16 @@ function HeroSection() {
         {/* Chrome counts this as the largest paint, so it loads first. */}
         <img src={`${ASSETS}/hero-lines.webp`} alt="" width={1920} height={1014} {...{ fetchpriority: "high" }} className="size-full object-cover opacity-[0.12]" />
       </picture>
-      <div className="hero-fade-up flex max-w-[1680px] flex-col items-center text-center">
+      <div className="hero-fade-up flex flex-col items-center text-center">
         <h1 id="re-hero-heading" className={`${H1} text-[#1d2826] [text-wrap:balance]`} data-testid="text-re-hero-heading">
           All Your <span className="text-[#28a291]">Rental LLC Tax Filing</span>
         </h1>
-        <p className={`${BODY} mt-6 max-w-[800px] text-[#1d2826]`} data-testid="text-re-hero-subheading">
+        <p className={`${BODY} mt-[calc(24*var(--fx))] max-w-[calc(800*var(--fx))] text-[#1d2826]`} data-testid="text-re-hero-subheading">
           Own 5 rental LLCs? That's $500 total with Lesser, not the $7,500 your CPA charges. Same Form 1065s. Same K-1s. CPA-reviewed. 24-hour turnaround.
         </p>
         <a
           href={SIGNUP_URL}
-          className="mt-[60px] inline-flex h-[52px] items-center gap-3 rounded-full bg-[#07695c] px-10 text-sm font-extrabold text-white transition-colors hover:bg-[#055247]"
+          className="mt-[calc(60*var(--fx))] inline-flex h-[calc(52*var(--fx))] items-center gap-3 rounded-full bg-[#07695c] px-[calc(40*var(--fx))] text-sm font-extrabold text-white transition-colors hover:bg-[#055247]"
           data-testid="button-re-hero-cta"
         >
           Start your return
@@ -120,25 +120,25 @@ function HeroSection() {
 function TaxTreatmentCard() {
   return (
     <figure
-      className="flex flex-col items-center rounded-[32px] bg-[#07695c] p-[clamp(20px,5.45vw,32px)] text-center text-white"
+      className="flex flex-col items-center rounded-[calc(32*var(--fx))] bg-[#07695c] p-[clamp(20px,5.45vw,32px)] text-center text-white"
       style={DOTS}
       aria-label="How a rental property LLC is taxed, by number of owners"
       data-testid="card-re-tax-treatment"
     >
-      <span className="grid size-20 place-items-center rounded-full bg-white/10">
-        <Users className="size-8" aria-hidden="true" />
+      <span className="grid size-[calc(80*var(--fx))] place-items-center rounded-full bg-white/10">
+        <Users className="size-[calc(32*var(--fx))]" aria-hidden="true" />
       </span>
-      <p className="mt-8 text-xl font-extrabold leading-9">Rental Property LLC</p>
+      <p className="mt-[calc(32*var(--fx))] text-xl lg:text-[length:max(16px,calc(20*var(--fx)))] font-extrabold leading-9">Rental Property LLC</p>
       <p className={`mt-2 ${BODY}`}>Tax treatment depends on ownership</p>
-      <ArrowDown className="my-5 size-5" aria-hidden="true" />
-      <div className="grid w-full gap-8 sm:grid-cols-2">
+      <ArrowDown className="my-[calc(20*var(--fx))] size-5" aria-hidden="true" />
+      <div className="grid w-full gap-[calc(32*var(--fx))] sm:grid-cols-2">
         {ownership.map(({ icon: Icon, title, subtitle, result }) => (
-          <div key={title} className="flex flex-col items-center rounded-[24px] bg-white/5 px-4 py-8 sm:py-[clamp(32px,2.6vw,50px)]">
-            <Icon className="size-8" aria-hidden="true" />
-            <p className="mt-8 text-xl font-extrabold leading-9">{title}</p>
+          <div key={title} className="flex flex-col items-center rounded-[calc(24*var(--fx))] bg-white/5 px-4 py-[calc(32*var(--fx))] sm:py-[clamp(32px,2.6vw,50px)]">
+            <Icon className="size-[calc(32*var(--fx))]" aria-hidden="true" />
+            <p className="mt-[calc(32*var(--fx))] text-xl lg:text-[length:max(16px,calc(20*var(--fx)))] font-extrabold leading-9">{title}</p>
             <p className={`mt-2 ${BODY}`}>{subtitle}</p>
-            <ArrowDown className="my-5 size-5" aria-hidden="true" />
-            <p className="rounded-full bg-[#ffd979] px-5 py-1 text-sm font-extrabold leading-6 text-[#1d2826]">{result}</p>
+            <ArrowDown className="my-[calc(20*var(--fx))] size-5" aria-hidden="true" />
+            <p className="rounded-full bg-[#ffd979] px-[calc(20*var(--fx))] py-1 text-sm font-extrabold leading-6 text-[#1d2826]">{result}</p>
           </div>
         ))}
       </div>
@@ -151,12 +151,12 @@ function TaxTreatmentSection() {
   const depreciation = facts.find((fact) => fact.label === "Depreciation");
   return (
     <section className={`${GUTTER} ${SECTION_PAD}`} aria-labelledby="re-taxed-heading" data-testid="section-re-tax-treatment">
-      <div className={`${COLUMN} flex flex-col gap-[60px]`}>
-        <div className="grid items-start gap-[60px] lg:grid-cols-[minmax(0,929fr)_minmax(0,751fr)] lg:gap-0">
+      <div className={`${COLUMN} flex flex-col gap-[calc(60*var(--fx))]`}>
+        <div className="grid items-start gap-[calc(60*var(--fx))] lg:grid-cols-[minmax(0,929fr)_minmax(0,751fr)] lg:gap-0">
           <div className="flex flex-col gap-[clamp(40px,4.17vw,80px)] lg:pr-[clamp(32px,4.17vw,80px)]">
-            <div className="flex flex-col gap-5">
+            <div className="flex flex-col gap-[calc(20*var(--fx))]">
               <h2 id="re-taxed-heading" className={`${H2} text-[#1d2826]`}>How are rental property LLCs taxed?</h2>
-              <p className={`${BODY} max-w-[720px]`} data-testid="text-re-quick-answer">
+              <p className={`${BODY} max-w-[calc(720*var(--fx))]`} data-testid="text-re-quick-answer">
                 A single-member rental LLC is ignored for income tax by default, so the rent goes on the owner's Schedule E. A multi-member LLC files a{" "}
                 <a href="/business/partnerships" className={BODY_LINK}>partnership return (Form 1065)</a> with{" "}
                 <a href="/blog/form-8825-multi-member-rental-llc" className={BODY_LINK}>Form 8825</a> and gives each member a K-1. Residential rentals are depreciated over 27.5 years. Lesser Tax{" "}
@@ -165,7 +165,7 @@ function TaxTreatmentSection() {
               </p>
             </div>
             {depreciation && (
-              <dl className="flex flex-col gap-5">
+              <dl className="flex flex-col gap-[calc(20*var(--fx))]">
                 <dt className="text-base font-semibold leading-6 text-[#778491]">{depreciation.label}</dt>
                 <dd className={BODY}>{depreciation.value}</dd>
               </dl>
@@ -181,19 +181,19 @@ function TaxTreatmentSection() {
 
 function FeaturesSection() {
   return (
-    <section className={`${GUTTER} pb-[120px] sm:pb-[clamp(72px,6.25vw,120px)]`} aria-labelledby="re-features-heading" data-testid="section-re-features">
-      <div className={`${COLUMN} flex flex-col gap-[60px]`}>
+    <section className={`${GUTTER} pb-[calc(120*var(--fx))] sm:pb-[clamp(72px,6.25vw,120px)]`} aria-labelledby="re-features-heading" data-testid="section-re-features">
+      <div className={`${COLUMN} flex flex-col gap-[calc(60*var(--fx))]`}>
         <SectionIntro id="re-features-heading" title="Built for multi-entity investors">
           <p>File all your rental LLCs for $100 each.</p>
         </SectionIntro>
-        <ul className="grid gap-8 sm:grid-cols-2 xl:grid-cols-3">
+        <ul className="grid gap-[calc(32*var(--fx))] sm:grid-cols-2 xl:grid-cols-3">
           {features.map(({ icon: Icon, title, description }, index) => (
-            <li key={title} className={`${CARD} flex flex-col items-center gap-10 text-center`} data-testid={`card-re-feature-${index}`}>
-              <span className="grid size-20 shrink-0 place-items-center rounded-full bg-[#ecfffc] text-[#28a291]">
-                <Icon className="size-8" aria-hidden="true" />
+            <li key={title} className={`${CARD} flex flex-col items-center gap-[calc(40*var(--fx))] text-center`} data-testid={`card-re-feature-${index}`}>
+              <span className="grid size-[calc(80*var(--fx))] shrink-0 place-items-center rounded-full bg-[#ecfffc] text-[#28a291]">
+                <Icon className="size-[calc(32*var(--fx))]" aria-hidden="true" />
               </span>
               <div className="flex flex-col gap-2">
-                <h3 className="text-xl font-extrabold leading-8 tracking-normal text-black">{title}</h3>
+                <h3 className="text-xl lg:text-[length:max(16px,calc(20*var(--fx)))] font-extrabold leading-8 tracking-normal text-black">{title}</h3>
                 <p className={BODY}>{description}</p>
               </div>
             </li>
@@ -217,19 +217,19 @@ export default function RePricingPage() {
         appearance="figma"
         transparentTop
         cta={{ label: "Get started", href: SIGNUP_URL }}
-        containerClassName={`mx-auto w-full max-w-[1920px] ${GUTTER}`}
-        mobilePanelClassName="mx-5 sm:mx-8"
+        containerClassName={`mx-auto w-full ${GUTTER}`}
+        mobilePanelClassName="mx-[calc(20*var(--fx))] sm:mx-[calc(32*var(--fx))]"
       />
       <main>
         <HeroSection />
         <TaxTreatmentSection />
         <FeaturesSection />
         <LesserVsCpaSection rows={comparisonData} headingId="re-comparison-heading" testId="section-re-comparison" className={SECTION_PAD} />
-        <div className="pt-[60px]">
+        <div className="pt-[calc(60*var(--fx))]">
           <ReviewsSection description="One portal. One dedicated team. Everything handled. From organizing your finances to filing your returns and planning ahead, your tax team keeps everything moving." />
         </div>
         <FaqSection items={faqs} testId="section-re-faq" />
-        <section className={`${GUTTER} pb-[120px] pt-[60px]`} aria-labelledby="re-deadline-heading" data-testid="section-re-deadline">
+        <section className={`${GUTTER} pb-[calc(120*var(--fx))] pt-[calc(60*var(--fx))]`} aria-labelledby="re-deadline-heading" data-testid="section-re-deadline">
           <FilingDeadlinePanel headingId="re-deadline-heading" buttonTestId="button-re-deadline-cta" buttonLabel="Start your return" />
         </section>
       </main>

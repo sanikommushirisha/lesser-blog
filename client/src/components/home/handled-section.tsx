@@ -44,11 +44,11 @@ export function HandledSection() {
 
   return (
     <section
-      className={`bg-white pb-[clamp(60px,6.25vw,120px)] pt-[60px] ${GUTTER}`}
+      className={`bg-white pb-[clamp(60px,6.25vw,120px)] pt-[calc(60*var(--fx))] ${GUTTER}`}
       aria-labelledby="handled-heading"
       data-testid="section-handled"
     >
-      <div className={`${COLUMN} flex flex-col gap-[60px]`}>
+      <div className={`${COLUMN} flex flex-col gap-[calc(60*var(--fx))]`}>
         <SectionIntro id="handled-heading" title="Your taxes, handled from start to finish.">
           <p className="text-[#1d2826]">
             One portal. One dedicated team. Everything handled. From organizing your finances to filing
@@ -56,11 +56,11 @@ export function HandledSection() {
           </p>
         </SectionIntro>
 
-        <div className="flex flex-col gap-8">
+        <div className="flex flex-col gap-[calc(32*var(--fx))]">
           <div
             role="tablist"
             aria-label="How Lesser handles your taxes"
-            className="-mx-5 flex gap-3 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:px-0 lg:gap-5 lg:overflow-visible lg:rounded-[99px] lg:bg-[#fafafa] lg:p-3"
+            className="-mx-[calc(20*var(--fx))] flex gap-3 overflow-x-auto px-[calc(20*var(--fx))] [scrollbar-width:none] sm:mx-0 sm:px-0 lg:gap-[calc(20*var(--fx))] lg:overflow-visible lg:rounded-[calc(99*var(--fx))] lg:bg-[#fafafa] lg:p-3"
           >
             {PANELS.map((p, i) => {
               const on = i === active;
@@ -73,7 +73,7 @@ export function HandledSection() {
                   aria-selected={on}
                   aria-controls={`handled-panel-${i}`}
                   onClick={() => choose(i)}
-                  className={`shrink-0 whitespace-nowrap rounded-[99px] px-8 py-4 text-[14px] leading-6 transition-colors lg:flex-1 ${
+                  className={`shrink-0 whitespace-nowrap rounded-[calc(99*var(--fx))] px-[calc(32*var(--fx))] py-4 text-[14px] leading-6 transition-colors lg:flex-1 ${
                     on
                       ? "bg-[#07695c] font-extrabold text-white"
                       : "bg-[#fafafa] font-semibold text-black hover:bg-[#f0f0f0] lg:bg-transparent"
@@ -88,7 +88,7 @@ export function HandledSection() {
 
           <div className="lg:overflow-hidden">
             <div
-              className="flex flex-col gap-[60px] lg:flex-row lg:transition-transform lg:duration-700 lg:[transition-timing-function:cubic-bezier(0.16,1,0.3,1)] lg:[transform:translateX(var(--handled-x))]"
+              className="flex flex-col gap-[calc(60*var(--fx))] lg:flex-row lg:transition-transform lg:duration-700 lg:[transition-timing-function:cubic-bezier(0.16,1,0.3,1)] lg:[transform:translateX(var(--handled-x))]"
               style={{ ["--handled-x" as string]: `calc(${active} * (-100% - 60px))` }}
             >
               {PANELS.map((p, i) => (
@@ -100,10 +100,10 @@ export function HandledSection() {
                   id={`handled-panel-${i}`}
                   role="tabpanel"
                   aria-labelledby={`handled-tab-${i}`}
-                  className="flex w-full shrink-0 scroll-mt-24 flex-col gap-8"
+                  className="flex w-full shrink-0 scroll-mt-[max(68px,calc(96*var(--fx)))] flex-col gap-[calc(32*var(--fx))]"
                   data-testid={`panel-handled-${i}`}
                 >
-                  <div className="flex h-[300px] items-center justify-center overflow-hidden rounded-[20px] bg-gradient-to-b from-[#dfffed] to-white px-8 py-[42px] sm:h-[460px] lg:h-[clamp(460px,38.2vw,733px)] lg:py-[60px]">
+                  <div className="flex h-[calc(300*var(--fx))] items-center justify-center overflow-hidden rounded-[calc(20*var(--fx))] bg-gradient-to-b from-[#dfffed] to-white px-[calc(32*var(--fx))] py-[calc(42*var(--fx))] sm:h-[calc(460*var(--fx))] lg:h-[clamp(460px,38.2vw,733px)] lg:py-[calc(60*var(--fx))]">
                     <img
                       src={`${IMG}/${p.img}`}
                       alt={p.alt}
@@ -114,7 +114,7 @@ export function HandledSection() {
                       className="h-auto max-h-full w-auto max-w-full"
                     />
                   </div>
-                  <div className="flex flex-col gap-5 text-[#1d2826]">
+                  <div className="flex flex-col gap-[calc(20*var(--fx))] text-[#1d2826]">
                     <p className="text-[16px] font-extrabold leading-8 text-[#02c2a9]">
                       {i + 1}. {p.tab}
                     </p>
