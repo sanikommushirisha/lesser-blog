@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { NAV_GROUPS } from '../../../shared/nav-links'
+import { NAV_GROUPS, isActive, type NavItem } from '../../../shared/nav-links'
 import archiveLogo from '../../../client/public/images/lesser-logo.webp?url'
 
 /**
@@ -31,6 +31,60 @@ function Chevron({ open }: { open: boolean }) {
     >
       <path d="m6 9 6 6 6-6" />
     </svg>
+  )
+}
+
+function Right({ open = false }: { open?: boolean }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={`h-4 w-4 shrink-0 transition-transform ${open ? 'rotate-90' : ''}`}
+    >
+      <path d="m9 6 6 6-6 6" />
+    </svg>
+  )
+}
+
+function ItemText({ item, compact = false, active = false }: { item: NavItem; compact?: boolean; active?: boolean }) {
+  return (
+    <span className="flex flex-col gap-0.5">
+      <span className={`text-sm font-medium text-foreground transition-colors duration-200 group-hover/item:text-primary ${active ? '!text-[#07695c] !font-bold' : ''}`}>{item.name}</span>
+      {!compact && <span className="text-xs leading-snug text-muted-foreground">{item.description}</span>}
+    </span>
+  )
+}
+
+const ITEM =
+  'group/item flex w-full items-center justify-between gap-3 rounded-lg px-3.5 py-2.5 text-left transition-all duration-200 hover:bg-primary/5'
+
+/** One dropdown row. A row with its own list opens it to the right on hover or keyboard focus. */
+function MenuItem({ item, last, here }: { item: NavItem; last: boolean; here: string }) {
+  const link = (i: NavItem, compact = false) => (
+    <a key={i.name} href={i.href} aria-current={isActive(i, here) ? 'page' : undefined} className={`${ITEM} ${isActive(i, here) ? 'bg-[#ecfff5]' : ''}`}>
+      <ItemText item={i} compact={compact} active={isActive(i, here)} />
+    </a>
+  )
+  if (!item.items) return link(item)
+  const compact = item.items.length > 4
+  const Row = item.href ? 'a' : 'button'
+  return (
+    <div className="group/sub relative">
+      <Row {...(item.href ? { href: item.href } : { type: 'button' as const })} aria-haspopup="true" className={`${ITEM} group-hover/sub:bg-primary/5 ${isActive(item, here) ? 'bg-[#ecfff5]' : ''}`}>
+        <ItemText item={item} active={isActive(item, here)} />
+        <Right />
+      </Row>
+      <div
+        className={`invisible absolute left-full pl-3 opacity-0 transition-all duration-200 group-focus-within/sub:visible group-focus-within/sub:opacity-100 group-hover/sub:visible group-hover/sub:opacity-100 ${last ? '-bottom-1.5' : '-top-1.5'}`}
+      >
+        <div className="min-w-[260px] rounded-xl border border-border/60 bg-white p-1.5 shadow-xl shadow-black/10">{item.items.map((i) => link(i, compact))}</div>
+      </div>
+    </div>
   )
 }
 
@@ -67,6 +121,16 @@ export function Nav({ archive = false }: { archive?: boolean }) {
   const [openMenu, setOpenMenu] = useState<string | null>(null)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [mobileGroup, setMobileGroup] = useState<string | null>(null)
+  // The current page, for the green highlight. Read after render so the
+  // prerendered HTML and the first browser render match.
+  const [here, setHere] = useState('')
+  useEffect(() => {
+    const read = () => setHere(window.location.pathname + window.location.hash)
+    read()
+    window.addEventListener('hashchange', read)
+    return () => window.removeEventListener('hashchange', read)
+  })
+  const [mobileSub, setMobileSub] = useState<string | null>(null)
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const [scrolled, setScrolled] = useState(false)
 
@@ -113,6 +177,22 @@ export function Nav({ archive = false }: { archive?: boolean }) {
           <div className={`flex items-center gap-1 ${archive ? '' : 'rounded-full border border-border/50 bg-muted/40 px-1.5 py-1'}`}>
             {NAV_GROUPS.map((group) => {
               const open = openMenu === group.label
+              if (group.href) {
+                const active = isActive({ name: group.label, description: '', href: group.href }, here)
+                return (
+                  <a
+                    key={group.label}
+                    href={group.href}
+                    aria-current={active ? 'page' : undefined}
+                    className={`rounded-full text-sm transition-colors ${archive
+                      ? `px-3 py-2 font-bold ${active ? 'bg-[#ecfff5] text-[#07695c]' : 'text-black hover:bg-muted'}`
+                      : `px-4 py-1.5 font-medium ${active ? 'bg-[#ecfff5] text-[#07695c]' : 'text-muted-foreground hover:text-foreground'}`
+                    }`}
+                  >
+                    {group.label}
+                  </a>
+                )
+              }
               return (
                 <div
                   key={group.label}
@@ -128,8 +208,8 @@ export function Nav({ archive = false }: { archive?: boolean }) {
                     type="button"
                     aria-expanded={open}
                     className={`flex items-center gap-1 rounded-full text-sm transition-colors ${archive
-                      ? 'px-3 py-2 font-bold text-black hover:bg-muted'
-                      : `px-4 py-1.5 font-medium ${open ? 'bg-white text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'}`
+                      ? `px-3 py-2 font-bold ${open || group.items.some((i) => isActive(i, here)) ? 'bg-[#ecfff5] text-[#07695c]' : 'text-black hover:bg-muted'}`
+                      : `px-4 py-1.5 font-medium ${open || group.items.some((i) => isActive(i, here)) ? 'bg-[#ecfff5] text-[#07695c] shadow-sm' : 'text-muted-foreground hover:text-foreground'}`
                     }`}
                   >
                     {group.label}
@@ -140,21 +220,10 @@ export function Nav({ archive = false }: { archive?: boolean }) {
                       open ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-1 opacity-0'
                     }`}
                   >
-                    <div className="min-w-[260px] overflow-hidden rounded-xl border border-border/60 bg-white shadow-xl shadow-black/10">
-                      <div className="p-1.5">
-                        {group.items.map((item) => (
-                          <a
-                            key={item.href}
-                            href={item.href}
-                            className="group/item flex flex-col gap-0.5 rounded-lg px-3.5 py-2.5 transition-all duration-200 hover:bg-primary/5"
-                          >
-                            <span className="text-sm font-medium text-foreground transition-colors duration-200 group-hover/item:text-primary">
-                              {item.name}
-                            </span>
-                            <span className="text-xs leading-snug text-muted-foreground">{item.description}</span>
-                          </a>
-                        ))}
-                      </div>
+                    <div className="min-w-[260px] rounded-xl border border-border/60 bg-white p-1.5 shadow-xl shadow-black/10">
+                      {group.items.map((item, i) => (
+                        <MenuItem key={item.name} item={item} last={i === group.items.length - 1} here={here} />
+                      ))}
                     </div>
                   </div>
                 </div>
@@ -210,6 +279,14 @@ export function Nav({ archive = false }: { archive?: boolean }) {
             <div className="flex flex-col gap-0.5 p-4">
               {NAV_GROUPS.map((group) => {
                 const expanded = mobileGroup === group.label
+                if (group.href) {
+                  return (
+                    <a key={group.label} href={group.href} className={mobileLink}>
+                      <span className="h-1 w-1 rounded-full bg-primary/40" />
+                      {group.label}
+                    </a>
+                  )
+                }
                 return (
                   <div key={group.label}>
                     <button
@@ -226,12 +303,30 @@ export function Nav({ archive = false }: { archive?: boolean }) {
                     </button>
                     {expanded && (
                       <div className="flex flex-col gap-0.5 pb-2 pl-8 pr-4">
-                        {group.items.map((item) => (
-                          <a key={item.href} href={item.href} className="flex flex-col gap-0.5 rounded-lg px-3 py-2.5 transition-all duration-200 hover:bg-primary/5">
-                            <span className="text-sm font-medium text-foreground">{item.name}</span>
-                            <span className="text-[11px] leading-snug text-muted-foreground">{item.description}</span>
-                          </a>
-                        ))}
+                        {group.items.map((item) => {
+                          const link = (i: NavItem) => (
+                            <a key={i.name} href={i.href} aria-current={isActive(i, here) ? 'page' : undefined} className={`flex flex-col gap-0.5 rounded-lg px-3 py-2.5 transition-all duration-200 hover:bg-primary/5 ${isActive(i, here) ? 'bg-[#ecfff5]' : ''}`}>
+                              <span className={`text-sm font-medium ${isActive(i, here) ? 'text-[#07695c]' : 'text-foreground'}`}>{i.name}</span>
+                              <span className="text-[11px] leading-snug text-muted-foreground">{i.description}</span>
+                            </a>
+                          )
+                          if (!item.items) return link(item)
+                          const open = mobileSub === item.name
+                          return (
+                            <div key={item.name}>
+                              <button
+                                type="button"
+                                aria-expanded={open}
+                                onClick={() => setMobileSub(open ? null : item.name)}
+                                className="flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left hover:bg-primary/5"
+                              >
+                                <ItemText item={item} active={isActive(item, here)} />
+                                <Right open={open} />
+                              </button>
+                              {open && <div className="flex flex-col gap-0.5 pl-4">{item.items.map(link)}</div>}
+                            </div>
+                          )
+                        })}
                       </div>
                     )}
                   </div>

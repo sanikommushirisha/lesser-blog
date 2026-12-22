@@ -10,9 +10,6 @@ Everything below is general information, not personal tax or legal advice. Blog 
 - [NRI tax filing (U.S. and India)](https://lesser.tax/nris): FBAR, FATCA, PFIC, Indian rental income, foreign tax credits and RNOR planning.
 - [NRI services marketplace](https://lesser.tax/marketplace): Indian passport renewal from the U.S. and India income tax return (ITR) filing.
 - [Book a tax expert](https://lesser.tax/dashboard/tax-experts): one-on-one consultations with vetted CPAs and tax experts for U.S. and India tax questions.
-- [Business tax filing](https://lesser.tax/business): Form 1120, 1065 or 1120-S for a flat $100, CPA-reviewed.
-- [Partnership tax filing](https://lesser.tax/business/partnerships): Form 1065 and K-1s at $100 per entity.
-- [Real estate LLC tax filing](https://lesser.tax/business/realestate): Form 1065 plus K-1s at $100 per entity for multi-entity rental investors.
 
 ## Free tools
 

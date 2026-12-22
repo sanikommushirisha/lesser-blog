@@ -40,17 +40,14 @@ export interface FooterColumn {
   links: FooterLink[];
 }
 
-function navItems(label: string): FooterLink[] {
-  const group = NAV_GROUPS.find((g) => g.label === label);
-  return (group?.items ?? []).map(({ name, href }) => ({ name, href }));
-}
+const OFFERS = NAV_GROUPS.flatMap((g) => g.items).find((i) => i.name === "Offers")?.items ?? [];
 
 export const FOOTER_COLUMNS: FooterColumn[] = [
   {
     heading: "Tax Services",
     links: [
-      ...navItems("Individual"),
-      ...navItems("Business"),
+      { name: "Personal Tax Filing", href: "/" },
+      { name: "NRI Tax Filing", href: "/nris" },
       { name: "NRI Services", href: "/marketplace" },
     ],
   },
@@ -71,7 +68,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
   },
   {
     heading: "Employer Offers",
-    links: navItems("Offers"),
+    links: OFFERS.map(({ name, href }) => ({ name, href })),
   },
   {
     heading: "Company",

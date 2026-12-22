@@ -26,10 +26,10 @@ const NRI: Service = {
   cta: 'Get your NRI taxes done right',
 }
 const BUSINESS: Service = {
-  href: '/business',
-  name: 'Business tax filing',
-  pitch: 'Form 1120, 1065 or 1120-S prepared on our platform and reviewed by a CPA, for a flat $100 per return.',
-  cta: 'File your business tax return for $100',
+  href: '/dashboard/tax-experts',
+  name: 'Expert consultation',
+  pitch: 'Talk to a Lesser Tax expert about your entity, its filings and the deadlines that apply to you.',
+  cta: 'Talk to a tax expert',
 }
 const EQUITY: Service = {
   href: '/',

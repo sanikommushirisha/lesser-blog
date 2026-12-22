@@ -7,7 +7,6 @@ import {
 } from "framer-motion";
 import {
   ArrowRight,
-  Briefcase,
   Building,
   Building2,
   CalendarClock,
@@ -79,7 +78,7 @@ function Hero() {
             variants={fadeUp}
             className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl"
           >
-            From U.S. and India returns to business filings and NRI services, manage everything in one
+            From U.S. and India returns to NRI services, manage everything in one
             place, with <span className="whitespace-nowrap font-semibold text-foreground">Big Four-trained CPAs</span> and{" "}
             <span className="whitespace-nowrap font-semibold text-foreground">flat-fee pricing</span>.
           </motion.p>
@@ -264,27 +263,7 @@ const TAX_GROUPS: { flag?: string; icon?: LucideIcon; title: string; desc: strin
       },
     ],
   },
-  {
-    icon: Building2,
-    title: "Business Taxes",
-    desc: "Entity returns for founders and real-estate investors",
-    services: [
-      {
-        badge: "48hr turnaround",
-        title: "Business Tax Filing",
-        desc: "Form 1120, 1065 or 1120-S, CPA-reviewed, with no rush fee.",
-        stat: "$100 flat",
-        href: "/business",
-      },
-      {
-        badge: "Real estate",
-        title: "Rental LLCs",
-        desc: "Simple, per-entity pricing for your rental property LLCs.",
-        stat: "$100/entity",
-        href: "/business/realestate",
-      },
-    ],
-  },
+
 ];
 
 function Taxation() {
@@ -358,16 +337,6 @@ const MARKETPLACE: {
   items: { name: string; href: string }[];
   cta: { label: string; href: string };
 }[] = [
-  {
-    icon: Briefcase,
-    title: "Business",
-    desc: "Filings for partnerships, LLCs and deadlines",
-    items: [
-      { name: "Partnerships: Form 1065 + K-1s", href: "/business/partnerships" },
-      { name: "Real Estate LLCs: $100/entity", href: "/business/realestate" },
-    ],
-    cta: { label: "Explore Business", href: "/business" },
-  },
   {
     icon: FileText,
     title: "Documentation",

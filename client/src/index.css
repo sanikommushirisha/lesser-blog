@@ -987,3 +987,18 @@ html:not([data-hero="b"]) .hero-b-only { display: none; }
     animation: none;
   }
 }
+
+/* Home page, below the hero: the same space between every section. Sections
+   bring no vertical padding of their own; only the dark band pads inside its
+   colour. Scoped to .home-fit, so other pages are not affected. */
+.home-fit {
+  --section-gap: 64px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  padding-block: var(--section-gap);
+}
+@media (min-width: 1024px) {
+  .home-fit { --section-gap: max(64px, calc(120 * var(--fx))); }
+}
+.home-fit > section:not([data-testid="section-comparison"]) { padding-block: 0; }
