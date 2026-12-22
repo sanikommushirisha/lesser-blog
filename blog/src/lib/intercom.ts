@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { isGateOpen } from './lead-magnets'
-import { openIntercomWithText } from '../../../shared/intercom-prefill'
+import { openIntercomEmpty } from '../../../shared/intercom-prefill'
 
 // Lesser workspace. The app_id is public — it only identifies which
 // workspace's Messenger to load; all data access happens server-side.
@@ -64,9 +64,11 @@ export interface PostContext {
 /**
  * Blog-post Messenger:
  * - loads the widget 1s after the post renders (launcher appears)
- * - at 5s, opens the composer with "I'm reading <title> and I have a question: "
- *   typed in. Nothing is sent: the reader finishes the sentence and presses
- *   send, and Intercom only creates a conversation then.
+ * - at 5s, opens the chat on a new, EMPTY message. Never type text in for the
+ *   reader: with "I'm reading <title> and I have a question:" already there, most
+ *   readers pressed send without adding a question (35 of 44 blog chats from 1 to
+ *   17 Dec 2026). Intercom does not send an empty message, so a chat now always
+ *   starts with the reader's own words.
  * - opens on every post the reader opens, each visit, not once per visitor.
  *   Never over the email gate or a sign-up pop-up; it opens on a later post.
  * - post title/slug/category ride along as custom attributes so the inbox
@@ -89,7 +91,7 @@ export function useIntercomForPost(post: PostContext | null) {
     const openTimer = window.setTimeout(() => {
       ensureLoaded(attributes)
       if (isGateOpen() || document.querySelector('[data-lt-popup]')) return
-      openIntercomWithText(`I'm reading "${title}" and I have a question: `)
+      openIntercomEmpty()
     }, AUTO_OPEN_DELAY_MS)
 
     return () => {
