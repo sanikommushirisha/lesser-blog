@@ -2,6 +2,11 @@
 // The portal keeps the same lists in lib/newsletter/popup-leads.ts and checks them
 // again, so a change here needs the same change there.
 
+//
+// The portal refuses ids it does not know, so the newer pop-ups (shared/popups/copy.tsx)
+// use these: "home" for a general sign-up (the page is always sent along), and "offers"
+// with the choice "exittwentyoff" for the 20% exit pop-up. "business" is not shown at the
+// moment.
 export const POPUP_LEAD_IDS = ["home", "marketplace", "business", "offers", "nris"] as const;
 export type PopupLeadId = (typeof POPUP_LEAD_IDS)[number];
 

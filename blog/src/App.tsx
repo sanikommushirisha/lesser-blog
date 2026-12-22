@@ -1,7 +1,8 @@
 import { lazy, Suspense } from 'react'
-import { Routes, Route, Outlet, useMatch, useParams } from 'react-router-dom'
+import { Routes, Route, Outlet, useLocation, useMatch, useParams } from 'react-router-dom'
 import { Nav } from './components/Nav'
 import { Footer } from './components/Footer'
+import { SitePopups } from '../../shared/popups/site-popups'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { BlogList } from './pages/BlogList'
 import { BlogPost } from './pages/BlogPost'
@@ -13,6 +14,8 @@ const StudioPage = lazy(() => import('./pages/StudioPage'))
 function SiteLayout() {
   // The blog list runs into the footer by design; articles and videos keep a gap.
   const archive = useMatch('/') !== null
+  // The router's paths start after /blog; the pop-ups go by the full path on lesser.tax.
+  const { pathname } = useLocation()
   return (
     <div className="flex min-h-screen flex-col">
       <a
@@ -29,6 +32,7 @@ function SiteLayout() {
         </ErrorBoundary>
       </div>
       <Footer spaced={!archive} />
+      <SitePopups path={`/blog${pathname}`} />
     </div>
   )
 }

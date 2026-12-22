@@ -68,7 +68,7 @@ export interface PostContext {
  *   typed in. Nothing is sent: the reader finishes the sentence and presses
  *   send, and Intercom only creates a conversation then.
  * - opens on every post the reader opens, each visit, not once per visitor.
- *   Never over the email gate; it opens on a later post.
+ *   Never over the email gate or a sign-up pop-up; it opens on a later post.
  * - post title/slug/category ride along as custom attributes so the inbox
  *   shows what the visitor was reading and Fin can tailor answers.
  */
@@ -88,7 +88,7 @@ export function useIntercomForPost(post: PostContext | null) {
     const loadTimer = window.setTimeout(() => ensureLoaded(attributes), LOAD_DELAY_MS)
     const openTimer = window.setTimeout(() => {
       ensureLoaded(attributes)
-      if (isGateOpen()) return
+      if (isGateOpen() || document.querySelector('[data-lt-popup]')) return
       openIntercomWithText(`I'm reading "${title}" and I have a question: `)
     }, AUTO_OPEN_DELAY_MS)
 

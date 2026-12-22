@@ -15,22 +15,3 @@ export interface SignupAnswers {
   /** "Tell us about yourself" slugs, e.g. "business_owner". */
   profileDetails?: string[];
 }
-
-const BUSINESS: SignupAnswers = { needHelp: ["business_tax"], profileDetails: ["business_owner"] };
-
-/** The onboarding answers a pop-up's choice already gives. Nothing when the pop-up asked nothing. */
-export function signupAnswers(popup: "marketplace" | "business" | "offers", choice?: string): SignupAnswers | undefined {
-  switch (popup) {
-    case "marketplace":
-      if (choice === "US tax filing") return { taxCountries: ["US"], needHelp: ["tax_filing"] };
-      if (choice === "India tax filing") return { taxCountries: ["IN"], needHelp: ["india_tax_filing"] };
-      if (choice === "Business taxes") return BUSINESS;
-      return undefined;
-    case "business":
-      // Form 1120, 1120-S and 1065 are all business returns.
-      return choice ? BUSINESS : undefined;
-    case "offers":
-      // "Your <employer> offer": the visitor works for a salary.
-      return { profileDetails: ["employee_w2"] };
-  }
-}

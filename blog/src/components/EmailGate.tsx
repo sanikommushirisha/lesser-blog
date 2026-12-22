@@ -11,7 +11,7 @@ import {
   rememberUnlock,
   type Offer,
 } from '../lib/lead-magnets'
-import { markPopupFilled, markPopupShown, popupFilled, popupShownThisSession } from '../../../shared/popup-rules'
+import { gateFilled, markGateFilled, markPopupShown, popupShownThisSession } from '../../../shared/popup-rules'
 
 /** Wraps the part of the article behind the gate; JSON-LD points at this class. */
 export const GATED_CLASS = 'lesser-gated'
@@ -52,7 +52,7 @@ export function EmailGate({ slug }: { slug: string }) {
     // Same rules as the site's pop-ups (shared/popup-rules.ts): once per tab
     // session, and never again after the reader has subscribed. Preview links
     // always show it.
-    if (!isGatePreview() && (popupFilled('email-gate') || popupShownThisSession('email-gate'))) return
+    if (!isGatePreview() && (gateFilled() || popupShownThisSession('email-gate'))) return
     const el = marker.current
     if (!el) return
 
@@ -138,7 +138,7 @@ function GateDialog({ choice, slug, onDone }: { choice: Choice; slug: string; on
       if (!res.ok) throw new Error(String(res.status))
       capture('gate_subscribed', { offer: offer.id, topic, arm, slug })
       rememberUnlock()
-      markPopupFilled('email-gate')
+      markGateFilled()
       setStatus('done')
     } catch {
       // Our outage is not the reader's problem: let them read, and say the

@@ -5,8 +5,8 @@ import { FILLED_COOKIE_MAX_AGE, FILLED_COOKIE_PREFIX } from "@shared/popup-rules
 import { PortalError, portalConfigured, recordPopupLead } from "./portal";
 
 /**
- * Website pop-up leads: the Home, Marketplace, Business, Employer offer and NRI
- * checklist pop-ups send what the visitor typed here, and it is saved in the
+ * Website pop-up leads: every sign-up pop-up and the 20% exit pop-up
+ * (shared/popups) send what the visitor typed here, and it is saved in the
  * portal database (popup_leads, shown in admin Leads > Website pop-ups).
  *
  *   POST /api/newsletters/popup-lead   { email, popup, firstName?, choice?, pagePath?, lsr_trap? }
@@ -77,14 +77,11 @@ export function registerPopupLeadRoutes(app: Express): void {
 
     try {
       await recordPopupLead({ email, popup, firstName, choice, pagePath });
-      // "Filled in" is remembered for 5 years (shared/popup-rules.ts). The cookie is set here
+      // "Went to sign-up" is remembered for 5 years (shared/popup-rules.ts). The cookie is set here
       // as well as in the browser: Safari clears script storage and script-written cookies
       // after 7 days, but keeps a cookie the server sets (up to 400 days).
-      // The NRI pop-up is left out: it counts as filled only once the newsletter sign-up works.
-      if (popup !== "nris") {
-        const secure = req.secure || req.headers["x-forwarded-proto"] === "https" ? "; Secure" : "";
-        res.append("Set-Cookie", `${FILLED_COOKIE_PREFIX}${popup}=1; Path=/; Max-Age=${FILLED_COOKIE_MAX_AGE}; SameSite=Lax${secure}`);
-      }
+      const secure = req.secure || req.headers["x-forwarded-proto"] === "https" ? "; Secure" : "";
+      res.append("Set-Cookie", `${FILLED_COOKIE_PREFIX}signup=1; Path=/; Max-Age=${FILLED_COOKIE_MAX_AGE}; SameSite=Lax${secure}`);
       res.json({ ok: true });
     } catch (err) {
       // The address is never written to the log.

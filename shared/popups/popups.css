@@ -1,0 +1,125 @@
+/* Website pop-ups (dialog.tsx). Plain CSS with its own prefix, because the two
+   apps that use it are on different Tailwind versions. Colours and type are the
+   Figma ones (see the lesser-site-style skill). A bottom sheet on phones, a
+   two-column card from 768px. */
+
+.ltp { position: fixed; inset: 0; z-index: 100000; display: flex; align-items: flex-end; justify-content: center; font: 500 16px/1.5 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif; color: #1d2826; }
+.ltp *, .ltp *::before { box-sizing: border-box; }
+.ltp img { max-width: none; }
+.ltp button { font-family: inherit; cursor: pointer; }
+.ltp :focus-visible { outline: 2px solid #28a291; outline-offset: 2px; }
+.ltp-shade { position: absolute; inset: 0; background: rgb(29 40 38 / 0.55); backdrop-filter: blur(3px); animation: ltp-fade 0.3s ease both; }
+.ltp-box { position: relative; width: 100%; max-height: 94vh; max-height: 94dvh; overflow: hidden auto; overscroll-behavior: contain; background: #fff; border-radius: 28px 28px 0 0; box-shadow: 0 30px 80px rgb(0 0 0 / 0.28); outline: none; animation: ltp-up 0.38s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes ltp-fade { from { opacity: 0; } }
+@keyframes ltp-up { from { opacity: 0; transform: translateY(30px); } }
+
+.ltp-x { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #f1f5f4; color: #1d2826; display: grid; place-items: center; }
+.ltp-x svg { width: 15px; height: 15px; }
+.ltp-exit .ltp-x { background: rgb(255 255 255 / 0.16); color: #fff; }
+
+.ltp-main { margin: 0; padding: 22px 20px calc(24px + env(safe-area-inset-bottom)); }
+.ltp-main h2, .ltp-fan b, .ltp-doc strong, .ltp-off span { font-family: 'Parafina Trial', 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 700; letter-spacing: 0; }
+.ltp-main h2 { margin: 0 0 8px; font-size: 27px; line-height: 1.12; color: #1d2826; text-wrap: balance; }
+.ltp-main p { margin: 0 0 14px; font-size: 15px; line-height: 23px; color: #3e4b48; }
+.ltp-main label, .ltp-ask legend { display: block; margin: 0 0 7px; padding: 0; font-size: 14px; line-height: 20px; font-weight: 700; color: #1d2826; }
+.ltp-main input { display: block; width: 100%; height: 52px; margin: 0 0 12px; padding: 0 16px; border: 1px solid #d3ddda; border-radius: 12px; background: #fff; font: inherit; color: #1d2826; }
+.ltp-main input::placeholder { color: #73807d; }
+.ltp-main input:focus { border-color: #07695c; outline: none; box-shadow: 0 0 0 3px rgb(7 105 92 / 0.2); }
+.ltp-main input[aria-invalid] { border-color: #b42318; }
+.ltp-main .ltp-error { margin: -4px 0 12px; font-size: 14px; line-height: 20px; font-weight: 600; color: #b42318; }
+.ltp-btn { width: 100%; height: 52px; padding: 0 28px; border: 0; border-radius: 99px; background: #07695c; color: #fff; font-size: 15px; font-weight: 800; white-space: nowrap; display: flex; align-items: center; justify-content: center; gap: 9px; transition: background-color 0.15s; }
+.ltp-btn:hover { background: #055247; }
+.ltp-btn:disabled { opacity: 0.6; cursor: default; }
+.ltp-btn svg { width: 16px; height: 16px; }
+.ltp-main small { display: block; margin-top: 12px; font-size: 13px; line-height: 19px; color: #5f6b68; text-align: center; }
+.ltp-no { display: block; margin: 4px auto 0; height: 44px; padding: 0 16px; border: 0; background: none; color: #3e4b48; font-size: 14px; font-weight: 700; }
+.ltp-no + small { margin-top: 0; }
+
+.ltp-ask { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; padding: 0; border: 0; min-width: 0; }
+.ltp-ask button { min-height: 44px; padding: 0 14px; border: 1px solid #d3ddda; border-radius: 99px; background: #fff; color: #1d2826; font-size: 14px; font-weight: 700; }
+.ltp-ask button[aria-pressed='true'] { background: #07695c; border-color: #07695c; color: #fff; }
+
+/* The picture */
+.ltp-art { height: 176px; display: grid; place-items: center; overflow: hidden; background: #dfffed url('/images/home-v2/step-pattern.webp') center / cover no-repeat; }
+.ltp-doc { width: 270px; padding: 12px 18px; border-radius: 16px; background: #fff; box-shadow: 0 18px 40px rgb(7 105 92 / 0.18); }
+.ltp-doc > b { display: block; margin-bottom: 4px; font-size: 14px; }
+.ltp-doc > strong { display: block; margin-bottom: 6px; font-size: 36px; line-height: 1; }
+.ltp-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-top: 1px solid #eaf1ee; font-size: 13px; font-weight: 700; }
+.ltp-row span { margin-left: auto; font-weight: 600; color: #5f6b68; text-align: right; }
+.ltp-row:nth-of-type(n + 4) { display: none; }
+.ltp-bars > div { display: flex; justify-content: space-between; margin-top: 7px; font-size: 13px; font-weight: 700; }
+.ltp-bars > i { display: block; height: 14px; margin-top: 5px; border-radius: 6px; background: #07695c; }
+.ltp-bars > .ltp-gap { background: linear-gradient(90deg, #07695c 0 63%, #ff9d93 63%); }
+.ltp-fan { position: relative; width: 290px; height: 166px; transform: scale(0.92); }
+.ltp-fan > div { position: absolute; width: 230px; padding: 6px 14px; border-radius: 16px; background: #fff; box-shadow: 0 14px 30px rgb(7 105 92 / 0.18); font-size: 13px; line-height: 1.25; font-weight: 600; color: #5f6b68; }
+.ltp-fan b { display: block; font-size: 16px; color: #1d2826; }
+.ltp-fan > :nth-child(1) { left: 0; top: 0; transform: rotate(-2deg); }
+.ltp-fan > :nth-child(2) { right: 0; top: 58px; transform: rotate(1.5deg); }
+.ltp-fan > :nth-child(3) { left: 12px; top: 116px; transform: rotate(-1deg); }
+.ltp-talk { width: 290px; display: grid; gap: 7px; font-size: 13px; font-weight: 700; }
+.ltp-talk span { justify-self: start; padding: 8px 13px; border-radius: 18px 18px 18px 4px; background: #fff; box-shadow: 0 10px 24px rgb(7 105 92 / 0.14); }
+.ltp-talk span:last-child { justify-self: end; border-radius: 18px 18px 4px 18px; background: #07695c; color: #fff; }
+
+/* 20% off */
+.ltp-off { position: relative; isolation: isolate; overflow: hidden; padding: 20px 22px 18px; background: #1a342f; color: #fff; }
+.ltp-off img { position: absolute; z-index: -1; right: -150px; top: -70px; height: 150%; opacity: 0.9; }
+.ltp-off strong { font-size: 60px; line-height: 1; font-weight: 800; letter-spacing: -0.05em; color: #7fe0cf; }
+.ltp-off span { margin-left: 8px; font-size: 30px; line-height: 1.05; }
+.ltp-off small { display: block; margin-top: 2px; font-size: 14px; color: #d7e3e0; }
+.ltp-prices { display: flex; gap: 8px; margin: 0 0 14px; }
+.ltp-prices div { flex: 1; min-width: 0; padding: 7px 4px; border: 1px solid #e0e8e5; border-radius: 14px; font-size: 12px; font-weight: 700; color: #5f6b68; text-align: center; }
+.ltp-prices b { display: block; font-size: 17px; line-height: 1.25; font-weight: 800; letter-spacing: -0.02em; color: #07695c; }
+.ltp-prices s { font-weight: 600; }
+
+/* Short phones: the form matters more than the picture. */
+@media (max-width: 767px) and (max-height: 700px) {
+  .ltp-art { display: none; }
+  .ltp-box:not(.ltp-exit) .ltp-main { padding-top: 26px; }
+  .ltp-box:not(.ltp-exit) h2 { padding-right: 48px; }
+}
+
+@media (min-width: 768px) {
+  .ltp { align-items: center; padding: 24px; }
+  .ltp-box { display: grid; grid-template-columns: minmax(0, 0.74fr) minmax(0, 1fr); width: 920px; max-width: 100%; max-height: 100%; border-radius: 32px; }
+  .ltp-x { top: 16px; right: 16px; }
+  .ltp-exit .ltp-x { background: #f1f5f4; color: #1d2826; }
+  .ltp-main { padding: 56px 44px 40px; }
+  .ltp-exit .ltp-main { padding-bottom: 28px; }
+  .ltp-main h2 { margin-bottom: 12px; padding-right: 18px; font-size: 38px; line-height: 1.1; }
+  .ltp-main p { margin-bottom: 22px; font-size: 16px; line-height: 27px; }
+  .ltp-art { height: auto; padding: 24px; }
+  .ltp-doc { width: 100%; max-width: 292px; padding: 20px 22px; border-radius: 18px; }
+  .ltp-doc > b { margin-bottom: 8px; font-size: 16px; }
+  .ltp-doc > strong { margin-bottom: 12px; font-size: 52px; }
+  .ltp-row { padding: 10px 0; font-size: 14px; }
+  .ltp-row span { font-size: 13px; }
+  .ltp-row:nth-of-type(n + 4) { display: flex; }
+  .ltp-bars > div { margin-top: 12px; }
+  .ltp-bars > i { height: 22px; }
+  .ltp-fan { height: 250px; transform: none; }
+  .ltp-fan > div { padding: 16px 18px; line-height: 1.5; }
+  .ltp-fan b { font-size: 22px; }
+  .ltp-fan > :nth-child(1) { top: 4px; transform: rotate(-5deg); }
+  .ltp-fan > :nth-child(2) { top: 82px; transform: rotate(3deg); }
+  .ltp-fan > :nth-child(3) { top: 164px; transform: rotate(-2deg); }
+  .ltp-talk { width: 100%; max-width: 300px; gap: 12px; font-size: 15px; }
+  .ltp-talk span { padding: 13px 16px; }
+  .ltp-off { display: flex; flex-direction: column; justify-content: center; padding: 44px; }
+  .ltp-off strong { font-size: 124px; }
+  .ltp-off span { margin: 0; font-size: 46px; }
+  .ltp-off small { margin-top: 14px; font-size: 16px; }
+  .ltp-prices { margin-bottom: 20px; }
+  .ltp-prices div { padding: 11px 8px; font-size: 13px; }
+  .ltp-prices b { font-size: 21px; }
+}
+
+@media (min-width: 768px) and (max-width: 919px) {
+  .ltp-main { padding: 48px 30px 32px; }
+  .ltp-off { padding: 28px; }
+  .ltp-off strong { font-size: 96px; }
+  .ltp-main h2 { font-size: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ltp-shade, .ltp-box { animation: none; }
+}

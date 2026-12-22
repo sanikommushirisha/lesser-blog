@@ -1,33 +1,39 @@
-// One set of showing rules for every website pop-up (and the home page chat).
+// One set of showing rules for every website pop-up (shared/popups).
 //
-//   1. Never for a visitor who is signed in (the home chat is the one exception).
-//   2. Never again for 5 years once the visitor has filled it in. Each pop-up
-//      counts on its own: filling in one does not hide the others.
-//   3. Opens after POPUP_DELAY_MS on the page, or once the visitor has scrolled
-//      POPUP_SCROLL_SHARE of it, whichever comes first. Same on desktop and phones.
-//   4. Closing it hides it for the rest of the browser tab's session. A new tab,
-//      or a visit after the tab was closed, shows it again. Once a pop-up has
-//      opened it counts as shown, even if the visitor leaves the page without
-//      closing it.
+//   1. Never for a visitor who is signed in, nor for one who already went to
+//      sign-up from a pop-up (remembered for 5 years).
+//   2. The sign-up pop-up opens after POPUP_DELAY_MS on the page, or once the
+//      visitor has scrolled POPUP_SCROLL_SHARE of it, whichever comes first.
+//      Same on desktop and phones.
+//   3. Each sign-up pop-up shows once per browser tab session. Once it has opened
+//      it counts as shown, even if the visitor leaves without closing it.
+//   4. The 20% pop-up opens when the visitor is about to leave (popups/watch.ts),
+//      once ever. From the moment it has opened, that was the one offer: closing
+//      it, a refresh or a closed tab all end it.
 //
-// "Filled in" is remembered twice, because no single place lasts 5 years in
-// every browser: localStorage keeps a date (5 years, the blog on the same domain
-// reads it too), and a cookie covers the browsers that clear script storage
-// (Safari). Chrome and Safari cut any cookie to 400 days, so the cookie alone
-// would forget after about 13 months. "Shown" is sessionStorage: it belongs to
-// one tab and goes when the tab is closed.
+// "Signed up" and "20% seen" are remembered twice, because no single place lasts
+// 5 years in every browser: localStorage keeps a date (5 years, shared with the
+// blog on the same domain), and a cookie covers the browsers that clear script
+// storage (Safari). Chrome and Safari cut any cookie to 400 days, so the cookie
+// alone would forget after about 13 months. "Shown" is sessionStorage: it belongs
+// to one tab and goes when the tab is closed.
 //
 // Browser only: call these from effects and event handlers, never in render
 // (pages are prerendered).
 
 import type { SignupAnswers } from "./popup-answers";
 
-export type PopupId = "marketplace" | "nris" | "business" | "offers" | "tools" | "passport" | "home-chat" | "email-gate";
+export type PopupId =
+  | "home" | "nris" | "marketplace" | "experts" | "offers"
+  | "tools" | "estimator" | "rsu" | "k401" | "ticker" | "glossary" | "passport"
+  | "blog" | "webinars" | "newsletters" | "email-gate";
 
-/** How long a visitor stays on a page (tab in view) before a pop-up opens. */
+/** How long a visitor stays on a page (tab in view) before the sign-up pop-up opens. */
 export const POPUP_DELAY_MS = 15_000;
-/** The share of the page (0 to 1) that opens a pop-up when scrolled. */
-export const POPUP_SCROLL_SHARE = 0.3;
+/** The share of the page (0 to 1) that opens the sign-up pop-up when scrolled. */
+export const POPUP_SCROLL_SHARE = 0.5;
+/** The 20% pop-up never opens in the first seconds of a page. */
+export const EXIT_MIN_MS = 10_000;
 
 const FIVE_YEARS_MS = 5 * 365 * 24 * 60 * 60 * 1000;
 
@@ -36,19 +42,15 @@ export const FILLED_COOKIE_PREFIX = "lt-popup-done-";
 /** 400 days, the longest a browser keeps a cookie. */
 export const FILLED_COOKIE_MAX_AGE = 400 * 24 * 60 * 60;
 
-/**
- * Before 22 Dec 2026 pop-ups were grouped, and the cookie `lt-popup-<group>=done`
- * meant "filled in". Visitors who filled one in then are still counted.
- */
-const LEGACY_GROUP: Partial<Record<PopupId, string>> = {
-  marketplace: "cpa",
-  nris: "news",
-  "email-gate": "news",
-  business: "biz",
-  offers: "offer",
-  tools: "tools",
-  passport: "passport",
-};
+/** What is remembered for years: went to sign-up from any pop-up, saw the 20% offer, joined through the blog's email gate. */
+type Remembered = "signup" | "exit" | "email-gate";
+
+/** Pop-ups that led to sign-up before they all did (until 23 Dec 2026): filling one in still counts. */
+const LEGACY_SIGNUP: [id: string, group: string][] = [
+  ["marketplace", "cpa"],
+  ["offers", "offer"],
+  ["business", "biz"],
+];
 
 function hasCookie(name: string, value: string): boolean {
   try {
@@ -58,21 +60,17 @@ function hasCookie(name: string, value: string): boolean {
   }
 }
 
-/** Rule 2: the visitor filled this pop-up in at some point in the last 5 years. */
-export function popupFilled(id: PopupId): boolean {
+function remembered(id: string): boolean {
   try {
     const at = Number(localStorage.getItem(`${FILLED_COOKIE_PREFIX}${id}`));
     if (at && Date.now() - at < FIVE_YEARS_MS) return true;
   } catch {
     // Storage blocked: the cookie below still answers.
   }
-  if (hasCookie(`${FILLED_COOKIE_PREFIX}${id}`, "1")) return true;
-  const legacy = LEGACY_GROUP[id];
-  return legacy ? hasCookie(`lt-popup-${legacy}`, "done") : false;
+  return hasCookie(`${FILLED_COOKIE_PREFIX}${id}`, "1");
 }
 
-/** The visitor filled the pop-up in (or took its one action): never show it again. */
-export function markPopupFilled(id: PopupId) {
+function remember(id: Remembered) {
   try {
     localStorage.setItem(`${FILLED_COOKIE_PREFIX}${id}`, String(Date.now()));
   } catch {
@@ -86,9 +84,22 @@ export function markPopupFilled(id: PopupId) {
   }
 }
 
+/** Rule 1: the visitor already went to sign-up from a pop-up. */
+export const signedUpFromPopup = () =>
+  remembered("signup") || LEGACY_SIGNUP.some(([id, group]) => remembered(id) || hasCookie(`lt-popup-${group}`, "done"));
+export const markSignedUp = () => remember("signup");
+
+/** Rule 4: the 20% offer has been shown, so it is gone. */
+export const exitSeen = () => remembered("exit");
+export const markExitSeen = () => remember("exit");
+
+/** The blog's email gate (off until its PDFs are signed off): the reader subscribed. */
+export const gateFilled = () => remembered("email-gate") || hasCookie("lt-popup-news", "done");
+export const markGateFilled = () => remember("email-gate");
+
 const SHOWN_KEY_PREFIX = "lt-popup-shown-";
 
-/** Rule 4: the pop-up already opened in this tab's session. */
+/** Rule 3: the pop-up already opened in this tab's session. */
 export function popupShownThisSession(id: PopupId): boolean {
   try {
     return sessionStorage.getItem(`${SHOWN_KEY_PREFIX}${id}`) === "1";
