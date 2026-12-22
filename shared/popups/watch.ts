@@ -20,6 +20,17 @@ export function anotherDialogOpen() {
   return Boolean(document.querySelector('[role="dialog"][aria-modal="true"]:not([data-lt-popup])'));
 }
 
+/** The visitor has started typing a question in the Intercom chat: a pop-up would cover it. */
+function typingInChat() {
+  try {
+    const frame = document.querySelector<HTMLIFrameElement>('iframe[name="intercom-messenger-frame"]');
+    const box = frame?.contentDocument?.querySelector<HTMLElement>('[contenteditable="true"][role="textbox"], .messenger-rte-content');
+    return Boolean(box?.textContent?.trim());
+  } catch {
+    return false;
+  }
+}
+
 const popupOpen = () => Boolean(document.querySelector("[data-lt-popup]"));
 
 /**
@@ -37,6 +48,8 @@ export function watchPopupTrigger(onFire: (cause: PopupCause, label?: string) =>
     if (fired || anotherDialogOpen() || popupOpen()) return;
     fired = true;
     stop();
+    // Mid-question in the chat: no sign-up pop-up on this page view at all.
+    if (cause !== "action" && typingInChat()) return;
     onFire(cause, label);
   };
 
@@ -111,7 +124,7 @@ export function watchExitIntent(onLeave: (cause: ExitCause) => void): () => void
 
   if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
     const onOut = (e: MouseEvent) => {
-      if (!e.relatedTarget && e.clientY <= 0 && !early() && !anotherDialogOpen()) onLeave("mouse");
+      if (!e.relatedTarget && e.clientY <= 0 && !early() && !anotherDialogOpen() && !typingInChat()) onLeave("mouse");
     };
     document.addEventListener("mouseout", onOut);
     return () => document.removeEventListener("mouseout", onOut);
@@ -133,7 +146,7 @@ export function watchExitIntent(onLeave: (cause: ExitCause) => void): () => void
     }
     // A finger moved it, not an in-page link that scrolls to the top.
     const swiped = now - touchedAt < 1000;
-    if (swiped && deepest >= EXIT_DEPTH && peak.y - y > window.innerHeight * EXIT_SWIPE_SHARE && !early() && !anotherDialogOpen()) {
+    if (swiped && deepest >= EXIT_DEPTH && peak.y - y > window.innerHeight * EXIT_SWIPE_SHARE && !early() && !anotherDialogOpen() && !typingInChat()) {
       peak = { y, at: now };
       onLeave("scroll-up");
     }
