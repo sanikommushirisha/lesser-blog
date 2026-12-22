@@ -4,8 +4,6 @@ import {
   ArrowRight,
   BadgePercent,
   BookUser,
-  Briefcase,
-  Building,
   ClipboardList,
   Eye,
   FileText,
@@ -64,35 +62,6 @@ const CATEGORIES: Category[] = [
         desc: "File your Indian return from the U.S. (interest, rent, capital gains and DTAA benefits) with vetted CAs.",
         tag: "From $69",
         href: "/marketplace",
-      },
-    ],
-  },
-  {
-    id: "business",
-    label: "Business",
-    icon: Briefcase,
-    subtitle: "Entity returns for founders and investors",
-    services: [
-      {
-        icon: Briefcase,
-        name: "Business Tax Filing",
-        desc: "Form 1120, 1065 or 1120-S, CPA-reviewed with a 48-hour turnaround and no rush fee.",
-        tag: "$100 flat",
-        href: "/business",
-      },
-      {
-        icon: Users,
-        name: "Partnerships & K-1s",
-        desc: "Form 1065 and K-1s for partnerships and real-estate investors.",
-        tag: "$100/entity",
-        href: "/business/partnerships",
-      },
-      {
-        icon: Building,
-        name: "Real Estate LLCs",
-        desc: "Simple per-entity pricing for your rental property LLCs.",
-        tag: "$100/entity",
-        href: "/business/realestate",
       },
     ],
   },
@@ -306,7 +275,7 @@ export default function DashboardMarketplacePage() {
         eyebrow="Marketplace"
         title="Expert services for"
         highlight="global Indians"
-        intro="Expert help with taxation, business filings and documentation. Our CPAs provide personalised solutions for all your needs, 100% digital."
+        intro="Expert help with taxation and documentation. Our CPAs provide personalised solutions for all your needs, 100% digital."
         aside={<TeamAside />}
       />
 

@@ -1,58 +1,37 @@
-import { BODY, GUTTER, H3_48, IMG, SectionIntro } from "./home-ui";
+import { BODY, GUTTER, IMG, SectionIntro } from "./home-ui";
 
-const TRADITIONAL = ["Generalist approach", "Manual back-and-forth", "File and forget", "Hourly billing, no cap"];
-const LESSER = [
-  "Built for equity & complexity",
-  "Intelligent automation, zero friction",
-  "Proactive year-round planning",
-  "Flat annual fee",
+const ROWS = [
+  { area: "Tax expertise", cpa: "Generalist approach", lesser: "Built for equity & complexity", tools: "Misses complex equity details" },
+  { area: "Process", cpa: "Manual back-and-forth", lesser: "Intelligent automation, zero friction", tools: "No proactive planning" },
+  { area: "Ongoing support", cpa: "File and forget", lesser: "Proactive year-round planning", tools: "High risk of costly errors" },
+  { area: "Pricing", cpa: "Hourly billing, no cap", lesser: "Flat annual fee", tools: "Limited expert support" },
+  { area: "Tax strategy", cpa: "Reactive", lesser: "Proactive", tools: "Reactive" },
 ];
 
-function Card({ lesser }: { lesser: boolean }) {
-  const items = lesser ? LESSER : TRADITIONAL;
+const CELL = "px-3 lg:px-[calc(32*var(--fx))]";
+/** The two other columns are boxed by a teal outline; on phones they move below the table. */
+const CPA = `hidden md:table-cell border-l-4 border-[#28a291] ${CELL}`;
+const TOOLS = `hidden md:table-cell border-r-4 border-[#28a291] ${CELL}`;
+const LESSER = `bg-[#07695c] ${CELL} max-md:px-4`;
+
+function Point({ good, children }: { good?: boolean; children: string }) {
   return (
-    <div
-      className={`flex flex-1 flex-col overflow-hidden rounded-[calc(20*var(--fx))] ${lesser ? "bg-[#07695c]" : "bg-[#25312f]"}`}
-      data-testid={lesser ? "card-comparison-lesser" : "card-comparison-traditional"}
-    >
-      <div className="flex flex-col gap-[calc(32*var(--fx))] p-[calc(32*var(--fx))]">
-        <h3
-          className={`w-fit rounded-[calc(99*var(--fx))] bg-white px-2 py-1 text-center text-[14px] font-extrabold leading-6 sm:min-w-[calc(155*var(--fx))] ${
-            lesser ? "text-[#07695c]" : "text-[#778491]"
-          }`}
-        >
-          {lesser ? "The lesser way" : "Traditional CPA"}
-        </h3>
-        <ul className="flex flex-col gap-[calc(32*var(--fx))]">
-          {items.map((t) => (
-            <li key={t} className="flex items-center gap-2 text-[16px] font-semibold leading-8 text-white">
-              <img
-                src={`${IMG}/${lesser ? "check-circle-white" : "close-circle"}.svg`}
-                alt=""
-                width={28}
-                height={28}
-                className="size-7 shrink-0"
-              />
-              {t}
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div className="mt-auto flex items-center justify-between gap-4 border-t-[3px] border-dashed border-white p-[calc(32*var(--fx))]">
-        <p className="text-[14px] font-extrabold leading-6 text-white">TAX STRATEGY</p>
-        <p
-          className={`${H3_48} ${
-            lesser ? "text-white" : "text-[#ff3838]"
-          }`}
-        >
-          {lesser ? "PROACTIVE" : "REACTIVE"}
-        </p>
-      </div>
-    </div>
+    <span className="flex items-center gap-2">
+      <img src={`${IMG}/${good ? "check-circle-white" : "close-circle"}.svg`} alt="" width={24} height={24} className="size-6 shrink-0" />
+      {children}
+    </span>
   );
 }
 
-/** Figma "Frame 161" (247:497653): dark section, Traditional CPA vs the Lesser way. */
+function Pill({ children }: { children: string }) {
+  return (
+    <span className="inline-block min-w-[155px] rounded-[99px] bg-white/10 px-3 py-2 text-center text-white text-[14px] font-bold leading-6 md:min-w-0 lg:min-w-[calc(155*var(--fx))]">
+      {children}
+    </span>
+  );
+}
+
+/** Figma "Frame 181" (851:118397): Lesser against a traditional CPA and generic tax tools. */
 export function ComparisonSection() {
   return (
     <section
@@ -74,10 +53,76 @@ export function ComparisonSection() {
             See how we compare to a traditional CPA across the areas that matter most.
           </p>
         </SectionIntro>
-        {/* Phones show the Lesser card first, as in the phone frame. */}
-        <div className="flex w-full max-w-[calc(1058*var(--fx))] flex-col-reverse gap-[calc(40*var(--fx))] md:flex-row">
-          <Card lesser={false} />
-          <Card lesser />
+
+        <div className="w-full max-w-[max(900px,calc(1380*var(--fx)))] text-white" data-testid="table-comparison">
+          <table className="w-full table-fixed border-separate border-spacing-0 text-left text-[16px] font-semibold leading-8">
+            <colgroup>
+              <col className="w-[40%] md:w-[15%]" />
+              <col className="hidden md:table-column" />
+              <col />
+              <col className="hidden md:table-column" />
+            </colgroup>
+            <thead>
+              {/* The Lesser column starts and ends outside the outline. */}
+              <tr aria-hidden="true" className="h-8 lg:h-[calc(48*var(--fx))]">
+                <td />
+                <td className="hidden md:table-cell" />
+                <td className="rounded-t-[20px] bg-[#07695c] md:rounded-none" />
+                <td className="hidden md:table-cell" />
+              </tr>
+              <tr className="align-middle">
+                <th scope="col" className="pb-[calc(28*var(--fx))] pt-8 lg:pt-[calc(24*var(--fx))] font-bold">Approach</th>
+                <th scope="col" className={`${CPA} border-t-4 pb-[calc(28*var(--fx))] pt-8 lg:pt-[calc(24*var(--fx))]`}>
+                  <Pill>Traditional CPA</Pill>
+                </th>
+                <th scope="col" className={`${LESSER} pb-[calc(28*var(--fx))] pt-8 lg:pt-[calc(24*var(--fx))]`}>
+                  <img src={`${IMG}/lesser-logo-white.webp`} alt="Lesser" width={512} height={121} loading="lazy" className="h-auto w-[136px]" />
+                </th>
+                <th scope="col" className={`${TOOLS} border-t-4 pb-[calc(28*var(--fx))] pt-8 lg:pt-[calc(24*var(--fx))]`}>
+                  <Pill>Generic tax tools</Pill>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {ROWS.map((r) => (
+                <tr key={r.area}>
+                  <th scope="row" className="py-4 lg:py-[calc(10*var(--fx))] pr-2 font-bold">{r.area}</th>
+                  <td className={`${CPA} py-4 lg:py-[calc(10*var(--fx))]`}><Point>{r.cpa}</Point></td>
+                  <td className={`${LESSER} py-4 lg:py-[calc(10*var(--fx))]`}><Point good>{r.lesser}</Point></td>
+                  <td className={`${TOOLS} py-4 lg:py-[calc(10*var(--fx))]`}><Point>{r.tools}</Point></td>
+                </tr>
+              ))}
+              <tr aria-hidden="true" className="h-4">
+                <td />
+                <td className={`${CPA} border-b-4`} />
+                <td className="bg-[#07695c]" />
+                <td className={`${TOOLS} border-b-4`} />
+              </tr>
+              <tr aria-hidden="true" className="h-8 lg:h-[calc(48*var(--fx))]">
+                <td />
+                <td className="hidden md:table-cell" />
+                <td className="rounded-b-[20px] bg-[#07695c] md:rounded-none" />
+                <td className="hidden md:table-cell" />
+              </tr>
+            </tbody>
+          </table>
+
+          {/* Phones: the other two options under the Lesser column, as in the phone frame. */}
+          <div className="ml-[40%] flex flex-col gap-8 px-4 pt-8 text-[16px] font-semibold leading-8 md:hidden">
+            {(["cpa", "tools"] as const).map((key) => (
+              <div key={key} className="flex flex-col gap-8">
+                <h3><Pill>{key === "cpa" ? "Traditional CPA" : "Generic tax tools"}</Pill></h3>
+                <ul className="flex flex-col gap-8">
+                  {ROWS.map((r) => (
+                    <li key={r.area}>
+                      <span className="sr-only">{r.area}: </span>
+                      <Point>{r[key]}</Point>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

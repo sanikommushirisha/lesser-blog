@@ -46,12 +46,6 @@ const EMPLOYERS: Record<string, string> = {
   riverisland: "River Island",
 };
 
-/** 1 January to 15 March, the run-up to the partnership and S corp deadline. */
-function businessSeason() {
-  const d = new Date();
-  return d.getMonth() < 2 || (d.getMonth() === 2 && d.getDate() <= 15);
-}
-
 const GATE_UNLOCK_KEY = "lsr_gate_unlocked";
 function onLesserWeekly() {
   try {
@@ -65,7 +59,6 @@ const POPUPS: PopupDef[] = [
   // The home page has no pop-up: it opens the Intercom chat instead (home-chat.tsx, LD-207).
   { id: "marketplace", match: (p) => p === "/marketplace" },
   { id: "nris", match: (p) => p === "/nris", skip: onLesserWeekly },
-  { id: "business", match: (p) => /^\/business(\/partnerships|\/realestate)?$/.test(p), skip: () => !businessSeason() },
   { id: "offers", match: (p) => /^\/offers\/[a-z]+$/.test(p) },
   { id: "tools", match: (p) => p === "/tools" },
   { id: "passport", match: (p) => /^\/tools\/indian-passport-forms(\/[^/]+)?$/.test(p), action: "passport-download" },
@@ -195,35 +188,6 @@ function PopupBody({ def, path, label, onClose, onActed }: { def: PopupDef; path
               onActed(choice);
               await saveLead({ email, popup: "marketplace", choice });
               goToSignup("marketplace", email, { detail: choice, answers: signupAnswers("marketplace", choice) });
-            }}
-          />
-        </SplitShell>
-      );
-    case "business":
-      return (
-        <SplitShell
-          onClose={onClose}
-          side={
-            <>
-              <h2 className={`${DISPLAY} m-0 mb-3 text-[30px] leading-[1.12] text-white md:text-[42px]`}>Don't miss March 15</h2>
-              <p className="m-0 hidden text-[16px] leading-7 text-[#d7e3e0] md:block">
-                Calendar-year partnerships and S corporations generally file by March 15.
-              </p>
-            </>
-          }
-        >
-          <SignupForm
-            title="File your business return"
-            intro="Upload your documents and let our team handle the rest."
-            choices={{ label: "Your return", options: ["Form 1120", "Form 1120-S", "Form 1065"], start: 1 }}
-            emailLabel="Work email"
-            placeholder="you@company.com"
-            button="Start my return"
-            trust={["48hr turnaround", "CPA-reviewed", "Review before you pay"]}
-            onSubmit={async (email, _n, choice) => {
-              onActed(choice);
-              await saveLead({ email, popup: "business", choice });
-              goToSignup("business", email, { detail: choice, answers: signupAnswers("business", choice) });
             }}
           />
         </SplitShell>

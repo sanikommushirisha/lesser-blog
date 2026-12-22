@@ -996,3 +996,75 @@ html:not([data-hero="b"]) .hero-b-only { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .lt-popup-fade, .lt-popup-in { animation: none; }
 }
+
+/* Home page, below the hero: tighter lines on every screen, and on desktop
+   each section fits within one screen (only as tall as its content). --fx follows the window height as well as its
+   width there, so a section keeps its proportions on any laptop. Scoped to
+   .home-fit: other pages that share these components are not affected. */
+.home-fit section :is(p, li, th, td, figcaption, blockquote) { line-height: 1.55; }
+.home-fit section :is(h2, h3, .font-display) { line-height: 1.2; }
+.home-fit section h3 button { line-height: 1.55; }
+
+@media (min-width: 1024px) {
+  .home-fit {
+    --fx: clamp(0.5px, min(0.052083vw, 0.1vh), 1px);
+    --nav: max(64px, min(100px, 5.2083vw));
+  }
+  .home-fit section {
+    scroll-margin-top: calc(var(--nav) + 16px);
+    /* The content column is the 1680px of the design, scaled with --fx. */
+    padding-inline: max(32px, calc((100% - 1680 * var(--fx)) / 2));
+  }
+  .home-fit section h2 { font-size: max(30px, calc(60 * var(--fx))); }
+  .home-fit section h3.font-display { font-size: max(19px, calc(32 * var(--fx))); }
+  .home-fit section > div { gap: calc(32 * var(--fx)); }
+
+  /* Plans: less space inside the cards. */
+  .home-fit [data-testid^="card-plan-"] { gap: calc(20 * var(--fx)); }
+  .home-fit [data-testid^="card-plan-"] ul { gap: calc(10 * var(--fx)); }
+
+  /* Reviews: three across, smaller cards. */
+  .home-fit [data-testid="section-google-reviews"] > div { gap: calc(20 * var(--fx)); }
+  .home-fit [data-testid="section-google-reviews"] ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(20 * var(--fx)); }
+  .home-fit [data-testid="section-google-reviews"] ul > li { gap: calc(16 * var(--fx)); padding: calc(24 * var(--fx)); }
+  .home-fit [data-testid="section-google-reviews"] li > div { gap: calc(8 * var(--fx)); }
+  .home-fit [data-testid="section-google-reviews"] blockquote { font-size: max(13px, calc(16 * var(--fx))); }
+}
+
+/* Short laptop windows: text stops shrinking at its floor, so trim the rest. */
+@media (min-width: 1024px) and (max-height: 760px) {
+  .home-fit section h2 { font-size: max(28px, calc(56 * var(--fx))); }
+  .home-fit section > div { gap: calc(20 * var(--fx)); }
+  .home-fit section :is(p, li, th, td, figcaption) { line-height: 1.45; }
+  .home-fit [data-testid="section-google-reviews"] ul { gap: 10px; }
+  .home-fit [data-testid="section-google-reviews"] ul > li { gap: 8px; padding: 12px 16px; }
+  .home-fit [data-testid="section-google-reviews"] blockquote { font-size: 13px; line-height: 1.4; }
+}
+
+/* The equity section carries the most text: tighter type so it fits one screen. */
+@media (min-width: 1024px) {
+  .home-fit [data-testid="section-quick-answer"] :is(p, li, figcaption) { font-size: max(12px, calc(15 * var(--fx))); line-height: 1.4; }
+  .home-fit [data-testid="section-quick-answer"] .font-display { font-size: max(18px, calc(28 * var(--fx))); }
+}
+
+@media (min-width: 1024px) and (max-height: 700px) {
+  .home-fit [data-testid="section-google-reviews"] > div { gap: 10px; }
+  .home-fit [data-testid="section-google-reviews"] ul > li { padding: 8px 14px; gap: 4px; }
+  .home-fit [data-testid="section-google-reviews"] ul { gap: 8px; }
+  .home-fit [data-testid="section-google-reviews"] blockquote { font-size: 12px; line-height: 1.35; }
+}
+
+/* The same space between every section, on every screen. Sections have no
+   vertical padding of their own; only the dark band pads inside its colour. */
+.home-fit {
+  --section-gap: 56px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  padding-block: var(--section-gap);
+}
+@media (min-width: 1024px) {
+  .home-fit { --section-gap: clamp(56px, 10vh, 96px); }
+}
+.home-fit > section { padding-block: 0; }
+.home-fit > section[data-testid="section-comparison"] { padding-block: calc(var(--section-gap) * 0.75); }

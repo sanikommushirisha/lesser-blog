@@ -1,8 +1,55 @@
-import { ArrowRight, ChevronDown, Menu } from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronRight, Menu } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
 import { useState, useEffect, useRef } from "react";
 import lesserLogo from "@assets/lesser_logo_wordmark.png";
-import { NAV_GROUPS } from "@shared/nav-links";
+import { NAV_GROUPS, isActive, type NavItem } from "@shared/nav-links";
+
+const slug = (name: string) => name.toLowerCase().replace(/\s+/g, "-");
+
+function ItemText({ item, compact = false, active = false }: { item: NavItem; compact?: boolean; active?: boolean }) {
+  return (
+    <span className="flex flex-col gap-0.5">
+      <span className={`text-sm font-semibold text-foreground transition-colors duration-200 group-hover/item:text-primary ${active ? "!text-[#07695c] !font-bold" : ""}`}>{item.name}</span>
+      {!compact && <span className="text-xs leading-snug text-foreground/70">{item.description}</span>}
+    </span>
+  );
+}
+
+const ITEM = "group/item flex w-full items-center justify-between gap-3 rounded-lg px-3.5 py-2.5 text-left transition-all duration-200 hover:bg-primary/5";
+
+/** One dropdown row. A row with its own list opens it to the right on hover or keyboard focus. */
+function MenuItem({ item, last, here }: { item: NavItem; last: boolean; here: string }) {
+  const link = (i: NavItem, compact = false) => i.disabled ? (
+    <div key={i.name} aria-disabled="true" className="rounded-lg px-3.5 py-2.5 cursor-not-allowed select-none opacity-40" data-testid={`link-nav-${slug(i.name)}`}>
+      <ItemText item={i} compact={compact} />
+    </div>
+  ) : (
+    <a key={i.name} href={i.href} aria-current={isActive(i, here) ? "page" : undefined} className={`${ITEM} ${isActive(i, here) ? "bg-[#ecfff5]" : ""}`} data-testid={`link-nav-${slug(i.name)}`}>
+      <ItemText item={i} compact={compact} active={isActive(i, here)} />
+    </a>
+  );
+  if (!item.items) return link(item);
+  const compact = item.items.length > 4;
+  const Row = item.href ? "a" : "button";
+  return (
+    <div className="group/sub relative">
+      <Row
+        {...(item.href ? { href: item.href } : { type: "button" as const })}
+        aria-haspopup="true"
+        className={`${ITEM} group-hover/sub:bg-primary/5 ${isActive(item, here) ? "bg-[#ecfff5]" : ""}`}
+        data-testid={`link-nav-${slug(item.name)}`}
+      >
+        <ItemText item={item} active={isActive(item, here)} />
+        <ChevronRight className="h-4 w-4 shrink-0 text-foreground/60" aria-hidden="true" />
+      </Row>
+      <div
+        className={`invisible absolute left-full pl-3 opacity-0 transition-all duration-200 group-focus-within/sub:visible group-focus-within/sub:opacity-100 group-hover/sub:visible group-hover/sub:opacity-100 ${last ? "-bottom-1.5" : "-top-1.5"}`}
+      >
+        <div className="min-w-[260px] rounded-xl border border-border/60 bg-white p-1.5 shadow-xl shadow-black/8">{item.items.map((i) => link(i, compact))}</div>
+      </div>
+    </div>
+  );
+}
 
 function createRipple(e: React.MouseEvent<HTMLElement>) {
   const el = e.currentTarget;
@@ -16,7 +63,7 @@ function createRipple(e: React.MouseEvent<HTMLElement>) {
 }
 
 interface SharedNavbarProps {
-  variant: "individual" | "business";
+  variant: "individual";
   sourcePage: string;
   /** Just the logo and one button: used by single-purpose landing pages (the webinar page). */
   minimal?: boolean;
@@ -43,7 +90,6 @@ interface SharedNavbarProps {
 }
 
 export default function SharedNavbar({
-  variant,
   sourcePage,
   minimal = false,
   cta,
@@ -58,6 +104,16 @@ export default function SharedNavbar({
   const [scrolled, setScrolled] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
+  // The current page, for the green highlight. Read after render so the
+  // prerendered HTML and the first browser render match.
+  const [here, setHere] = useState("");
+  useEffect(() => {
+    const read = () => setHere(window.location.pathname + window.location.hash);
+    read();
+    window.addEventListener("hashchange", read);
+    return () => window.removeEventListener("hashchange", read);
+  });
+  const [mobileSub, setMobileSub] = useState<string | null>(null);
   const dropdownTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -91,7 +147,7 @@ export default function SharedNavbar({
   };
 
   const figma = appearance !== "default";
-  const ctaLabel = cta?.label ?? (figma ? "Get started" : variant === "business" ? "Start Your Return" : "Get Started");
+  const ctaLabel = cta?.label ?? (figma ? "Get started" : "Get Started");
   const ctaHref = cta?.href ?? "https://lesser.tax/app/auth/sign-up";
   // Returning clients go straight to the login screen, not sign-up.
   const loginHref = "https://lesser.tax/app/auth/login";
@@ -142,7 +198,7 @@ export default function SharedNavbar({
                 >
                   <button
                     aria-expanded={figma ? openDropdown === group.label : undefined}
-                    className={`flex items-center gap-1 rounded-full text-sm transition-all duration-300 ${figma ? (overDarkHero ? "px-3 py-2 font-bold text-white hover:bg-white/15" : "px-3 py-2 font-bold text-black hover:bg-muted") : "px-4 py-1.5 font-semibold text-foreground hover:text-primary hover:bg-white dark:hover:bg-white/10 hover:shadow-sm"}`}
+                    className={`flex items-center gap-1 rounded-full text-sm transition-all duration-300 ${figma ? (overDarkHero ? `px-3 py-2 font-bold text-white hover:bg-white/15 ${openDropdown === group.label || group.items.some((i) => isActive(i, here)) ? "bg-white/20" : ""}` : `px-3 py-2 font-bold ${openDropdown === group.label || group.items.some((i) => isActive(i, here)) ? "bg-[#ecfff5] text-[#07695c]" : "text-black hover:bg-muted"}`) : "px-4 py-1.5 font-semibold text-foreground hover:text-primary hover:bg-white dark:hover:bg-white/10 hover:shadow-sm"}`}
                     data-testid={`link-nav-${group.label.toLowerCase()}`}
                   >
                     {group.label}
@@ -152,24 +208,10 @@ export default function SharedNavbar({
                   <div
                     className={`absolute top-full left-1/2 -translate-x-1/2 pt-2 transition-all duration-200 ${openDropdown === group.label ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 -translate-y-1 pointer-events-none"}`}
                   >
-                    <div className="bg-white rounded-xl border border-border/60 shadow-xl shadow-black/8 overflow-hidden min-w-[260px]">
-                      <div className="p-1.5">
-                        {group.items.map((item) => (
-                          <a
-                            key={item.href}
-                            href={item.href}
-                            className="flex flex-col gap-0.5 px-3.5 py-2.5 rounded-lg transition-all duration-200 hover:bg-primary/5 group/item"
-                            data-testid={`link-nav-${item.name.toLowerCase().replace(/\s+/g, "-")}`}
-                          >
-                            <span className="text-sm font-semibold text-foreground group-hover/item:text-primary transition-colors duration-200">
-                              {item.name}
-                            </span>
-                            <span className="text-xs text-foreground/70 leading-snug">
-                              {item.description}
-                            </span>
-                          </a>
-                        ))}
-                      </div>
+                    <div className="min-w-[260px] rounded-xl border border-border/60 bg-white p-1.5 shadow-xl shadow-black/8">
+                      {group.items.map((item, i) => (
+                        <MenuItem key={item.name} item={item} last={i === group.items.length - 1} here={here} />
+                      ))}
                     </div>
                   </div>
                 </div>
@@ -236,7 +278,7 @@ export default function SharedNavbar({
 
         {!minimal && (
         <div
-          className={`lg:hidden overflow-hidden transition-all duration-400 ease-out ${mobileOpen ? "max-h-[600px] opacity-100" : "max-h-0 opacity-0"}`}
+          className={`lg:hidden overflow-hidden transition-all duration-400 ease-out ${mobileOpen ? "max-h-[calc(100dvh-90px)] !overflow-y-auto opacity-100" : "max-h-0 opacity-0"}`}
           data-testid="nav-mobile-menu"
         >
           <div className={`nav-glass ${mobilePanelClassName} mb-3 rounded-2xl border border-border/30 shadow-xl shadow-black/5 overflow-hidden`}>
@@ -246,7 +288,8 @@ export default function SharedNavbar({
                 return (
                   <div key={group.label}>
                     <button
-                      className="flex items-center justify-between w-full px-4 py-3 text-sm font-semibold text-foreground rounded-xl transition-all duration-300 hover:text-primary hover:bg-primary/5"
+                      className="flex items-center justify-between w-full px-4 py-3 text-sm font-semibold rounded-xl transition-all duration-300 hover:text-primary hover:bg-primary/5 data-[on=true]:bg-[#ecfff5] data-[on=true]:text-[#07695c] text-foreground"
+                      data-on={isExpanded || group.items.some((i) => isActive(i, here))}
                       onClick={() => setMobileExpanded(isExpanded ? null : group.label)}
                       data-testid={`link-nav-${group.label.toLowerCase()}-mobile`}
                     >
@@ -256,20 +299,48 @@ export default function SharedNavbar({
                       </div>
                       <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isExpanded ? "rotate-180" : ""}`} />
                     </button>
-                    <div className={`overflow-hidden transition-all duration-300 ease-out ${isExpanded ? "max-h-[400px] opacity-100" : "max-h-0 opacity-0"}`}>
+                    <div className={`overflow-hidden transition-all duration-300 ease-out ${isExpanded ? "max-h-[900px] opacity-100" : "max-h-0 opacity-0"}`}>
                       <div className="pl-8 pr-4 pb-2 flex flex-col gap-0.5">
-                        {group.items.map((item) => (
-                          <a
-                            key={item.href}
-                            href={item.href}
-                            className="flex flex-col gap-0.5 px-3 py-2.5 rounded-lg transition-all duration-200 hover:bg-primary/5"
-                            data-testid={`link-nav-${item.name.toLowerCase().replace(/\s+/g, "-")}-mobile`}
-                            onClick={() => setMobileOpen(false)}
-                          >
-                            <span className="text-sm font-semibold text-foreground">{item.name}</span>
-                            <span className="text-xs text-foreground/70 leading-snug">{item.description}</span>
-                          </a>
-                        ))}
+                        {group.items.map((item) => {
+                          const link = (i: NavItem) => i.disabled ? (
+                            <div key={i.name} aria-disabled="true" className="flex flex-col gap-0.5 px-3 py-2.5 cursor-not-allowed select-none opacity-40" data-testid={`link-nav-${slug(i.name)}-mobile`}>
+                              <span className="text-sm font-semibold text-foreground">{i.name}</span>
+                              <span className="text-xs text-foreground/70 leading-snug">{i.description}</span>
+                            </div>
+                          ) : (
+                            <a
+                              key={i.name}
+                              href={i.href}
+                              aria-current={isActive(i, here) ? "page" : undefined}
+                              className={`flex flex-col gap-0.5 px-3 py-2.5 rounded-lg transition-all duration-200 hover:bg-primary/5 ${isActive(i, here) ? "bg-[#ecfff5]" : ""}`}
+                              data-testid={`link-nav-${slug(i.name)}-mobile`}
+                              onClick={() => setMobileOpen(false)}
+                            >
+                              <span className={`text-sm font-semibold ${isActive(i, here) ? "text-[#07695c]" : "text-foreground"}`}>{i.name}</span>
+                              <span className="text-xs text-foreground/70 leading-snug">{i.description}</span>
+                            </a>
+                          );
+                          if (!item.items) return link(item);
+                          const open = mobileSub === item.name;
+                          return (
+                            <div key={item.name}>
+                              <button
+                                type="button"
+                                aria-expanded={open}
+                                onClick={() => setMobileSub(open ? null : item.name)}
+                                className="flex w-full items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-left hover:bg-primary/5"
+                                data-testid={`link-nav-${slug(item.name)}-mobile`}
+                              >
+                                <span className="flex flex-col gap-0.5">
+                                  <span className={`text-sm font-semibold ${isActive(item, here) ? "text-[#07695c]" : "text-foreground"}`}>{item.name}</span>
+                                  <span className="text-xs text-foreground/70 leading-snug">{item.description}</span>
+                                </span>
+                                <ChevronRight className={`w-3.5 h-3.5 shrink-0 transition-transform ${open ? "rotate-90" : ""}`} aria-hidden="true" />
+                              </button>
+                              {open && <div className="pl-4 flex flex-col gap-0.5">{item.items.map(link)}</div>}
+                            </div>
+                          );
+                        })}
                       </div>
                     </div>
                   </div>

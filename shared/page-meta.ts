@@ -407,51 +407,6 @@ export const PAGE_META: Record<string, PageMeta> = {
       breadcrumbs(["Marketplace", "/marketplace"]),
     ],
   }),
-  "/business": page("/business", {
-    title: `Business Tax Filing $100: 1120, 1065, 1120-S | ${BRAND}`,
-    description:
-      "File your business tax return for a $100 flat fee: Form 1120, 1065 or 1120-S. CPA-reviewed, 48-hour turnaround, and you review the return before you pay.",
-    jsonLd: [
-      service({
-        name: "Business tax return filing",
-        serviceType: "Business tax preparation",
-        path: "/business",
-        description: "Form 1120, 1065 and 1120-S business tax returns, prepared on our platform and reviewed by a CPA.",
-        price: "100",
-      }),
-      breadcrumbs(["Business tax filing", "/business"]),
-    ],
-  }),
-  "/business/partnerships": page("/business/partnerships", {
-    title: `Partnership Tax Filing: Form 1065 and K-1s | ${BRAND}`,
-    description:
-      "File your partnership return for $100 per entity: Form 1065 plus K-1s, CPA-reviewed with a 24-hour turnaround. Built for real estate investors with LLCs.",
-    jsonLd: [
-      service({
-        name: "Partnership tax filing (Form 1065 and K-1s)",
-        serviceType: "Partnership tax preparation",
-        path: "/business/partnerships",
-        description: "Form 1065 partnership returns with K-1s, reviewed by a CPA, at $100 per entity.",
-        price: "100",
-      }),
-      breadcrumbs(["Business tax filing", "/business"], ["Partnerships", "/business/partnerships"]),
-    ],
-  }),
-  "/business/realestate": page("/business/realestate", {
-    title: `Real Estate LLC Tax Filing: $100 Per Entity | ${BRAND}`,
-    description:
-      "$100 per entity for Form 1065 plus K-1s, so 5 rental LLCs cost $500, not $7,500. CPA-reviewed with a 24-hour turnaround for multi-entity real estate investors.",
-    jsonLd: [
-      service({
-        name: "Tax filing for real estate LLCs",
-        serviceType: "Partnership tax preparation",
-        path: "/business/realestate",
-        description: "Form 1065 and K-1s for real estate investors with multiple rental LLCs, at $100 per entity.",
-        price: "100",
-      }),
-      breadcrumbs(["Business tax filing", "/business"], ["Real estate investors", "/business/realestate"]),
-    ],
-  }),
   "/offers/nextdoor": companyOffer("/offers/nextdoor", "Nextdoor", `${BASE_URL}/og-nextdoor.jpg`),
   "/offers/broadcom": companyOffer("/offers/broadcom", "Broadcom", `${BASE_URL}/og-broadcom.jpg`),
   "/offers/coupa": companyOffer("/offers/coupa", "Coupa", `${BASE_URL}/og-coupa.jpg`),

@@ -148,12 +148,7 @@ const TOPICS: { title: string; body: string; href: string; link: string }[] = [
     href: "/",
     link: "Tax planning for tech professionals",
   },
-  {
-    title: "Your business or rental LLC",
-    body: "Choosing an entity, S corp elections, Form 1065 and 1120-S returns, and foreign-owned LLC filings.",
-    href: "/business",
-    link: "Business tax filing",
-  },
+
 ];
 
 function ConsultationGuide() {

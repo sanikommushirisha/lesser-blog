@@ -38,14 +38,6 @@ const US_SERVICES: ServiceCardData[] = [
     href: SIGN_UP_URL,
     cta: "Get Started",
   },
-  {
-    badge: "$100 flat",
-    name: "Business Tax Filing",
-    desc: "Entity returns for founders, partnerships and real-estate investors.",
-    features: ["Form 1120, 1065 & 1120-S", "CPA-reviewed", "48-hour turnaround"],
-    href: "/business",
-    cta: "File Business Taxes",
-  },
 ];
 
 const INDIA_SERVICES: ServiceCardData[] = [
@@ -70,8 +62,6 @@ const INDIA_SERVICES: ServiceCardData[] = [
 const POPULAR_PICKS: { label: string; href: string }[] = [
   { label: "FBAR & FATCA", href: "/nris" },
   { label: "India ITR Filing", href: "/marketplace" },
-  { label: "Rental LLCs", href: "/business/realestate" },
-  { label: "Partnerships & K-1s", href: "/business/partnerships" },
   { label: "Passport Renewal", href: "/marketplace" },
 ];
 

@@ -7,8 +7,7 @@ import { SiteFooter } from "@/components/site-footer";
 const LINKS: { href: string; title: string; desc: string }[] = [
   { href: "/", title: "Tax filing and planning", desc: "Flat-fee CPA tax filing for tech professionals." },
   { href: "/nris", title: "NRI tax filing", desc: "U.S. and India taxes: FBAR, FATCA, PFIC and more." },
-  { href: "/business", title: "Business tax filing", desc: "Form 1120, 1065 or 1120-S for a flat $100." },
-  { href: "/blog", title: "Tax guides", desc: "Answers to NRI, passport and business tax questions." },
+  { href: "/blog", title: "Tax guides", desc: "Answers to NRI, passport and equity tax questions." },
 ];
 
 export default function NotFound() {
