@@ -71,14 +71,14 @@ export function ComparisonSection() {
                 <td className="hidden md:table-cell" />
               </tr>
               <tr className="align-middle">
-                <th scope="col" className="pb-[calc(28*var(--fx))] pt-8 lg:pt-[calc(24*var(--fx))] font-bold">Approach</th>
-                <th scope="col" className={`${CPA} border-t-4 pb-[calc(28*var(--fx))] pt-8 lg:pt-[calc(24*var(--fx))]`}>
+                <th scope="col" className="pb-[calc(28*var(--fx))] pt-8 font-bold">Approach</th>
+                <th scope="col" className={`${CPA} border-t-4 pb-[calc(28*var(--fx))] pt-8`}>
                   <Pill>Traditional CPA</Pill>
                 </th>
-                <th scope="col" className={`${LESSER} pb-[calc(28*var(--fx))] pt-8 lg:pt-[calc(24*var(--fx))]`}>
+                <th scope="col" className={`${LESSER} pb-[calc(28*var(--fx))] pt-8`}>
                   <img src={`${IMG}/lesser-logo-white.webp`} alt="Lesser" width={512} height={121} loading="lazy" className="h-auto w-[136px]" />
                 </th>
-                <th scope="col" className={`${TOOLS} border-t-4 pb-[calc(28*var(--fx))] pt-8 lg:pt-[calc(24*var(--fx))]`}>
+                <th scope="col" className={`${TOOLS} border-t-4 pb-[calc(28*var(--fx))] pt-8`}>
                   <Pill>Generic tax tools</Pill>
                 </th>
               </tr>
@@ -86,10 +86,10 @@ export function ComparisonSection() {
             <tbody>
               {ROWS.map((r) => (
                 <tr key={r.area}>
-                  <th scope="row" className="py-4 lg:py-[calc(10*var(--fx))] pr-2 font-bold">{r.area}</th>
-                  <td className={`${CPA} py-4 lg:py-[calc(10*var(--fx))]`}><Point>{r.cpa}</Point></td>
-                  <td className={`${LESSER} py-4 lg:py-[calc(10*var(--fx))]`}><Point good>{r.lesser}</Point></td>
-                  <td className={`${TOOLS} py-4 lg:py-[calc(10*var(--fx))]`}><Point>{r.tools}</Point></td>
+                  <th scope="row" className="py-4 pr-2 font-bold">{r.area}</th>
+                  <td className={`${CPA} py-4`}><Point>{r.cpa}</Point></td>
+                  <td className={`${LESSER} py-4`}><Point good>{r.lesser}</Point></td>
+                  <td className={`${TOOLS} py-4`}><Point>{r.tools}</Point></td>
                 </tr>
               ))}
               <tr aria-hidden="true" className="h-4">

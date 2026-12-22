@@ -10,7 +10,7 @@ function SocArt() {
   return (
     <div className="relative flex size-full items-center justify-center bg-[#eaf3de]">
       <span className="absolute left-[calc(286*var(--fx))] top-[calc(-54*var(--fx))] size-[calc(232*var(--fx))] rounded-full bg-[#c0dd97]" />
-      <span className="absolute left-[calc(-35*var(--fx))] top-[calc(230*var(--fx))] size-[calc(186*var(--fx))] rounded-full bg-[#c0dd97]" />
+      <span className="absolute left-[calc(-35*var(--fx))] top-[calc(230*var(--fx))] lg:top-[calc(307*var(--fx))] size-[calc(186*var(--fx))] rounded-full bg-[#c0dd97]" />
       <div className="relative flex items-center gap-2 rounded-[calc(12*var(--fx))] bg-white py-[calc(12*var(--fx))] pl-[calc(12*var(--fx))] pr-[calc(20*var(--fx))]">
         <span className="flex size-[calc(48*var(--fx))] items-center justify-center rounded-full bg-[#eaf3de]">
           <img src={`${IMG}/security-shield-green.svg`} alt="" width={24} height={24} className="size-[calc(24*var(--fx))]" />
@@ -50,8 +50,8 @@ function EncryptionArt() {
   const pill = `mt-[calc(12*var(--fx))] flex items-center gap-1 whitespace-nowrap rounded-full bg-white px-[calc(12*var(--fx))] py-[calc(4*var(--fx))] font-bold text-black ${SMALL}`;
   return (
     <div className="relative flex size-full items-center justify-center bg-[#faece7]">
-      <span className="absolute size-[calc(290*var(--fx))] rounded-full bg-[#f5c4b3]" />
-      <div className="relative flex items-start gap-[calc(6*var(--fx))]">
+      <span className="absolute size-[calc(290*var(--fx))] rounded-full lg:size-[calc(350*var(--fx))] bg-[#f5c4b3]" />
+      <div className="relative flex items-start gap-[calc(6*var(--fx))] max-sm:scale-90">
         <p className={pill}>
           <span className={DOT} /> In transit
         </p>
@@ -60,7 +60,7 @@ function EncryptionArt() {
           <span className="flex size-[calc(48*var(--fx))] items-center justify-center rounded-full bg-white/90">
             <img src={`${IMG}/security-lock-orange.svg`} alt="" width={24} height={24} className="size-[calc(24*var(--fx))]" />
           </span>
-          <p className={`font-bold text-[#c13708] ${SMALL}`}>AES-256</p>
+          <p className={`whitespace-nowrap font-bold text-[#c13708] ${SMALL}`}>AES-256</p>
         </div>
         <ArrowRight className="mt-[calc(18*var(--fx))] size-[calc(20*var(--fx))] text-white" />
         <p className={pill}>
@@ -107,7 +107,7 @@ export function SecuritySection() {
               key={f.title}
               className="flex flex-col gap-[calc(24*var(--fx))] rounded-[calc(20*var(--fx))] border border-[#eee] bg-white p-[calc(24*var(--fx))] text-[#1d2826] shadow-[0_4px_10px_rgba(0,0,0,0.03)]"
             >
-              <div aria-hidden="true" className="h-[280px] overflow-hidden rounded-[calc(32*var(--fx))] lg:h-[calc(340*var(--fx))]">
+              <div aria-hidden="true" className="h-[280px] overflow-hidden rounded-[calc(32*var(--fx))] lg:h-[calc(440*var(--fx))]">
                 {f.art}
               </div>
               <div className="flex flex-col gap-[calc(8*var(--fx))]">

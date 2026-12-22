@@ -25,16 +25,16 @@ function CardTitle({ children }: { children: string }) {
   );
 }
 
-const CARD = "flex flex-col gap-[calc(32*var(--fx))] bg-white p-[max(16px,calc(24*var(--fx)))] lg:gap-[calc(12*var(--fx))] lg:p-[max(12px,calc(20*var(--fx)))]";
+const CARD = "flex flex-col gap-[calc(32*var(--fx))] bg-white p-[max(16px,calc(24*var(--fx)))]";
 const MINT = "rounded-[calc(20*var(--fx))] border border-[#eee] bg-[#edfff5] p-[max(16px,calc(24*var(--fx)))]";
 
 function RsuCard() {
   return (
-    <div className={`${CARD} border-b border-[#eee] lg:border-b-0 lg:border-r`}>
+    <div className={`${CARD} border-b border-[#eee]`}>
       <CardTitle>RSU Taxes: From Vesting to Sale</CardTitle>
-      <ol className="grid grid-cols-1 gap-[calc(32*var(--fx))] rounded-[calc(12*var(--fx))] bg-[#faece7] p-[max(16px,calc(24*var(--fx)))] md:grid-cols-3 lg:flex-1 lg:grid-cols-1 lg:gap-[calc(20*var(--fx))] lg:p-[calc(16*var(--fx))]">
+      <ol className="grid grid-cols-1 gap-[calc(32*var(--fx))] rounded-[calc(12*var(--fx))] bg-[#faece7] p-[max(16px,calc(24*var(--fx)))] md:grid-cols-3">
         {RSU_STEPS.map((s, i) => (
-          <li key={s.title} className="flex flex-col gap-[calc(20*var(--fx))] rounded-[calc(12*var(--fx))] bg-white p-[max(16px,calc(24*var(--fx)))] text-[#1d2826] lg:flex-row lg:items-center lg:gap-[calc(14*var(--fx))] lg:p-[max(10px,calc(14*var(--fx)))]">
+          <li key={s.title} className="flex flex-col gap-[calc(20*var(--fx))] rounded-[calc(12*var(--fx))] bg-white p-[max(16px,calc(24*var(--fx)))] text-[#1d2826]">
             <span
               aria-hidden="true"
               className="flex size-9 shrink-0 items-center justify-center rounded-[99px] bg-[#dc2828] text-[12px] font-extrabold text-white"
@@ -69,9 +69,9 @@ function EsppCard() {
         <p className="text-[16px] font-medium leading-8 text-[#1d2826]">{fact("ESPP")}</p>
       </div>
       {/* Clock 1 runs from offering to the qualifying sale, clock 2 from purchase. */}
-      <figure className={`flex flex-1 flex-col justify-center gap-[calc(32*var(--fx))] ${MINT} lg:gap-[calc(10*var(--fx))] lg:p-[max(12px,calc(16*var(--fx)))]`}>
+      <figure className={`flex flex-1 flex-col justify-center gap-[calc(32*var(--fx))] ${MINT}`}>
         <figcaption className="sr-only">Two clocks must clear</figcaption>
-        <div className="flex flex-col gap-4 lg:gap-1">
+        <div className="flex flex-col gap-4">
           <ClockPill>Clock 1: ≥ 2 years from offering date</ClockPill>
           <span aria-hidden="true" className="h-[18px] border-x border-t border-dashed border-[#778491]" />
         </div>
@@ -82,7 +82,7 @@ function EsppCard() {
             <span className="relative size-[22px] rounded-full border-2 border-[#059669] bg-white" />
             <span className="relative size-[22px] rounded-full border-[6px] border-[#059669] bg-white" />
           </div>
-          <ol className="mt-[calc(32*var(--fx))] grid lg:mt-[calc(8*var(--fx))] grid-cols-3 gap-2">
+          <ol className="mt-[calc(32*var(--fx))] grid grid-cols-3 gap-2">
             {stops.map((s) => (
               <li key={s.title} className={s.align}>
                 <p className="text-[16px] font-bold leading-8 text-[#1d2826]">{s.title}</p>
@@ -91,7 +91,7 @@ function EsppCard() {
             ))}
           </ol>
         </div>
-        <div className="flex flex-col items-end gap-4 lg:gap-1">
+        <div className="flex flex-col items-end gap-4">
           <span aria-hidden="true" className="ml-auto h-[18px] w-1/2 border-x border-b border-dashed border-[#778491]" />
           <ClockPill>Clock 2: ≥ 1 year from purchase date</ClockPill>
         </div>
@@ -103,7 +103,7 @@ function EsppCard() {
 function RothCard() {
   const tiles = [
     { label: "Under age 50", amount: "$7,500", note: "2026 contribution limit" },
-    { label: "Age 50 or older", amount: "$8,600", note: "2026 limit, with $1,100 catch-up" },
+    { label: "Age 50 or older", amount: "$8,600", note: "Includes $1,100 catch-up" },
   ];
   return (
     <div className={CARD}>
@@ -115,10 +115,10 @@ function RothCard() {
         {tiles.map((t) => (
           <div
             key={t.label}
-            className={`flex min-h-[240px] lg:min-h-0 flex-1 flex-col justify-between gap-[calc(24*var(--fx))] ${MINT}`}
+            className={`flex min-h-[240px] flex-1 flex-col justify-between gap-[calc(24*var(--fx))] ${MINT}`}
           >
             <p className="text-[14px] font-semibold leading-6 text-[#778491]">{t.label}</p>
-            <div className="flex flex-col gap-[calc(20*var(--fx))] lg:gap-0">
+            <div className="flex flex-col gap-[calc(20*var(--fx))]">
               <p className={`${AMOUNT_48} text-[#07695c]`}>{t.amount}</p>
               <p className="text-[16px] font-semibold leading-8 text-[#778491]">{t.note}</p>
             </div>
@@ -141,7 +141,7 @@ export function EquitySection() {
       <div className={`${COLUMN} flex flex-col gap-[calc(60*var(--fx))]`}>
         <SectionIntro
           id="quick-answer-heading"
-          titleClassName="max-w-[calc(1114*var(--fx))] lg:max-w-none text-[#1d2826] ![text-wrap:wrap]"
+          titleClassName="max-w-[calc(1114*var(--fx))] text-[#1d2826] ![text-wrap:wrap]"
           title="What tech professionals need to know about equity taxes"
         >
           <p className={`${BODY} text-[#1d2826]`}>
@@ -153,8 +153,8 @@ export function EquitySection() {
         </SectionIntro>
 
         <div className="overflow-hidden rounded-[calc(32*var(--fx))] border border-[#eee]">
-          <div className="grid grid-cols-1 lg:grid-cols-3">
-            <RsuCard />
+          <RsuCard />
+          <div className="grid grid-cols-1 lg:grid-cols-2">
             <EsppCard />
             <RothCard />
           </div>

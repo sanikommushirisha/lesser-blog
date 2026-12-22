@@ -28,8 +28,8 @@ const PANELS = [
 ];
 
 /**
- * Figma "Frame 177" (728:280995). From 1024px the three panels sit side by side so
- * the section fits one screen; they and phones use the closer phone-frame art.
+ * Figma "Frame 177" (728:280995): one full-width panel, then two side by side.
+ * Phones use the closer phone-frame art.
  */
 export function HandledSection() {
   return (
@@ -46,15 +46,15 @@ export function HandledSection() {
           </p>
         </SectionIntro>
 
-        <div className="grid grid-cols-1 gap-[calc(60*var(--fx))] md:grid-cols-2 lg:grid-cols-3 lg:!gap-[calc(40*var(--fx))]">
+        <div className="grid grid-cols-1 gap-[calc(60*var(--fx))] md:grid-cols-2">
           {PANELS.map((p, i) => (
             <div
               key={p.tab}
-              className={`flex flex-col gap-[calc(32*var(--fx))] ${i === 0 ? "md:col-span-2 lg:col-span-1" : ""} lg:!gap-[calc(20*var(--fx))]`}
+              className={`flex flex-col gap-[calc(32*var(--fx))] ${i === 0 ? "md:col-span-2" : ""}`}
               data-testid={`panel-handled-${i}`}
             >
               <picture>
-                <source media="(max-width: 767px), (min-width: 1024px)" srcSet={`${IMG}/${p.img}-phone.webp`} width={1200} height={900} />
+                <source media="(max-width: 767px)" srcSet={`${IMG}/${p.img}-phone.webp`} width={1200} height={900} />
                 <img
                   src={`${IMG}/${p.img}.webp`}
                   alt={p.alt}
@@ -62,7 +62,7 @@ export function HandledSection() {
                   height={1466}
                   loading="lazy"
                   decoding="async"
-                  className="h-auto w-full lg:mx-auto lg:w-[min(100%,42.6vh)]"
+                  className="h-auto w-full"
                 />
               </picture>
               <div className="flex flex-col gap-[calc(12*var(--fx))] text-[#1d2826]">

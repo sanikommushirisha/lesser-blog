@@ -28,8 +28,7 @@ const STEPS = [
 ];
 
 /**
- * Figma "Frame 163" (247:497706): three numbered steps (side by side from
- * 1024px so they fit one screen), each with a mint
+ * Figma "Frame 163" (247:497706): three numbered steps, text beside a mint
  * card with the woven pattern (step-pattern.webp is the design's tile and
  * its 90 degree turn, at 5% opacity) and a product screenshot.
  */
@@ -52,38 +51,47 @@ export function StepsSection() {
           </p>
         </SectionIntro>
 
-        <ol className="flex flex-col gap-[calc(60*var(--fx))] lg:grid lg:grid-cols-3 lg:gap-[calc(40*var(--fx))]">
-          {STEPS.map((s, i) => (
-            <li key={s.title} className="flex flex-col gap-[calc(24*var(--fx))]" data-testid={`step-${i + 1}`}>
-              <div className="flex flex-col gap-[calc(16*var(--fx))]">
-                <span
-                  aria-hidden="true"
-                  className="flex size-[max(36px,calc(48*var(--fx)))] items-center justify-center rounded-[calc(99*var(--fx))] bg-[#f6f6f6] text-[16px] font-extrabold text-[#778491]"
-                >
-                  {i + 1}
-                </span>
-                <div className="flex flex-col gap-2 text-[#1d2826]">
-                  <h3 className={H3_48}>{s.title}</h3>
-                  <p className={BODY}>{s.body}</p>
-                </div>
-              </div>
-
-              <div
-                className="order-first flex h-[300px] items-center justify-center overflow-hidden rounded-[calc(20*var(--fx))] bg-[#dfffed] bg-[length:270px_135px] bg-repeat p-[calc(24*var(--fx))] sm:h-[460px] lg:h-[min(calc(420*var(--fx)),34vh)]"
-                style={{ backgroundImage: `url(${IMG}/step-pattern.webp)`, backgroundPosition: "-30px -204px" }}
+        <ol className="flex flex-col gap-[calc(60*var(--fx))]">
+          {STEPS.map((s, i) => {
+            const imageFirst = i === 1;
+            return (
+              <li
+                key={s.title}
+                className={`flex flex-col gap-[calc(32*var(--fx))] lg:items-center lg:gap-[clamp(48px,6.25vw,120px)] ${
+                  imageFirst ? "lg:flex-row-reverse" : "lg:flex-row"
+                }`}
+                data-testid={`step-${i + 1}`}
               >
-                <img
-                  src={`${IMG}/${s.img}`}
-                  alt={s.alt}
-                  width={s.w}
-                  height={s.h}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-auto max-h-full w-auto max-w-full"
-                />
-              </div>
-            </li>
-          ))}
+                <div className="flex flex-col gap-[calc(32*var(--fx))] lg:w-[32%] lg:max-w-[calc(540*var(--fx))] lg:shrink-0">
+                  <span
+                    aria-hidden="true"
+                    className="flex size-[calc(60*var(--fx))] items-center justify-center rounded-[calc(99*var(--fx))] bg-[#f6f6f6] text-[16px] font-extrabold leading-7 text-[#778491]"
+                  >
+                    {i + 1}
+                  </span>
+                  <div className="flex flex-col gap-2 text-[#1d2826]">
+                    <h3 className={H3_48}>{s.title}</h3>
+                    <p className={BODY}>{s.body}</p>
+                  </div>
+                </div>
+
+                <div
+                  className="order-first flex h-[calc(300*var(--fx))] flex-1 items-center justify-center overflow-hidden rounded-[calc(20*var(--fx))] bg-[#dfffed] bg-[length:270px_135px] bg-repeat px-[calc(24*var(--fx))] py-[calc(24*var(--fx))] sm:h-[calc(460*var(--fx))] lg:order-none lg:h-[clamp(460px,34.4vw,660px)] lg:px-[clamp(40px,6.25vw,120px)] lg:py-[calc(60*var(--fx))]"
+                  style={{ backgroundImage: `url(${IMG}/step-pattern.webp)`, backgroundPosition: "-30px -204px" }}
+                >
+                  <img
+                    src={`${IMG}/${s.img}`}
+                    alt={s.alt}
+                    width={s.w}
+                    height={s.h}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-auto max-h-full w-auto max-w-full"
+                  />
+                </div>
+              </li>
+            );
+          })}
         </ol>
       </div>
     </section>
