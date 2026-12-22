@@ -65,11 +65,7 @@ const ITEM =
 
 /** One dropdown row. A row with its own list opens it to the right on hover or keyboard focus. */
 function MenuItem({ item, last, here }: { item: NavItem; last: boolean; here: string }) {
-  const link = (i: NavItem, compact = false) => i.disabled ? (
-    <div key={i.name} aria-disabled="true" className="rounded-lg px-3.5 py-2.5 cursor-not-allowed select-none opacity-40">
-      <ItemText item={i} compact={compact} />
-    </div>
-  ) : (
+  const link = (i: NavItem, compact = false) => (
     <a key={i.name} href={i.href} aria-current={isActive(i, here) ? 'page' : undefined} className={`${ITEM} ${isActive(i, here) ? 'bg-[#ecfff5]' : ''}`}>
       <ItemText item={i} compact={compact} active={isActive(i, here)} />
     </a>
@@ -181,6 +177,22 @@ export function Nav({ archive = false }: { archive?: boolean }) {
           <div className={`flex items-center gap-1 ${archive ? '' : 'rounded-full border border-border/50 bg-muted/40 px-1.5 py-1'}`}>
             {NAV_GROUPS.map((group) => {
               const open = openMenu === group.label
+              if (group.href) {
+                const active = isActive({ name: group.label, description: '', href: group.href }, here)
+                return (
+                  <a
+                    key={group.label}
+                    href={group.href}
+                    aria-current={active ? 'page' : undefined}
+                    className={`rounded-full text-sm transition-colors ${archive
+                      ? `px-3 py-2 font-bold ${active ? 'bg-[#ecfff5] text-[#07695c]' : 'text-black hover:bg-muted'}`
+                      : `px-4 py-1.5 font-medium ${active ? 'bg-[#ecfff5] text-[#07695c]' : 'text-muted-foreground hover:text-foreground'}`
+                    }`}
+                  >
+                    {group.label}
+                  </a>
+                )
+              }
               return (
                 <div
                   key={group.label}
@@ -267,6 +279,14 @@ export function Nav({ archive = false }: { archive?: boolean }) {
             <div className="flex flex-col gap-0.5 p-4">
               {NAV_GROUPS.map((group) => {
                 const expanded = mobileGroup === group.label
+                if (group.href) {
+                  return (
+                    <a key={group.label} href={group.href} className={mobileLink}>
+                      <span className="h-1 w-1 rounded-full bg-primary/40" />
+                      {group.label}
+                    </a>
+                  )
+                }
                 return (
                   <div key={group.label}>
                     <button
@@ -284,12 +304,7 @@ export function Nav({ archive = false }: { archive?: boolean }) {
                     {expanded && (
                       <div className="flex flex-col gap-0.5 pb-2 pl-8 pr-4">
                         {group.items.map((item) => {
-                          const link = (i: NavItem) => i.disabled ? (
-                            <div key={i.name} aria-disabled="true" className="flex flex-col gap-0.5 px-3 py-2.5 cursor-not-allowed select-none opacity-40">
-                              <span className="text-sm font-medium text-foreground">{i.name}</span>
-                              <span className="text-[11px] leading-snug text-muted-foreground">{i.description}</span>
-                            </div>
-                          ) : (
+                          const link = (i: NavItem) => (
                             <a key={i.name} href={i.href} aria-current={isActive(i, here) ? 'page' : undefined} className={`flex flex-col gap-0.5 rounded-lg px-3 py-2.5 transition-all duration-200 hover:bg-primary/5 ${isActive(i, here) ? 'bg-[#ecfff5]' : ''}`}>
                               <span className={`text-sm font-medium ${isActive(i, here) ? 'text-[#07695c]' : 'text-foreground'}`}>{i.name}</span>
                               <span className="text-[11px] leading-snug text-muted-foreground">{i.description}</span>

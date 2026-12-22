@@ -8,28 +8,21 @@ export interface NavItem {
   /** Left out for an entry that only opens its own list. */
   href?: string;
   description: string;
-  /** Shown greyed out and goes nowhere. */
-  disabled?: boolean;
   /** A second list, shown to the right on hover. */
   items?: (NavItem & { href: string })[];
 }
 
-export const NAV_GROUPS: { label: string; items: NavItem[] }[] = [
+/** A group with its own href is a plain link in the bar, with no dropdown. */
+export const NAV_GROUPS: { label: string; href?: string; items: NavItem[] }[] = [
   {
     label: "Products",
     items: [
       { name: "Personal US Tax Filing", description: "For W-2 earners & equity compensation", href: "/" },
+      { name: "NRI Tax Filing", description: "Cross-border U.S.-India tax services", href: "/nris" },
       { name: "Expert Consultation", description: "Talk to a Lesser tax expert", href: "/dashboard/tax-experts" },
     ],
   },
-  {
-    label: "Marketplace",
-    items: [
-      { name: "Indian Tax Filing", description: "File your Indian return from the U.S.", disabled: true },
-      { name: "Indian Passport Renewal", description: "Renew or re-issue from abroad", disabled: true },
-      { name: "Tax Planning", description: "Cross-border U.S.-India planning", href: "/nris" },
-    ],
-  },
+  { label: "Marketplace", href: "/marketplace", items: [] },
   {
     label: "Resources",
     items: [

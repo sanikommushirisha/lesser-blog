@@ -19,11 +19,7 @@ const ITEM = "group/item flex w-full items-center justify-between gap-3 rounded-
 
 /** One dropdown row. A row with its own list opens it to the right on hover or keyboard focus. */
 function MenuItem({ item, last, here }: { item: NavItem; last: boolean; here: string }) {
-  const link = (i: NavItem, compact = false) => i.disabled ? (
-    <div key={i.name} aria-disabled="true" className="rounded-lg px-3.5 py-2.5 cursor-not-allowed select-none opacity-40" data-testid={`link-nav-${slug(i.name)}`}>
-      <ItemText item={i} compact={compact} />
-    </div>
-  ) : (
+  const link = (i: NavItem, compact = false) => (
     <a key={i.name} href={i.href} aria-current={isActive(i, here) ? "page" : undefined} className={`${ITEM} ${isActive(i, here) ? "bg-[#ecfff5]" : ""}`} data-testid={`link-nav-${slug(i.name)}`}>
       <ItemText item={i} compact={compact} active={isActive(i, here)} />
     </a>
@@ -185,7 +181,17 @@ export default function SharedNavbar({
           {!minimal && (
           <div className="hidden lg:flex items-center">
             <div className={`flex items-center gap-1 ${figma ? "" : "bg-muted/40 rounded-full px-1.5 py-1 border border-border/50"}`}>
-              {NAV_GROUPS.map((group) => (
+              {NAV_GROUPS.map((group) => group.href ? (
+                <a
+                  key={group.label}
+                  href={group.href}
+                  aria-current={isActive({ name: group.label, description: "", href: group.href }, here) ? "page" : undefined}
+                  className={`rounded-full text-sm transition-all duration-300 ${figma ? `px-3 py-2 font-bold ${isActive({ name: group.label, description: "", href: group.href }, here) ? (overDarkHero ? "bg-white/20 text-white" : "bg-[#ecfff5] text-[#07695c]") : overDarkHero ? "text-white hover:bg-white/15" : "text-black hover:bg-muted"}` : "px-4 py-1.5 font-semibold text-foreground hover:text-primary"}`}
+                  data-testid={`link-nav-${slug(group.label)}`}
+                >
+                  {group.label}
+                </a>
+              ) : (
                 <div
                   key={group.label}
                   className="relative"
@@ -285,6 +291,20 @@ export default function SharedNavbar({
             <div className="flex flex-col p-4 gap-0.5">
               {NAV_GROUPS.map((group) => {
                 const isExpanded = mobileExpanded === group.label;
+                if (group.href) {
+                  return (
+                    <a
+                      key={group.label}
+                      href={group.href}
+                      onClick={() => setMobileOpen(false)}
+                      className={`flex items-center gap-3 w-full px-4 py-3 text-sm font-semibold rounded-xl hover:text-primary hover:bg-primary/5 ${isActive({ name: group.label, description: "", href: group.href }, here) ? "bg-[#ecfff5] text-[#07695c]" : "text-foreground"}`}
+                      data-testid={`link-nav-${slug(group.label)}-mobile`}
+                    >
+                      <div className="w-1 h-1 rounded-full bg-primary/40" />
+                      {group.label}
+                    </a>
+                  );
+                }
                 return (
                   <div key={group.label}>
                     <button
@@ -302,12 +322,7 @@ export default function SharedNavbar({
                     <div className={`overflow-hidden transition-all duration-300 ease-out ${isExpanded ? "max-h-[900px] opacity-100" : "max-h-0 opacity-0"}`}>
                       <div className="pl-8 pr-4 pb-2 flex flex-col gap-0.5">
                         {group.items.map((item) => {
-                          const link = (i: NavItem) => i.disabled ? (
-                            <div key={i.name} aria-disabled="true" className="flex flex-col gap-0.5 px-3 py-2.5 cursor-not-allowed select-none opacity-40" data-testid={`link-nav-${slug(i.name)}-mobile`}>
-                              <span className="text-sm font-semibold text-foreground">{i.name}</span>
-                              <span className="text-xs text-foreground/70 leading-snug">{i.description}</span>
-                            </div>
-                          ) : (
+                          const link = (i: NavItem) => (
                             <a
                               key={i.name}
                               href={i.href}
