@@ -39,11 +39,3 @@ export function openIntercomWithText(text: string): boolean {
   }, 150);
   return true;
 }
-
-/** Opens the Messenger on a new, empty message: the visitor has to type before anything can be sent. */
-export function openIntercomEmpty(): boolean {
-  const ic = (window as unknown as { Intercom?: IntercomCall }).Intercom;
-  if (!ic) return false;
-  ic("showNewMessage");
-  return true;
-}

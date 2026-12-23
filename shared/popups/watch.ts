@@ -20,8 +20,11 @@ export function anotherDialogOpen() {
   return Boolean(document.querySelector('[role="dialog"][aria-modal="true"]:not([data-lt-popup])'));
 }
 
-/** The visitor has started typing a question in the Intercom chat: a pop-up would cover it. */
+/** The visitor has started typing in the blog's ask box or the Intercom chat, or just sent a question: a pop-up would cover it. */
 function typingInChat() {
+  const ask = document.querySelector(".lsr-ask");
+  if (ask?.querySelector(".lsr-ask-done")) return true;
+  if (Array.from(ask?.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input, textarea") ?? []).some((f) => f.value.trim())) return true;
   try {
     const frame = document.querySelector<HTMLIFrameElement>('iframe[name="intercom-messenger-frame"]');
     const box = frame?.contentDocument?.querySelector<HTMLElement>('[contenteditable="true"][role="textbox"], .messenger-rte-content');
