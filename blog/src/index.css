@@ -910,8 +910,7 @@ html {
 }
 
 .lsr-ask-send[aria-busy='true'] {
-  opacity: 0.45;
-  cursor: not-allowed;
+  cursor: progress;
 }
 
 .lsr-ask-privacy {
