@@ -639,6 +639,10 @@ html.lesser-gate-open {
   outline-offset: 1px;
 }
 
+.lesser-gate-box input[type='email'][aria-invalid='true'] {
+  border-color: #b42318;
+}
+
 .lesser-gate-trap {
   position: absolute;
   left: -9999px;
@@ -661,13 +665,12 @@ html.lesser-gate-open {
   cursor: pointer;
 }
 
-.lesser-gate-button:hover:not(:disabled) {
+.lesser-gate-button:hover {
   background: #023d35;
 }
 
-.lesser-gate-button:disabled {
-  opacity: 0.65;
-  cursor: wait;
+.lesser-gate-button[aria-busy='true'] {
+  cursor: progress;
 }
 
 .lesser-gate-box .lesser-gate-error {
@@ -896,7 +899,7 @@ html {
   transition: background-color 150ms;
 }
 
-.lsr-ask-send:hover:not(:disabled) {
+.lsr-ask-send:hover {
   background: #055247;
 }
 
@@ -906,7 +909,7 @@ html {
   outline-offset: 2px;
 }
 
-.lsr-ask-send:disabled {
+.lsr-ask-send[aria-busy='true'] {
   opacity: 0.45;
   cursor: not-allowed;
 }

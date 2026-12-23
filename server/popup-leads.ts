@@ -30,6 +30,8 @@ const leadSchema = z.object({
   firstName: z.string().max(200).optional(),
   choice: z.string().max(200).optional(),
   pagePath: z.string().max(300).optional(),
+  // Goes into a cookie name, so lowercase letters, digits and hyphens only.
+  shownAs: z.string().regex(/^[a-z0-9-]{1,20}$/).optional().catch(undefined),
   // Not named like a real field, so browser autofill leaves it empty.
   lsr_trap: z.string().max(200).optional(),
 });
@@ -77,11 +79,13 @@ export function registerPopupLeadRoutes(app: Express): void {
 
     try {
       await recordPopupLead({ email, popup, firstName, choice, pagePath });
-      // "Went to sign-up" is remembered for 5 years (shared/popup-rules.ts). The cookie is set here
+      // This pop-up being filled in, and having gone to sign-up at all, are remembered for 5 years (shared/popup-rules.ts). The cookie is set here
       // as well as in the browser: Safari clears script storage and script-written cookies
       // after 7 days, but keeps a cookie the server sets (up to 400 days).
       const secure = req.secure || req.headers["x-forwarded-proto"] === "https" ? "; Secure" : "";
-      res.append("Set-Cookie", `${FILLED_COOKIE_PREFIX}signup=1; Path=/; Max-Age=${FILLED_COOKIE_MAX_AGE}; SameSite=Lax${secure}`);
+      for (const id of ["signup", ...(parsed.data.shownAs ? [parsed.data.shownAs] : [])]) {
+        res.append("Set-Cookie", `${FILLED_COOKIE_PREFIX}${id}=1; Path=/; Max-Age=${FILLED_COOKIE_MAX_AGE}; SameSite=Lax${secure}`);
+      }
       res.json({ ok: true });
     } catch (err) {
       // The address is never written to the log.

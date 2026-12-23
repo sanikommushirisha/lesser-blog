@@ -120,6 +120,11 @@ function GateDialog({ choice, slug, onDone }: { choice: Choice; slug: string; on
 
   async function submit(e: FormEvent) {
     e.preventDefault()
+    // The button is never disabled, so this is what stops a second send.
+    if (status === 'sending') return
+    const clean = email.trim()
+    if (!clean) return setError('Enter your email address.')
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean)) return setError('Enter the full email address, like you@email.com.')
     setStatus('sending')
     setError('')
     try {
@@ -199,7 +204,7 @@ function GateForm(props: {
       <p className="lesser-gate-eyebrow">Free for readers</p>
       <h2 id="lesser-gate-title">{offer.headline}</h2>
       <p>{offer.sub}</p>
-      <form onSubmit={onSubmit}>
+      <form onSubmit={onSubmit} noValidate>
         <label htmlFor="lesser-gate-email">Email</label>
         <input
           ref={input}
@@ -232,7 +237,7 @@ function GateForm(props: {
             {error}
           </p>
         )}
-        <button type="submit" className="lesser-gate-button" disabled={sending}>
+        <button type="submit" className="lesser-gate-button" aria-busy={sending}>
           {sending ? 'Sending...' : 'Continue reading'}
         </button>
       </form>

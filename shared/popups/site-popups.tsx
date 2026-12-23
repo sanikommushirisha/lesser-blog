@@ -3,15 +3,15 @@
 //
 //   1. Sign-up: every page has its own, written for that page (pages.ts, copy.tsx).
 //   2. 20% off: one for the whole site, when the visitor is about to leave. If the
-//      sign-up pop-up is still open it takes its place. It is offered once: closing
-//      it, or leaving with it open, ends the offer for good.
+//      sign-up pop-up is still open it takes its place. It is offered once per
+//      browser tab session.
 //
 // When each may open is in shared/popup-rules.ts and watch.ts. The dialog and its
 // words load on their own shortly before they can be needed.
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { markExitSeen, markPopupShown, exitSeen, popupShownThisSession, signedUpFromPopup } from "../popup-rules";
+import { markExitSeen, markPopupShown, exitSeen, popupFilled, popupShownThisSession, signedUpFromPopup } from "../popup-rules";
 import { popupFor, type PagePopup } from "./pages";
 import { anotherDialogOpen, watchExitIntent, watchPopupTrigger } from "./watch";
 
@@ -67,7 +67,7 @@ export function SitePopups({ path }: { path: string }) {
     setOpen(null);
     leaving.current = false;
     const page = popupFor(path);
-    if (!page || signedUpFromPopup()) return;
+    if (!page) return;
 
     let gone = false;
     const show = async (next: Open, props: Record<string, unknown>, blocked: () => boolean, mark: () => void) => {
@@ -86,7 +86,7 @@ export function SitePopups({ path }: { path: string }) {
     }, PRELOAD_MS);
 
     let exiting = false;
-    const stopSignup = popupShownThisSession(page.id)
+    const stopSignup = popupFilled(page.id) || popupShownThisSession(page.id)
       ? () => {}
       : watchPopupTrigger((cause, label) => {
           show(
@@ -96,7 +96,7 @@ export function SitePopups({ path }: { path: string }) {
             () => markPopupShown(page.id),
           ).catch(() => undefined);
         });
-    const stopExit = exitSeen()
+    const stopExit = exitSeen() || signedUpFromPopup()
       ? () => {}
       : watchExitIntent((cause) => {
           if (exiting || leaving.current) return;
@@ -132,7 +132,7 @@ export function SitePopups({ path }: { path: string }) {
     onSubmitted: (detail?: string) => capture("popup_submitted", { popup, detail }),
   };
   return createPortal(
-    open.kind === "exit" ? <ui.ExitDialog key="exit" {...shared} /> : <ui.SignupDialog key={open.page.copy} copy={open.page.copy} label={open.label} {...shared} />,
+    open.kind === "exit" ? <ui.ExitDialog key="exit" {...shared} /> : <ui.SignupDialog key={open.page.copy} id={open.page.id} copy={open.page.copy} label={open.label} {...shared} />,
     document.body,
   );
 }

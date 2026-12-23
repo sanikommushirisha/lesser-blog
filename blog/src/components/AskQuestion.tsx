@@ -165,7 +165,7 @@ export function AskQuestion({
           {status === 'failed' && (
             <p className="lsr-ask-error" role="alert">We could not send that. Please try again.</p>
           )}
-          <button type="submit" className="lsr-ask-send" disabled={status === 'sending'}>
+          <button type="submit" className="lsr-ask-send" aria-busy={status === 'sending'}>
             {status === 'sending' ? 'Sending…' : 'Send question'}
           </button>
           <p className="lsr-ask-privacy">

@@ -1,17 +1,18 @@
 // One set of showing rules for every website pop-up (shared/popups).
 //
-//   1. Never for a visitor who is signed in, nor for one who already went to
-//      sign-up from a pop-up (remembered for 5 years).
+//   1. Never for a visitor who is signed in. A sign-up pop-up the visitor has
+//      filled in stays away for 5 years; the other pop-ups still show. All
+//      pages sharing a PopupId (every blog page, say) count as that one pop-up.
 //   2. The sign-up pop-up opens after POPUP_DELAY_MS on the page, or once the
 //      visitor has scrolled POPUP_SCROLL_SHARE of it, whichever comes first.
 //      Same on desktop and phones.
 //   3. Each sign-up pop-up shows once per browser tab session. Once it has opened
 //      it counts as shown, even if the visitor leaves without closing it.
 //   4. The 20% pop-up opens when the visitor is about to leave (popups/watch.ts),
-//      once ever. From the moment it has opened, that was the one offer: closing
-//      it, a refresh or a closed tab all end it.
+//      once per browser tab session, and never to someone who has filled in any
+//      sign-up pop-up. A new tab or window can show it again.
 //
-// "Signed up" and "20% seen" are remembered twice, because no single place lasts
+// "Filled in" and "signed up" are remembered twice, because no single place lasts
 // 5 years in every browser: localStorage keeps a date (5 years, shared with the
 // blog on the same domain), and a cookie covers the browsers that clear script
 // storage (Safari). Chrome and Safari cut any cookie to 400 days, so the cookie
@@ -42,8 +43,8 @@ export const FILLED_COOKIE_PREFIX = "lt-popup-done-";
 /** 400 days, the longest a browser keeps a cookie. */
 export const FILLED_COOKIE_MAX_AGE = 400 * 24 * 60 * 60;
 
-/** What is remembered for years: went to sign-up from any pop-up, saw the 20% offer, joined through the blog's email gate. */
-type Remembered = "signup" | "exit" | "email-gate";
+/** What is remembered for years: each pop-up filled in, any sign-up at all, the blog's email gate. */
+type Remembered = PopupId | "signup";
 
 /** Pop-ups that led to sign-up before they all did (until 23 Dec 2026): filling one in still counts. */
 const LEGACY_SIGNUP: [id: string, group: string][] = [
@@ -84,20 +85,52 @@ function remember(id: Remembered) {
   }
 }
 
-/** Rule 1: the visitor already went to sign-up from a pop-up. */
+/** Cookie names from before 22 Dec 2026, when pop-ups were grouped. */
+const LEGACY_GROUP: Partial<Record<PopupId, string>> = {
+  marketplace: "cpa",
+  nris: "news",
+  offers: "offer",
+  tools: "tools",
+  passport: "passport",
+};
+
+/** Rule 1: the visitor already filled in this pop-up. */
+export function popupFilled(id: PopupId): boolean {
+  const legacy = LEGACY_GROUP[id];
+  return remembered(id) || (legacy ? hasCookie(`lt-popup-${legacy}`, "done") : false);
+}
+
+/** The visitor already went to sign-up from some pop-up, so the 20% one is not for them. */
 export const signedUpFromPopup = () =>
   remembered("signup") || LEGACY_SIGNUP.some(([id, group]) => remembered(id) || hasCookie(`lt-popup-${group}`, "done"));
-export const markSignedUp = () => remember("signup");
 
-/** Rule 4: the 20% offer has been shown, so it is gone. */
-export const exitSeen = () => remembered("exit");
-export const markExitSeen = () => remember("exit");
+export function markSignedUp(id: PopupId) {
+  remember(id);
+  remember("signup");
+}
 
 /** The blog's email gate (off until its PDFs are signed off): the reader subscribed. */
 export const gateFilled = () => remembered("email-gate") || hasCookie("lt-popup-news", "done");
 export const markGateFilled = () => remember("email-gate");
 
 const SHOWN_KEY_PREFIX = "lt-popup-shown-";
+
+/** Rule 4: the 20% offer already opened in this tab's session. */
+export function exitSeen(): boolean {
+  try {
+    return sessionStorage.getItem(`${SHOWN_KEY_PREFIX}exit`) === "1";
+  } catch {
+    return false;
+  }
+}
+
+export function markExitSeen() {
+  try {
+    sessionStorage.setItem(`${SHOWN_KEY_PREFIX}exit`, "1");
+  } catch {
+    // Storage blocked: it may open again on the next page.
+  }
+}
 
 /** Rule 3: the pop-up already opened in this tab's session. */
 export function popupShownThisSession(id: PopupId): boolean {

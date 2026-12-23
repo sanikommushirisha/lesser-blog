@@ -4,7 +4,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type MutableRefObject, type ReactNode } from "react";
 import type { SignupAnswers } from "../popup-answers";
 import { POPUP_LEAD_PATH, type PopupLead } from "../popup-leads";
-import { markSignedUp, rememberSignupPrefill } from "../popup-rules";
+import { markSignedUp, rememberSignupPrefill, type PopupId } from "../popup-rules";
 import { COPY, EXIT_PRICES } from "./copy";
 import type { CopyId } from "./pages";
 import "./popups.css";
@@ -24,9 +24,10 @@ interface Shared {
 
 /**
  * Saves the email as a lead (admin Leads > Website pop-ups, and an email to the
- * team). Resolves to whether it was saved.
+ * team). Resolves to nothing when saved, otherwise to the reason it was not.
+ * `refused` means what was typed is at fault, so sending it again cannot work.
  */
-async function saveLead(lead: PopupLead, timeoutMs: number): Promise<boolean> {
+async function saveLead(lead: PopupLead, timeoutMs: number): Promise<{ reason: string; refused: boolean } | null> {
   const ctl = new AbortController();
   const timer = window.setTimeout(() => ctl.abort(), timeoutMs);
   try {
@@ -37,17 +38,26 @@ async function saveLead(lead: PopupLead, timeoutMs: number): Promise<boolean> {
       keepalive: true,
       signal: ctl.signal,
     });
-    return res.ok;
+    if (res.ok) return null;
+    const body = (await res.json().catch(() => null)) as { error?: string } | null;
+    return { reason: body?.error ?? `The server answered with an error (${res.status}).`, refused: res.status === 400 };
   } catch {
-    return false;
+    return { reason: "We could not reach our server. Check your connection.", refused: false };
   } finally {
     window.clearTimeout(timer);
   }
 }
 
+/** Why an address cannot be sent, or nothing when it can. */
+function emailProblem(email: string): string {
+  if (!email) return "Enter your email address.";
+  if (!email.includes("@")) return "An email address needs an @, like you@email.com.";
+  return EMAIL_RE.test(email) ? "" : "Enter the full email address, like you@email.com.";
+}
+
 /** Hands the visitor to the app's sign-up with the email and the answers already given. */
-function goToSignup(source: string, email: string, extra: { detail?: string; answers?: SignupAnswers; passport?: boolean } = {}) {
-  markSignedUp();
+function goToSignup(id: PopupId, source: string, email: string, extra: { detail?: string; answers?: SignupAnswers; passport?: boolean } = {}) {
+  markSignedUp(id);
   rememberSignupPrefill({ email, source, detail: extra.detail, answers: extra.answers });
   if (extra.passport) {
     // On the forms page, its own hand-off button also carries the details typed into the forms.
@@ -132,20 +142,38 @@ function EmailForm(props: Shared & { title: string; intro: string; button: strin
   const [value, setValue] = useState(email.current);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  // The button is never disabled, so this is what stops a second send.
+  const sending = useRef(false);
   const id = useId();
+  const submitting = useRef(props.onSubmitting);
+  submitting.current = props.onSubmitting;
+
+  const setSending = (on: boolean) => {
+    sending.current = on;
+    setBusy(on);
+    submitting.current(on);
+  };
+
+  // Back from sign-up, a browser may restore the page as it was left: mid-send.
+  useEffect(() => {
+    const restored = (e: PageTransitionEvent) => {
+      if (e.persisted) setSending(false);
+    };
+    window.addEventListener("pageshow", restored);
+    return () => window.removeEventListener("pageshow", restored);
+  }, []);
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
-    if (busy) return;
+    if (sending.current) return;
     const clean = value.trim().toLowerCase();
-    if (!EMAIL_RE.test(clean)) return setError("Enter a valid email address.");
-    setBusy(true);
+    const invalid = emailProblem(clean);
+    if (invalid) return setError(invalid);
+    setSending(true);
     setError("");
-    props.onSubmitting(true);
     const problem = await send(clean);
-    if (!problem) return; // the browser is on its way to sign-up: keep the button busy
-    props.onSubmitting(false);
-    setBusy(false);
+    if (!problem) return; // the browser is on its way to sign-up: stay busy
+    setSending(false);
     setError(problem);
   };
 
@@ -174,8 +202,8 @@ function EmailForm(props: Shared & { title: string; intro: string; button: strin
           {error}
         </p>
       )}
-      <button type="submit" className="ltp-btn" disabled={busy}>
-        {button}
+      <button type="submit" className="ltp-btn" aria-busy={busy}>
+        {busy ? "Please wait..." : button}
         <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
@@ -186,7 +214,7 @@ function EmailForm(props: Shared & { title: string; intro: string; button: strin
   );
 }
 
-export function SignupDialog({ copy: copyId, label, ...shared }: Shared & { copy: CopyId; label?: string }) {
+export function SignupDialog({ id, copy: copyId, label, ...shared }: Shared & { id: PopupId; copy: CopyId; label?: string }) {
   const copy = COPY[copyId];
   const [picked, setPicked] = useState(0);
   const option = copy.ask?.options[picked];
@@ -201,10 +229,11 @@ export function SignupDialog({ copy: copyId, label, ...shared }: Shared & { copy
         button="Create my free account"
         fine={copy.fine ?? "Free to sign up. No payment required."}
         send={async (email) => {
+          // A lead that does not save is lost, but never the visitor's sign-up. A refused address is shown instead.
+          const failed = await saveLead({ email, popup: copy.lead.popup, choice: option?.lead ?? copy.lead.choice, shownAs: id }, 2500);
+          if (failed?.refused) return failed.reason;
           shared.onSubmitted(option?.label);
-          // A lead that does not save is lost, but never the visitor's sign-up.
-          await saveLead({ email, popup: copy.lead.popup, choice: option?.lead ?? copy.lead.choice }, 2500);
-          goToSignup(copyId, email, {
+          goToSignup(id, copyId, email, {
             detail: option?.label,
             answers: option?.answers ?? copy.answers,
             passport: option?.passport ?? copy.passport,
@@ -251,14 +280,20 @@ export function ExitDialog(shared: Shared) {
       <EmailForm
         {...shared}
         title="Before you go"
-        intro="Create your account from this window and take 20% off. Close it and the discount is gone."
+        intro="Create your account from this window and take 20% off your first year."
         button="Sign up with 20% off"
         fine="We save the 20% to this email, so sign up with the same one."
         send={async (email) => {
           // Unlike the sign-up pop-ups, this one makes a promise: no sign-up until it is on record.
-          if (!(await saveLead({ email, ...EXIT_LEAD }, 8000))) return "We could not save your 20% just now. Please try again.";
+          const failed = await saveLead({ email, ...EXIT_LEAD, shownAs: "home" }, 8000);
+          if (failed) {
+            if (failed.refused) return failed.reason;
+            const again = failed.reason.includes("try again") ? "" : " Please try again.";
+            return `We could not save your 20%. ${failed.reason}${again}`;
+          }
           shared.onSubmitted();
-          goToSignup("exit-20", email);
+          // The 20% is a general sign-up, so it counts as the general pop-up being filled in.
+          goToSignup("home", "exit-20", email);
         }}
         after={
           <button type="button" className="ltp-no" onClick={shared.onClose}>

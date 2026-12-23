@@ -25,6 +25,8 @@ export interface PopupLead {
   firstName?: string;
   choice?: string;
   pagePath?: string;
+  /** Which pop-up the visitor saw (a PopupId). Only the website uses it, to remember it as filled in; the portal never gets it. */
+  shownAs?: string;
   /** Honeypot: hidden from people, filled in by form bots. */
   lsr_trap?: string;
 }
