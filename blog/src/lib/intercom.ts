@@ -13,8 +13,8 @@ const LOAD_DELAY_MS = 1_000
 const AUTO_OPEN_DELAY_MS = 5_000
 /** After sending, how long to wait for Intercom to open the chat before opening it by hand. */
 const OPEN_WAIT_MS = 10_000
-/** Then how long to leave the chat open before the box covers for it, so the question is sent first. */
-const SEND_WAIT_MS = 2_500
+/** How long the follow-up message stays up once the chat has opened behind the box. */
+const FOLLOW_UP_MS = 6_000
 /** Phones wait for this much of the page to be scrolled, as the website pop-ups do. */
 const PHONE_SCROLL_SHARE = 0.25
 
@@ -36,7 +36,7 @@ let loaded = false
 let chatReady = false
 /** True while the reader has the Messenger open (it is reset when they close it). */
 let messengerOpened = false
-/** True while Send is opening the chat: the box stays up to show the follow-up message. */
+/** True while a question from the box is opening the chat: the box stays up with the follow-up message. */
 let sendingFromBox = false
 const openListeners = new Set<() => void>()
 
@@ -163,6 +163,8 @@ function waitForMessenger(): Promise<void> {
  *   startConversation, so empty chats are no longer created.
  * - the question is also saved in our database (server/blog-questions.ts), so it
  *   is kept when Intercom is blocked.
+ * - after Send the box says that someone from the team will reach out, then makes
+ *   way for the chat, which has opened behind it with the question in it.
  * - never over the email gate or an open Messenger. Closing or sending only hides
  *   it for that guide: it comes back on every guide the reader opens next.
  * - post title/slug/category ride along as custom attributes so the inbox
@@ -249,7 +251,7 @@ export function useIntercomForPost(post: PostContext | null) {
       if (!(await saveQuestion(question, { name, email }))) return 'failed'
       return 'saved'
     }
-    void saveQuestion(question, { name, email })
+    const saving = saveQuestion(question, { name, email })
     sendingFromBox = true
     if (name) window.Intercom('update', { name })
     // The Messenger reopens on the last chat the reader looked at, so a returning
@@ -259,17 +261,19 @@ export function useIntercomForPost(post: PostContext | null) {
     window.Intercom('startConversation', question)
     if (email) saveChatEmail(email, name)
     // Intercom takes a few seconds to open the chat the first time (it loads the
-    // Messenger then). The box says "Sending…" until the question is in the chat,
-    // then puts the chat away and shows the follow-up message in its place.
-    await waitForMessenger()
-    await new Promise((resolve) => window.setTimeout(resolve, SEND_WAIT_MS))
-    window.Intercom('hide')
-    sendingFromBox = false
+    // Messenger then) and sends the question itself, so never hide it here. The box
+    // shows the follow-up message meanwhile, and stays if the chat never opens.
+    const opening = waitForMessenger()
+    const saved = await saving
+    if (!saved) await opening
+    void opening.then(() => {
+      window.setTimeout(() => {
+        sendingFromBox = false
+        if (messengerOpened) setAskSlug((current) => (current === slug ? null : current))
+      }, FOLLOW_UP_MS)
+    })
     return 'chat'
-  }, [])
+  }, [slug])
 
-  // onShow then closes the box.
-  const openChat = useCallback(() => window.Intercom?.('show'), [])
-
-  return { askOpen, closeAsk, sendQuestion, openChat }
+  return { askOpen, closeAsk, sendQuestion }
 }

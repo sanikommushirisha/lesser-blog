@@ -20,12 +20,9 @@ const EMAIL_OK = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
  */
 export function AskQuestion({
   onSend,
-  onOpenChat,
   onClose,
 }: {
   onSend: (text: string, contact: AskContact) => Promise<AskResult>
-  /** Opens the chat that Send started. */
-  onOpenChat: () => void
   onClose: () => void
 }) {
   const [text, setText] = useState('')
@@ -92,11 +89,6 @@ export function AskQuestion({
             Hi{firstName ? ` ${firstName}` : ''}, thanks for your message. Someone from our team will reach out soon
             {email.trim() ? ` at ${email.trim()}` : ''}.
           </p>
-          {status === 'chat' && (
-            <button type="button" className="lsr-ask-send" onClick={onOpenChat}>
-              Open the chat
-            </button>
-          )}
         </div>
       ) : (
         <div className="lsr-ask-body">
