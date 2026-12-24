@@ -30,6 +30,8 @@ import { parseYouTubeUrl, youTubeThumbnails, youTubeWatchUrl } from '../lib/yout
 import { Toc, Takeaways, QuickAnswer, Faq, TrustFooter } from '../components/Editorial'
 import { BRAND, ORGANIZATION, pageDescription, pageTitle } from '../lib/seo'
 import { ServiceCard, ServiceLink } from '../components/ServiceCta'
+import { ToolCta } from '../components/ToolCta'
+import { toolFor } from '../lib/free-tools'
 import { EmailGate, GATED_CLASS, GATED_ID } from '../components/EmailGate'
 import { isGatedPost } from '../lib/lead-magnets'
 
@@ -368,9 +370,19 @@ function sectionEnd(main: Block[], re: RegExp): number {
   return main.length
 }
 
+/** Where the mid-article tool link goes: the start of the third h2, so after
+ *  two full sections. -1 for short posts (under three h2s). */
+function afterSecondSection(main: Block[]): number {
+  let seen = 0
+  for (let i = 0; i < main.length; i++) {
+    if (main[i]._type === 'block' && main[i].style === 'h2' && ++seen === 3) return i
+  }
+  return -1
+}
+
 /** The body with widgets inserted after their sections, in reading order. */
-function withInserts(main: Block[], inserts: { after: RegExp; node: ReactNode }[], components: PortableTextComponents): ReactNode {
-  const placed = inserts.map((x, i) => ({ at: sectionEnd(main, x.after), node: x.node, i })).sort((a, b) => a.at - b.at || a.i - b.i)
+function withInserts(main: Block[], inserts: { after: RegExp | number; node: ReactNode }[], components: PortableTextComponents): ReactNode {
+  const placed = inserts.map((x, i) => ({ at: typeof x.after === 'number' ? x.after : sectionEnd(main, x.after), node: x.node, i })).sort((a, b) => a.at - b.at || a.i - b.i)
   const out: ReactNode[] = []
   let from = 0
   placed.forEach((x, k) => {
@@ -413,6 +425,15 @@ export function BlogPost() {
   )
 
   const motion = slug ? MOTION[slug] : undefined
+
+  // Free-tool link inside the article. Skipped where the post already embeds
+  // its own free passport widgets.
+  const toolInsert = useMemo(() => {
+    if (!post || !sections || PASSPORT_WIDGETS[post.slug]) return null
+    const tool = toolFor(post.slug, post.category?.title)
+    const at = afterSecondSection(sections.main)
+    return tool && at > 0 ? { after: at, node: <ToolCta tool={tool} slug={post.slug} /> } : null
+  }, [post, sections])
   const [variant, setVariant] = useState<'a' | 'b'>('a')
   useEffect(() => {
     // abVariant() reads localStorage, so it must stay client-only: SSR always
@@ -589,10 +610,11 @@ export function BlogPost() {
 
           <div id={GATED_ID} className={GATED_CLASS}>
           <div className="mt-8">
-            {sections && (motion?.splitAfterH2 || PASSPORT_WIDGETS[post.slug]) ? (
+            {sections && (motion?.splitAfterH2 || PASSPORT_WIDGETS[post.slug] || toolInsert) ? (
               withInserts(
                 sections.main,
                 [
+                  ...(toolInsert ? [toolInsert] : []),
                   ...(motion?.splitAfterH2
                     ? [
                         {
