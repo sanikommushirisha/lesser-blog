@@ -35,7 +35,10 @@ function preloadBodyFont(): Plugin {
 export default defineConfig({
   plugins: [
     react(),
-    runtimeErrorOverlay(),
+    // Errors thrown by browser extensions are not ours: keep them off the overlay.
+    runtimeErrorOverlay({
+      filter: (error) => !error.stack?.includes("chrome-extension://"),
+    }),
     preloadBodyFont(),
     ...(process.env.NODE_ENV !== "production" &&
     process.env.REPL_ID !== undefined
