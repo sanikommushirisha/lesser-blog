@@ -8,7 +8,7 @@ const ROWS = [
   { area: "Tax strategy", cpa: "Reactive", lesser: "Proactive", tools: "Reactive" },
 ];
 
-const CELL = "px-3 lg:px-[calc(32*var(--fx))]";
+const CELL = "px-3 lg:px-[calc(24*var(--fx))]";
 /** The two other columns are boxed by a teal outline; on phones they move below the table. */
 const CPA = `hidden md:table-cell border-l-4 border-[#28a291] ${CELL}`;
 const TOOLS = `hidden md:table-cell border-r-4 border-[#28a291] ${CELL}`;
@@ -35,11 +35,11 @@ function Pill({ children }: { children: string }) {
 export function ComparisonSection() {
   return (
     <section
-      className={`bg-[#1d2826] py-[clamp(80px,6.25vw,120px)] ${GUTTER}`}
+      className={`bg-[#1d2826] py-[clamp(40px,3.125vw,60px)] ${GUTTER}`}
       aria-labelledby="comparison-heading"
       data-testid="section-comparison"
     >
-      <div className="mx-auto flex w-full flex-col items-center gap-[calc(60*var(--fx))]">
+      <div className="mx-auto flex w-full flex-col items-center gap-[max(20px,calc(28*var(--fx)))]">
         <SectionIntro
           id="comparison-heading"
           titleClassName="text-white"
@@ -54,7 +54,7 @@ export function ComparisonSection() {
           </p>
         </SectionIntro>
 
-        <div className="w-full max-w-[max(900px,calc(1380*var(--fx)))] text-white" data-testid="table-comparison">
+        <div className="w-full max-w-[max(900px,calc(1680*var(--fx)))] text-white" data-testid="table-comparison">
           <table className="w-full table-fixed border-separate border-spacing-0 text-left text-[16px] font-semibold leading-8">
             <colgroup>
               <col className="w-[40%] md:w-[15%]" />
@@ -64,41 +64,43 @@ export function ComparisonSection() {
             </colgroup>
             <thead>
               {/* The Lesser column starts and ends outside the outline. */}
-              <tr aria-hidden="true" className="h-8 lg:h-[calc(48*var(--fx))]">
+              <tr aria-hidden="true" className="h-4 lg:h-[calc(24*var(--fx))]">
                 <td />
                 <td className="hidden md:table-cell" />
                 <td className="rounded-t-[20px] bg-[#07695c] md:rounded-none" />
                 <td className="hidden md:table-cell" />
               </tr>
               <tr className="align-middle">
-                <th scope="col" className="pb-[calc(28*var(--fx))] pt-8 font-bold">Approach</th>
-                <th scope="col" className={`${CPA} border-t-4 pb-[calc(28*var(--fx))] pt-8`}>
+                <th scope="col" className="pb-[calc(10*var(--fx))] pt-4 font-bold">Approach</th>
+                <th scope="col" className={`${CPA} border-t-4 pb-[calc(10*var(--fx))] pt-4`}>
                   <Pill>Traditional CPA</Pill>
                 </th>
-                <th scope="col" className={`${LESSER} pb-[calc(28*var(--fx))] pt-8`}>
+                <th scope="col" className={`${LESSER} pb-[calc(10*var(--fx))] pt-4`}>
                   <img src={`${IMG}/lesser-logo-white.webp`} alt="Lesser" width={512} height={121} loading="lazy" className="h-auto w-[136px]" />
                 </th>
-                <th scope="col" className={`${TOOLS} border-t-4 pb-[calc(28*var(--fx))] pt-8`}>
+                <th scope="col" className={`${TOOLS} border-t-4 pb-[calc(10*var(--fx))] pt-4`}>
                   <Pill>Generic tax tools</Pill>
                 </th>
               </tr>
             </thead>
             <tbody>
+              {/* One height for every row, tall enough for the longest wrapped text at
+                  each width, so the lines are evenly spaced. */}
               {ROWS.map((r) => (
-                <tr key={r.area}>
-                  <th scope="row" className="py-4 pr-2 font-bold">{r.area}</th>
-                  <td className={`${CPA} py-4`}><Point>{r.cpa}</Point></td>
-                  <td className={`${LESSER} py-4`}><Point good>{r.lesser}</Point></td>
-                  <td className={`${TOOLS} py-4`}><Point>{r.tools}</Point></td>
+                <tr key={r.area} className="h-20 md:h-16 xl:h-14">
+                  <th scope="row" className="py-1 pr-2 font-bold">{r.area}</th>
+                  <td className={`${CPA} py-1`}><Point>{r.cpa}</Point></td>
+                  <td className={`${LESSER} py-1`}><Point good>{r.lesser}</Point></td>
+                  <td className={`${TOOLS} py-1`}><Point>{r.tools}</Point></td>
                 </tr>
               ))}
-              <tr aria-hidden="true" className="h-4">
+              <tr aria-hidden="true" className="h-2">
                 <td />
                 <td className={`${CPA} border-b-4`} />
                 <td className="bg-[#07695c]" />
                 <td className={`${TOOLS} border-b-4`} />
               </tr>
-              <tr aria-hidden="true" className="h-8 lg:h-[calc(48*var(--fx))]">
+              <tr aria-hidden="true" className="h-4 lg:h-[calc(24*var(--fx))]">
                 <td />
                 <td className="hidden md:table-cell" />
                 <td className="rounded-b-[20px] bg-[#07695c] md:rounded-none" />
@@ -108,11 +110,11 @@ export function ComparisonSection() {
           </table>
 
           {/* Phones: the other two options under the Lesser column, as in the phone frame. */}
-          <div className="ml-[40%] flex flex-col gap-8 px-4 pt-8 text-[16px] font-semibold leading-8 md:hidden">
+          <div className="ml-[40%] flex flex-col gap-5 px-4 pt-6 text-[16px] font-semibold leading-8 md:hidden">
             {(["cpa", "tools"] as const).map((key) => (
-              <div key={key} className="flex flex-col gap-8">
+              <div key={key} className="flex flex-col gap-5">
                 <h3><Pill>{key === "cpa" ? "Traditional CPA" : "Generic tax tools"}</Pill></h3>
-                <ul className="flex flex-col gap-8">
+                <ul className="flex flex-col gap-5">
                   {ROWS.map((r) => (
                     <li key={r.area}>
                       <span className="sr-only">{r.area}: </span>

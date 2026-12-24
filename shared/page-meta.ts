@@ -453,6 +453,12 @@ export const PAGE_META: Record<string, PageMeta> = {
       "Book a one-on-one consultation with a vetted CPA or tax expert for U.S. and India tax questions. See each expert's experience, services and price, then book.",
     jsonLd: [breadcrumbs(["Tax experts", "/dashboard/tax-experts"])],
   }),
+  "/dashboard/passport-experts": page("/dashboard/passport-experts", {
+    title: `Indian Passport Help From an Expert in the US | ${BRAND}`,
+    description:
+      "Talk one-on-one with an Indian passport expert in the US about renewals, lost passports and name changes. See the price, pick a time and book your call.",
+    jsonLd: [breadcrumbs(["Passport experts", "/dashboard/passport-experts"])],
+  }),
   "/privacy": page("/privacy", {
     title: `Privacy Policy: How We Protect Your Data | ${BRAND}`,
     description:
@@ -508,7 +514,7 @@ for (const a of LISTED_ASSETS) {
   });
 }
 
-const TAX_EXPERT_PAGE = /^\/dashboard\/tax-experts\/[^/]+(\/booking)?$/;
+const TAX_EXPERT_PAGE = /^\/dashboard\/(tax|passport)-experts\/[^/]+(\/booking)?$/;
 
 export const NOT_FOUND_META: PageMeta = {
   ...page("/404", {
@@ -537,7 +543,7 @@ export function routeMeta(url: string): PageMeta | null {
   }
   if (TAX_EXPERT_PAGE.test(p)) {
     return page(p, {
-      title: p.endsWith("/booking") ? `Your Consultation Booking | ${BRAND}` : `Tax Expert Profile | ${BRAND}`,
+      title: p.endsWith("/booking") ? `Your Consultation Booking | ${BRAND}` : `Expert Profile | ${BRAND}`,
       description: "Book a one-on-one consultation with a vetted CPA or tax expert on Lesser Tax.",
       robots: NOINDEX,
     });

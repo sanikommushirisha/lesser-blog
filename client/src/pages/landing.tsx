@@ -29,7 +29,7 @@ export default function LandingPage() {
         transparentTop
         cta={{ label: "Get started", href: SIGNUP_URL }}
       />
-      <main>
+      <main className="home-lines">
         {/* Two heroes, one shown per visitor: client/index.html sets
             <html data-hero="a|b"> before the first paint and index.css hides
             the other. Both are always in the markup, so the server HTML and

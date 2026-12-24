@@ -1,4 +1,4 @@
-// Client for the Lesser app's public tax-expert (CPA consultation) API.
+// Client for the Lesser app's public consultation API (tax and passport experts).
 //
 // The portfolio is served at lesser.tax/ and the app at lesser.tax/app, so in
 // production these are same-origin calls and the app's session cookie rides
@@ -7,15 +7,22 @@
 // (server/dev-app-proxy.ts), so API calls stay same-origin there too.
 //
 // Endpoints (all under the app base):
-//   GET  /api/public/tax-experts                       -> { experts: TaxExpert[] }
+//   GET  /api/public/tax-experts?type=tax|passport     -> { experts: TaxExpert[] }
 //   GET  /api/public/tax-experts/:id                   -> { expert: TaxExpertDetail }
-//   GET  /api/public/tax-experts/:id/availability      -> { slots: AvailabilitySlot[] }
+//   GET  /api/public/tax-experts/:id/availability      -> { slots, durationMinutes }
 //   POST /api/public/tax-experts/:id/checkout          -> { checkoutUrl }  (Stripe Checkout)
 //   GET  /api/public/tax-experts/bookings/:sessionId   -> ConsultationBooking
+//   POST /api/public/tax-experts/bookings/:sessionId/time -> ConsultationBooking
 
 import { LESSER_APP_URL } from "./portal";
 
 const API_BASE = "/app/api/public/tax-experts";
+
+export type ExpertType = "tax" | "passport";
+
+/** The website section each kind of expert lives under. */
+export const expertsPath = (type: ExpertType) =>
+  type === "passport" ? "/dashboard/passport-experts" : "/dashboard/tax-experts";
 
 export type TaxExpert = {
   id: string;
@@ -26,6 +33,8 @@ export type TaxExpert = {
   jurisdictions: string[];
   services: string[];
   priceCents: number;
+  expertType?: ExpertType;
+  role?: string | null;
 };
 
 export type TaxExpertDetail = TaxExpert & {
@@ -41,14 +50,17 @@ export type TaxExpertDetail = TaxExpert & {
 
 export type AvailabilitySlot = { start: string; end: string };
 
-export type GuestDetails = { name: string; email: string; phone: string };
-
 export type ConsultationBooking = {
   status: "pending_payment" | "paid" | "booked" | "cancelled";
-  expert: Pick<TaxExpert, "id" | "name" | "photoUrl">;
+  expert: Pick<TaxExpert, "id" | "name" | "photoUrl"> & { role?: string | null; type?: ExpertType };
   customerName: string;
-  customerEmail: string;
-  /** Scheduler (Cal.com) link, prefilled with the customer. Only returned once paid. */
+  /** The email typed on the payment page. */
+  customerEmail: string | null;
+  amountCents: number;
+  durationMinutes: number;
+  /** Paid, and the picked time was taken meanwhile: ask for another. */
+  needsTime: boolean;
+  /** Scheduler (Cal.com) link, only once paid. The fallback when booking the slot fails. */
   schedulingUrl: string | null;
   /** meetingUrl is null when the consultant's event has no video link (e.g. a phone call). */
   meeting: { start: string; end: string; meetingUrl: string | null } | null;
@@ -76,9 +88,9 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return body as T;
 }
 
-export async function fetchTaxExperts(): Promise<TaxExpert[]> {
+export async function fetchTaxExperts(type: ExpertType = "tax"): Promise<TaxExpert[]> {
   try {
-    const { experts } = await request<{ experts: TaxExpert[] }>("");
+    const { experts } = await request<{ experts: TaxExpert[] }>(`?type=${type}`);
     return experts ?? [];
   } catch (err) {
     // Until the listing endpoint ships, a 404 just means "no CPAs yet".
@@ -92,42 +104,67 @@ export async function fetchTaxExpert(id: string): Promise<TaxExpertDetail> {
   return expert;
 }
 
-export async function fetchAvailability(id: string): Promise<AvailabilitySlot[]> {
+export type Availability = { slots: AvailabilitySlot[]; durationMinutes?: number };
+
+export async function fetchAvailability(id: string): Promise<Availability> {
   try {
-    const { slots } = await request<{ slots: AvailabilitySlot[] }>(
-      `/${encodeURIComponent(id)}/availability`,
-    );
-    return slots ?? [];
+    const { slots, durationMinutes } = await request<Availability>(`/${encodeURIComponent(id)}/availability`);
+    return { slots: slots ?? [], durationMinutes };
   } catch (err) {
-    // Availability isn't served yet for every expert; show "no open slots".
-    if (err instanceof ApiError && err.status === 404) return [];
+    // Availability isn't served yet for every expert; show "no open times".
+    if (err instanceof ApiError && err.status === 404) return { slots: [] };
     throw err;
   }
 }
 
+export const visitorTimeZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
+
 /**
- * Starts Stripe Checkout. `guest` is omitted for signed-in users; the server
- * answers 401 if there is no session, so the caller can fall back to guest,
- * and 400 with code "phone_required" when the account has no phone on file,
- * so the caller can ask for one and retry with `phone`.
+ * Starts Stripe Checkout for the picked slot. Email and phone are typed on
+ * Stripe's page. With `name` it books as a guest; without, as the signed-in
+ * user (401 when there is no session).
  */
-export async function startCheckout(id: string, guest?: GuestDetails, phone?: string): Promise<string> {
-  const returnBase = `${window.location.origin}/dashboard/tax-experts/${encodeURIComponent(id)}`;
+export async function startCheckout(input: {
+  id: string;
+  type: ExpertType;
+  start: string;
+  name?: string;
+  email?: string;
+  notes?: string;
+}): Promise<string> {
+  const base = `${window.location.origin}${expertsPath(input.type)}/${encodeURIComponent(input.id)}`;
   const { checkoutUrl } = await request<{ checkoutUrl: string }>(
-    `/${encodeURIComponent(id)}/checkout`,
+    `/${encodeURIComponent(input.id)}/checkout`,
     {
       method: "POST",
       body: JSON.stringify({
-        mode: guest ? "guest" : "user",
-        guest,
-        phone: guest ? undefined : phone,
+        mode: input.name ? "guest" : "user",
+        guest: input.name ? { name: input.name, email: input.email } : undefined,
+        start: input.start,
+        timeZone: visitorTimeZone(),
+        notes: input.notes || undefined,
         // Stripe substitutes {CHECKOUT_SESSION_ID} on redirect.
-        successUrl: `${returnBase}/booking?session_id={CHECKOUT_SESSION_ID}`,
-        cancelUrl: returnBase,
+        successUrl: `${base}/booking?session_id={CHECKOUT_SESSION_ID}`,
+        cancelUrl: base,
       }),
     },
   );
   return checkoutUrl;
+}
+
+/** The signed-in app user, or null. */
+export async function fetchMe(): Promise<{ email: string; isClient?: boolean } | null> {
+  const res = await fetch("/app/api/auth/me", { credentials: "include" });
+  if (!res.ok) return null;
+  const body = await res.json().catch(() => null);
+  return body?.user ?? null;
+}
+
+export async function pickTime(sessionId: string, start: string): Promise<ConsultationBooking> {
+  return request<ConsultationBooking>(`/bookings/${encodeURIComponent(sessionId)}/time`, {
+    method: "POST",
+    body: JSON.stringify({ start, timeZone: visitorTimeZone() }),
+  });
 }
 
 export async function fetchBooking(sessionId: string): Promise<ConsultationBooking> {
@@ -137,10 +174,6 @@ export async function fetchBooking(sessionId: string): Promise<ConsultationBooki
 /* ------------------------------------------------------------------ */
 /* Display helpers                                                     */
 /* ------------------------------------------------------------------ */
-
-/** Same rule as the API: 7 to 15 digits, with + ( ) - . and spaces around them. */
-export const isValidPhone = (v: string) =>
-  /^[+\d\s().-]+$/.test(v.trim()) && /^\d{7,15}$/.test(v.replace(/\D/g, ""));
 
 // Same country list the app's onboarding offers as "Tax Jurisdictions".
 const JURISDICTION_FLAGS: Record<string, string> = {

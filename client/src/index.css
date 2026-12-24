@@ -1002,3 +1002,12 @@ html:not([data-hero="b"]) .hero-b-only { display: none; }
   .home-fit { --section-gap: max(64px, calc(120 * var(--fx))); }
 }
 .home-fit > section:not([data-testid="section-comparison"]) { padding-block: 0; }
+
+/* Home page only: tighter lines than the shared type sizes (home-ui.tsx), which
+   other pages keep. Ratios, so they follow each size on every screen. */
+.home-lines h1 { line-height: 1.15; }
+.home-lines h2 { line-height: 1.2; }
+.home-lines h3 { line-height: 1.3; }
+.home-lines table { line-height: 1.5; }
+.home-lines :is(p, li),
+.home-lines span:is([class*="leading-8"], [class*="leading-9"]) { line-height: 1.5; }

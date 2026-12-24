@@ -24,7 +24,7 @@ export function ExpertAvatar({
   }
   return (
     <span
-      className={`flex items-center justify-center rounded-full bg-secondary font-extrabold text-primary ${className}`}
+      className={`flex items-center justify-center rounded-full bg-[#ecfff5] font-extrabold text-[#07695c] ${className}`}
       aria-label={name}
     >
       {initials(name)}

@@ -30,6 +30,7 @@ const EXACT: Record<string, PagePopup> = {
   "/dashboard/investments": { id: "home", copy: "home" },
   "/dashboard/marketplace": { id: "marketplace", copy: "marketplace" },
   "/dashboard/tax-experts": { id: "experts", copy: "experts" },
+  "/dashboard/passport-experts": { id: "passport", copy: "passport" },
   "/offers/nextdoor": { id: "offers", copy: "nextdoor" },
   "/offers/google": { id: "offers", copy: "google" },
   "/offers/broadcom": { id: "offers", copy: "broadcom" },
@@ -50,6 +51,7 @@ const PATTERNS: [RegExp, PagePopup][] = [
   [/^\/tools\/indian-passport-forms(\/[^/]+)?$/, { id: "passport", copy: "passport" }],
   [/^\/webinars(\/[^/]+)?$/, { id: "webinars", copy: "webinars" }],
   [/^\/dashboard\/tax-experts\/[^/]+$/, { id: "experts", copy: "experts" }],
+  [/^\/dashboard\/passport-experts\/[^/]+$/, { id: "passport", copy: "passport" }],
 ];
 
 /** Article topics, read from the slug, so new posts get the right pop-up on their own. First match wins. */
