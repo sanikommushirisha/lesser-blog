@@ -1,8 +1,9 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { Routes, Route, Outlet, useLocation, useMatch, useParams } from 'react-router-dom'
 import { Nav } from './components/Nav'
 import { Footer } from './components/Footer'
 import { SitePopups } from '../../shared/popups/site-popups'
+import { openChatSoon } from '../../shared/intercom-chat'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { BlogList } from './pages/BlogList'
 import { BlogPost } from './pages/BlogPost'
@@ -16,6 +17,11 @@ function SiteLayout() {
   const archive = useMatch('/') !== null
   // The router's paths start after /blog; the pop-ups go by the full path on lesser.tax.
   const { pathname } = useLocation()
+  // Posts open the chat themselves, with their title typed in (lib/intercom.ts).
+  const isPost = /^\/(?!videos\/|r\/)[^/]+\/?$/.test(pathname)
+  useEffect(() => {
+    if (!isPost) return openChatSoon()
+  }, [isPost, pathname])
   return (
     <div className="flex min-h-screen flex-col">
       <a

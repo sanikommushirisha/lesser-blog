@@ -6,6 +6,7 @@
 //   watchExitIntent     the 20% pop-up: the visitor is about to leave
 
 import { EXIT_MIN_MS, POPUP_ACTION_EVENT, POPUP_DELAY_MS, POPUP_SCROLL_SHARE, type PopupActionDetail } from "../popup-rules";
+import { chatOpen } from "../intercom-chat";
 
 export type PopupCause = "time" | "scroll" | "action";
 export type ExitCause = "mouse" | "scroll-up";
@@ -20,15 +21,13 @@ export function anotherDialogOpen() {
   return Boolean(document.querySelector('[role="dialog"][aria-modal="true"]:not([data-lt-popup])'));
 }
 
-/** The visitor has started typing in the blog's ask box or the Intercom chat, or just sent a question: a pop-up would cover it. */
+/** The visitor has typed their own words in the chat. The blog's pre-typed opening alone does not count. */
 function typingInChat() {
-  const ask = document.querySelector(".lsr-ask");
-  if (ask?.querySelector(".lsr-ask-done")) return true;
-  if (Array.from(ask?.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input, textarea") ?? []).some((f) => f.value.trim())) return true;
   try {
     const frame = document.querySelector<HTMLIFrameElement>('iframe[name="intercom-messenger-frame"]');
     const box = frame?.contentDocument?.querySelector<HTMLElement>('[contenteditable="true"][role="textbox"], .messenger-rte-content');
-    return Boolean(box?.textContent?.trim());
+    const text = box?.textContent?.trim() ?? "";
+    return Boolean(text.replace(/^I'm reading ".*" and I have a question:/, "").trim());
   } catch {
     return false;
   }
@@ -48,7 +47,8 @@ export function watchPopupTrigger(onFire: (cause: PopupCause, label?: string) =>
   let startedAt = 0;
 
   const fire = (cause: PopupCause, label?: string) => {
-    if (fired || anotherDialogOpen() || popupOpen()) return;
+    // An open chat is never covered or closed by a timed pop-up: it tries again later.
+    if (fired || anotherDialogOpen() || popupOpen() || (cause !== "action" && chatOpen())) return;
     fired = true;
     stop();
     // Mid-question in the chat: no sign-up pop-up on this page view at all.
