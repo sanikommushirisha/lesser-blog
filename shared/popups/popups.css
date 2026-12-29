@@ -71,11 +71,28 @@
 .ltp-prices b { display: block; font-size: 17px; line-height: 1.25; font-weight: 800; letter-spacing: -0.02em; color: #07695c; }
 .ltp-prices s { font-weight: 600; }
 
-/* Short phones: the form matters more than the picture. */
-@media (max-width: 767px) and (max-height: 700px) {
+/* Phones: a short bottom sheet that leaves the page showing above it. The form
+   matters more than the picture, so the picture goes and the 20% sits on one line. */
+@media (max-width: 767px) {
+  .ltp-box { max-height: 85vh; max-height: 85dvh; border-radius: 24px 24px 0 0; }
+  .ltp-x { top: 10px; right: 10px; }
+  .ltp-main { padding: 18px 20px calc(16px + env(safe-area-inset-bottom)); }
+  .ltp-main h2 { font-size: 22px; margin-bottom: 4px; }
+  .ltp-main p { margin-bottom: 12px; font-size: 14px; line-height: 20px; }
+  .ltp-main input, .ltp-btn { height: 48px; }
+  .ltp-main input { margin-bottom: 10px; }
+  .ltp-main small { margin-top: 8px; font-size: 12px; line-height: 17px; }
+  .ltp-ask { margin-bottom: 12px; }
   .ltp-art { display: none; }
-  .ltp-box:not(.ltp-exit) .ltp-main { padding-top: 26px; }
+  .ltp-box:not(.ltp-exit) .ltp-main { padding-top: 22px; }
   .ltp-box:not(.ltp-exit) h2 { padding-right: 48px; }
+  .ltp-off { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; min-height: 64px; padding: 12px 64px 12px 20px; }
+  .ltp-off strong { font-size: 38px; }
+  .ltp-off span { margin: 0; font-size: 22px; }
+  .ltp-off small { margin: 0; font-size: 13px; }
+  .ltp-prices { margin-bottom: 12px; }
+  .ltp-prices div { padding: 5px 4px; }
+  .ltp-no + small { margin-top: 0; }
 }
 
 @media (min-width: 768px) {

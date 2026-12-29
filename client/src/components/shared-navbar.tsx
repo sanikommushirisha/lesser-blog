@@ -172,7 +172,7 @@ export default function SharedNavbar({
         <div className={`${containerClassName} flex items-center justify-between gap-4 ${figma ? "h-[84px] lg:h-[max(64px,calc(100*var(--fx)))]" : "h-16"} ${minimal || figma ? "" : "lg:grid lg:grid-cols-[1fr_auto_1fr]"}`}>
           <a href="/" className="flex-shrink-0 group lg:justify-self-start" data-testid="img-nav-logo">
             {figma ? (
-              <img src={overDarkHero ? "/images/home-v2/lesser-logo-white.webp" : "/images/lesser-logo.webp"} alt="Lesser Tax" width={512} height={121} className={`h-auto w-[80px] lg:w-[max(96px,calc(120*var(--fx)))]`} />
+              <img src={overDarkHero ? "/images/home-v2/lesser-logo-white.webp" : "/images/lesser-logo.webp"} alt="Lesser Tax" width={512} height={121} className={`h-auto w-[96px] min-[360px]:w-[112px] lg:w-[max(96px,calc(120*var(--fx)))]`} />
             ) : (
               <img src={lesserLogo} alt="Lesser Tax" width={237} height={103} className="w-auto h-[52px]" />
             )}
@@ -255,7 +255,7 @@ export default function SharedNavbar({
               {...(cta?.external ? { target: "_blank", rel: "noopener" } : {})}
               {...(cta?.registerLink ? { "data-reg-link": "" } : {})}
               onClick={(e) => { createRipple(e); }}
-              className={`${minimal || figma ? "inline-flex" : "hidden sm:inline-flex"} items-center gap-2 text-sm rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-primary/25 hover:scale-[1.03] active:scale-[0.98] no-default-hover-elevate relative overflow-hidden ${figma ? "h-[52px] px-5 font-extrabold lg:h-[max(40px,calc(52*var(--fx)))] lg:px-[max(24px,calc(40*var(--fx)))]" : "bg-primary px-5 py-2 font-semibold"} ${overDarkHero ? "bg-white text-[#07695c] hover:bg-white/90" : figma ? "bg-black text-white hover:bg-[#25312f]" : "text-white"}`}
+              className={`${minimal || figma ? "inline-flex" : "hidden sm:inline-flex"} items-center gap-2 text-sm rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-primary/25 hover:scale-[1.03] active:scale-[0.98] no-default-hover-elevate relative overflow-hidden ${figma ? "h-11 px-4 whitespace-nowrap max-[359px]:[&_svg]:hidden font-extrabold lg:h-[max(40px,calc(52*var(--fx)))] lg:px-[max(24px,calc(40*var(--fx)))]" : "bg-primary px-5 py-2 font-semibold"} ${overDarkHero ? "bg-white text-[#07695c] hover:bg-white/90" : figma ? "bg-black text-white hover:bg-[#25312f]" : "text-white"}`}
               data-testid="button-nav-cta"
             >
               <span className="btn-magnetic-text relative z-10 flex items-center gap-1.5">
@@ -266,13 +266,13 @@ export default function SharedNavbar({
 
             {!minimal && (
             <button
-              className={`lg:hidden relative w-9 h-9 flex items-center justify-center rounded-full transition-all duration-300 ${overDarkHero ? "text-white hover:bg-white/15" : figma ? "text-black hover:bg-muted/60" : "border border-border/50 bg-muted/30 text-foreground hover:bg-muted/60"}`}
+              className={`lg:hidden relative w-11 h-11 flex items-center justify-center rounded-full transition-all duration-300 ${overDarkHero ? "text-white hover:bg-white/15" : figma ? "text-black hover:bg-muted/60" : "border border-border/50 bg-muted/30 text-foreground hover:bg-muted/60"}`}
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
               data-testid="button-nav-hamburger"
             >
-              <div className={`flex flex-col items-center justify-center gap-1 ${figma ? "w-[30px]" : "w-4"}`}>
+              <div className={`flex flex-col items-center justify-center gap-1 ${figma ? "w-6" : "w-4"}`}>
                 <span className={`block w-full bg-current rounded-full transition-all duration-300 origin-center ${figma ? `h-[3px] ${mobileOpen ? "rotate-45 translate-y-[7px]" : ""}` : `h-[1.5px] ${mobileOpen ? "rotate-45 translate-y-[2.75px]" : ""}`}`} />
                 <span className={`block w-full bg-current rounded-full transition-all duration-300 ${figma ? "h-[3px]" : "h-[1.5px]"} ${mobileOpen ? "opacity-0 scale-x-0" : ""}`} />
                 <span className={`block w-full bg-current rounded-full transition-all duration-300 origin-center ${figma ? `h-[3px] ${mobileOpen ? "-rotate-45 -translate-y-[7px]" : ""}` : `h-[1.5px] ${mobileOpen ? "-rotate-45 -translate-y-[2.75px]" : ""}`}`} />

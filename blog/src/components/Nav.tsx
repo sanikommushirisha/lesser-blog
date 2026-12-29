@@ -169,7 +169,7 @@ export function Nav({ archive = false }: { archive?: boolean }) {
             alt="Lesser Tax"
             width={archive ? 512 : 237}
             height={archive ? 121 : 103}
-            className={archive ? 'h-auto w-[80px] lg:w-[max(96px,calc(120*var(--fx)))]' : 'h-[52px] w-auto'}
+            className={archive ? 'h-auto w-[96px] min-[360px]:w-[112px] lg:w-[max(96px,calc(120*var(--fx)))]' : 'h-[52px] w-auto'}
           />
         </a>
 
@@ -251,7 +251,7 @@ export function Nav({ archive = false }: { archive?: boolean }) {
           <a
             href={SIGN_UP}
             className={`items-center gap-2 rounded-full text-sm whitespace-nowrap text-white transition-colors ${archive
-              ? 'inline-flex h-[52px] bg-black px-5 font-extrabold hover:bg-[#25312f] lg:h-[max(40px,calc(52*var(--fx)))] lg:px-[max(24px,calc(40*var(--fx)))]'
+              ? 'inline-flex h-11 max-[359px]:[&_svg]:hidden bg-black px-4 font-extrabold hover:bg-[#25312f] lg:h-[max(40px,calc(52*var(--fx)))] lg:px-[max(24px,calc(40*var(--fx)))]'
               : 'hidden bg-primary px-5 py-2 font-semibold transition-all duration-300 hover:scale-[1.03] hover:shadow-lg hover:shadow-primary/25 active:scale-[0.98] sm:inline-flex'}`}
           >
             {archive ? 'Get started' : 'Get Started'}
@@ -262,9 +262,9 @@ export function Nav({ archive = false }: { archive?: boolean }) {
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
-            className={`relative flex h-9 w-9 items-center justify-center rounded-full transition-all duration-300 ${archive ? 'text-black hover:bg-muted/60 lg:hidden' : 'border border-border/50 bg-muted/30 md:hidden'}`}
+            className={`relative flex h-11 w-11 items-center justify-center rounded-full transition-all duration-300 ${archive ? 'text-black hover:bg-muted/60 lg:hidden' : 'border border-border/50 bg-muted/30 md:hidden'}`}
           >
-            <span className={`flex flex-col items-center justify-center gap-[4px] ${archive ? 'w-[30px]' : 'w-4'}`}>
+            <span className={`flex flex-col items-center justify-center gap-[4px] ${archive ? 'w-6' : 'w-4'}`}>
               <span className={`block w-full origin-center rounded-full bg-current transition-all duration-300 ${archive ? `h-[3px] ${mobileOpen ? 'translate-y-[7px] rotate-45' : ''}` : `h-[1.5px] ${mobileOpen ? 'translate-y-[5.5px] rotate-45' : ''}`}`} />
               <span className={`block w-full rounded-full bg-current transition-all duration-300 ${archive ? 'h-[3px]' : 'h-[1.5px]'} ${mobileOpen ? 'scale-x-0 opacity-0' : ''}`} />
               <span className={`block w-full origin-center rounded-full bg-current transition-all duration-300 ${archive ? `h-[3px] ${mobileOpen ? '-translate-y-[7px] -rotate-45' : ''}` : `h-[1.5px] ${mobileOpen ? '-translate-y-[5.5px] -rotate-45' : ''}`}`} />
