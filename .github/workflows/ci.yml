@@ -136,7 +136,8 @@ jobs:
 
             npm ci
             npm ci --prefix blog
-            npm run build
+            BUILD_OUT=dist-next npm run build
+            bash script/swap-dist.sh
             pm2 restart lesser-blog --update-env
 
   # ── Post-deploy smoke check ──────────────────────────────────────
