@@ -61,7 +61,7 @@ export default defineConfig({
   },
   root: path.resolve(import.meta.dirname, "client"),
   build: {
-    outDir: path.resolve(import.meta.dirname, "dist/public"),
+    outDir: path.resolve(import.meta.dirname, process.env.BUILD_OUT || "dist", "public"),
     emptyOutDir: true,
   },
   server: {

@@ -20,7 +20,7 @@ import { injectMeta, NOT_FOUND_FILE, prerenderFile } from "../server/static";
 import { isExcluded } from "../server/sitemap";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
-const DIST = path.join(ROOT, "dist");
+const DIST = path.resolve(ROOT, process.env.BUILD_OUT || "dist");
 const OUT = path.join(DIST, "prerendered");
 
 type Render = (pathname: string) => Promise<string>;

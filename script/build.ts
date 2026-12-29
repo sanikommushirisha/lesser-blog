@@ -36,6 +36,9 @@ const allowlist = [
 ];
 
 const BLOG_DIR = path.resolve("blog");
+// The deploy builds into a second folder, so the live dist/ is never deleted
+// under the running server (script/swap-dist.sh).
+const OUT = process.env.BUILD_OUT || "dist";
 
 async function exists(p: string) {
   try {
@@ -76,13 +79,13 @@ async function buildBlog() {
   });
 
   // Copied after the client build, which empties dist/public.
-  await cp(path.join(BLOG_DIR, "dist"), path.resolve("dist", "public", "blog"), {
+  await cp(path.join(BLOG_DIR, "dist"), path.resolve(OUT, "public", "blog"), {
     recursive: true,
   });
 }
 
 async function buildAll() {
-  await rm("dist", { recursive: true, force: true });
+  await rm(OUT, { recursive: true, force: true });
 
   console.log("building client...");
   await viteBuild();
@@ -93,7 +96,7 @@ async function buildAll() {
     logLevel: "warn",
     build: {
       ssr: path.resolve("client", "src", "entry-server.tsx"),
-      outDir: path.resolve("dist", "server-render"),
+      outDir: path.resolve(OUT, "server-render"),
       emptyOutDir: true,
     },
   });
@@ -113,7 +116,7 @@ async function buildAll() {
     platform: "node",
     bundle: true,
     format: "cjs",
-    outfile: "dist/index.cjs",
+    outfile: `${OUT}/index.cjs`,
     define: {
       "process.env.NODE_ENV": '"production"',
     },
@@ -126,7 +129,7 @@ async function buildAll() {
     // Local checks of the marketing build: reuse blog/dist from the last blog build.
     console.log("skipping blog build (--skip-blog), copying blog/dist");
     if (await exists(path.join(BLOG_DIR, "dist", "index.html"))) {
-      await cp(path.join(BLOG_DIR, "dist"), path.resolve("dist", "public", "blog"), { recursive: true });
+      await cp(path.join(BLOG_DIR, "dist"), path.resolve(OUT, "public", "blog"), { recursive: true });
     }
     return;
   }
