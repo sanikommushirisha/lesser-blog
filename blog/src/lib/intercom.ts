@@ -8,7 +8,8 @@ export interface PostContext {
 }
 
 /**
- * Blog-post Messenger: opens by itself after 5s with "I'm reading <title> and I
+ * Blog-post Messenger: opens by itself 5s after the sign-up pop-up is closed or
+ * filled (5s into the post when there is none), with "I'm reading <title> and I
  * have a question: " typed in. Nothing is sent: the reader finishes the sentence
  * and presses send. Post title, slug and category show in the Intercom inbox.
  */

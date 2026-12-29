@@ -3,11 +3,13 @@
 //   1. Never for a visitor who is signed in. A sign-up pop-up the visitor has
 //      filled in stays away for 5 years; the other pop-ups still show. All
 //      pages sharing a PopupId (every blog page, say) count as that one pop-up.
-//   2. The sign-up pop-up opens after POPUP_DELAY_MS on the page, or once the
-//      visitor has scrolled POPUP_SCROLL_SHARE of it, whichever comes first.
+//   2. The sign-up pop-up opens after POPUP_DELAY_MS on the page (sooner on the
+//      blog: BLOG_POPUP_DELAY_MS, and the blog's chat opens after it), or once
+//      the visitor has scrolled POPUP_SCROLL_SHARE of it, whichever comes first.
 //      Same on desktop and phones.
-//   3. Each sign-up pop-up shows once per browser tab session. Once it has opened
-//      it counts as shown, even if the visitor leaves without closing it.
+//   3. Each sign-up pop-up shows once per browser tab session, and on the blog
+//      once on every article and blog page. Once it has opened it counts as
+//      shown, even if the visitor leaves without closing it.
 //   4. The 20% pop-up opens when the visitor is about to leave (popups/watch.ts),
 //      once per browser tab session, and never to someone who has filled in any
 //      sign-up pop-up. A new tab or window can show it again.
@@ -31,6 +33,8 @@ export type PopupId =
 
 /** How long a visitor stays on a page (tab in view) before the sign-up pop-up opens. */
 export const POPUP_DELAY_MS = 15_000;
+/** The same on blog pages, where the chat waits for the pop-up to be closed (intercom-chat.ts). */
+export const BLOG_POPUP_DELAY_MS = 5_000;
 /** The share of the page (0 to 1) that opens the sign-up pop-up when scrolled. */
 export const POPUP_SCROLL_SHARE = 0.5;
 /** The 20% pop-up never opens in the first seconds of a page. */
@@ -132,8 +136,11 @@ export function markExitSeen() {
   }
 }
 
+/** What "shown" counts by: the pop-up, or on the blog the page it opened on. */
+export type ShownKey = PopupId | `blog:${string}`;
+
 /** Rule 3: the pop-up already opened in this tab's session. */
-export function popupShownThisSession(id: PopupId): boolean {
+export function popupShownThisSession(id: ShownKey): boolean {
   try {
     return sessionStorage.getItem(`${SHOWN_KEY_PREFIX}${id}`) === "1";
   } catch {
@@ -142,7 +149,7 @@ export function popupShownThisSession(id: PopupId): boolean {
 }
 
 /** The pop-up opens now: it stays hidden for the rest of this tab's session. */
-export function markPopupShown(id: PopupId) {
+export function markPopupShown(id: ShownKey) {
   try {
     sessionStorage.setItem(`${SHOWN_KEY_PREFIX}${id}`, "1");
   } catch {

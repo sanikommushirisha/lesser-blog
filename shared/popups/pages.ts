@@ -15,7 +15,8 @@ export type CopyId =
   | "blog-rsu" | "blog-accounts" | "blog-back" | "blog-itr" | "blog-passport" | "blog"
   | "webinars" | "newsletters";
 
-/** `id` is what "already shown in this tab" counts by: all articles share one, so reading five guides shows it once. */
+/** `id` is what "filled in" and "already shown in this tab" count by. All articles share one, but on the blog
+ *  "shown" counts by page (site-popups.tsx), so each guide shows it once. */
 export interface PagePopup {
   id: PopupId;
   copy: CopyId;

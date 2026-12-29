@@ -1,6 +1,7 @@
 // What opens the website pop-ups. Browser only: call these from an effect.
 //
-//   watchPopupTrigger   the sign-up pop-up: POPUP_DELAY_MS on the page or
+//   watchPopupTrigger   the sign-up pop-up: POPUP_DELAY_MS on the page (or the
+//                       delay passed in) or
 //                       POPUP_SCROLL_SHARE of it scrolled, whichever comes first
 //                       (and a passport form download, where the page has one)
 //   watchExitIntent     the 20% pop-up: the visitor is about to leave
@@ -39,15 +40,16 @@ const popupOpen = () => Boolean(document.querySelector("[data-lt-popup]"));
  * Starts watching the current page. `onFire` runs once, when a trigger fires and
  * no other dialog is open. Returns a function that stops the watching.
  */
-export function watchPopupTrigger(onFire: (cause: PopupCause, label?: string) => void): () => void {
+export function watchPopupTrigger(onFire: (cause: PopupCause, label?: string) => void, delayMs = POPUP_DELAY_MS): () => void {
   let fired = false;
   let frame = 0;
   let timer = 0;
-  let remaining = POPUP_DELAY_MS;
+  let remaining = delayMs;
   let startedAt = 0;
 
   const fire = (cause: PopupCause, label?: string) => {
-    // An open chat is never covered or closed by a timed pop-up: it tries again later.
+    // An open chat is never covered or closed by a timed pop-up: it tries again
+    // later, and so can show once the chat is closed.
     if (fired || anotherDialogOpen() || popupOpen() || (cause !== "action" && chatOpen())) return;
     fired = true;
     stop();
